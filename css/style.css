@@ -1,0 +1,1200 @@
+
+/* =========================================================
+   1. GLOBAL SETTINGS
+   Main colours, fonts, spacing and basic browser reset
+   ========================================================= */
+
+:root {
+  --pink: #f9dfeb;
+  --light-pink: #fffafb;
+  --soft-pink: #f8e4ed;
+  --button-pink: #c76891;
+  --button-dark: #a94f77;
+  --plum: #49283a;
+  --text: #34202c;
+  --muted: #8b7b83;
+  --white: #ffffff;
+
+  --heading-font: "Playfair Display", Georgia, serif;
+  --body-font: "Poppins", Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--body-font);
+  color: var(--text);
+  background: var(--light-pink);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-shell {
+  width: 100%;
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   2. NAVIGATION BAR
+   Logo, Home/About/Contact links and Join Now button
+   ========================================================= */
+
+.navbar {
+  min-height: 76px;
+  width: 100%;
+  padding: 0 6.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #eee0e5;
+  position: relative;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--heading-font);
+  font-size: 22px;
+  color: var(--plum);
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  font-family: var(--heading-font);
+  font-size: 17px;
+}
+
+.nav-links a:hover,
+.footer-column a:hover {
+  color: var(--button-pink);
+}
+
+.nav-join {
+  background: var(--button-pink);
+  color: var(--white);
+  border-radius: 30px;
+  padding: 10px 22px;
+  font-family: var(--heading-font);
+  font-size: 15px;
+  transition: 0.25s ease;
+}
+
+.nav-join:hover,
+.primary-button:hover {
+  background: var(--button-dark);
+  transform: translateY(-2px);
+}
+
+.nav-toggle,
+.menu-button {
+  display: none;
+}
+
+
+/* =========================================================
+   3. FLOWER DECORATIONS
+   Individual flower images are positioned around the page.
+   Different sizes and positions create a natural, uneven look.
+   ========================================================= */
+
+.flower-decoration {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.flower-decoration img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Hero flower at the lower-left edge */
+.hero-flower-left {
+  width: 95px;
+  height: 170px;
+  left: -5px;
+  bottom: 35px;
+  transform: rotate(-8deg);
+}
+
+/* Hero flower at the right edge */
+.hero-flower-right {
+  width: 150px;
+  height: 240px;
+  right: -50px;
+  top: 40%;
+  transform: rotate(12deg);
+}
+
+/* Flowers around How It Works */
+.works-flower-left {
+  width: 105px;
+  height: 175px;
+  left: -15px;
+  bottom: 25px;
+  transform: rotate(-12deg);
+}
+
+.works-flower-right {
+  width: 80px;
+  height: 130px;
+  right: -5px;
+  top: 15px;
+  transform: rotate(14deg);
+}
+
+/* Flower beside the closing section */
+.closing-flower {
+  width: 90px;
+  height: 155px;
+  left: -8px;
+  bottom: 5px;
+  transform: rotate(-10deg);
+}
+
+/* Flowers around the review section */
+.reviews-flower-left {
+  width: 85px;
+  height: 145px;
+  left: -8px;
+  bottom: 15px;
+  transform: rotate(-8deg);
+}
+
+.reviews-flower-right {
+  width: 105px;
+  height: 165px;
+  right: -8px;
+  bottom: 5px;
+  transform: rotate(10deg);
+}
+
+
+/* =========================================================
+   4. HERO SECTION
+   Pink background, introduction text and four separate images.
+   Each image has its own position to match the Figma layout.
+   ========================================================= */
+
+.hero {
+  min-height: 690px;
+  background: var(--pink);
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 70px 6.2%;
+}
+
+.hero-inner {
+  width: 100%;
+  max-width: 1660px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 40% 60%;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-copy {
+  max-width: 560px;
+  position: relative;
+  z-index: 3;
+}
+
+.hero-copy h1 {
+  font-family: var(--heading-font);
+  font-size: clamp(42px, 4vw, 65px);
+  line-height: 1.3;
+  font-weight: 700;
+  color: #21131d;
+}
+
+.support {
+  color: var(--button-pink);
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(38px, 3.2vw, 54px);
+  line-height: 1.35;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 55px;
+}
+
+.support::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: var(--button-pink);
+  bottom: -4px;
+  left: 0;
+  transform: rotate(-4deg);
+  border-radius: 50%;
+}
+
+.hero-intro {
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.65;
+  max-width: 540px;
+  margin-bottom: 35px;
+}
+
+.drop-cap {
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--button-pink);
+  color: var(--white);
+  border: 1px solid var(--button-dark);
+  border-radius: 50px;
+  padding: 16px 34px;
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 19px;
+  transition: 0.25s ease;
+}
+
+.hero-button {
+  min-width: 280px;
+}
+
+
+/* Four-image hero arrangement:
+   These are not equal cards or a regular grid.
+   Their individual positions create the overlapping Figma composition. */
+
+.image-collage {
+  width: 100%;
+  height: 520px;
+  position: relative;
+  margin-left: 5px;
+}
+
+/* Top-left image: baking */
+.image-collage img {
+  position: absolute;
+  object-fit: cover;
+  border: 2px solid var(--button-pink);
+  border-radius: 20px;
+  box-shadow: 0 3px 8px rgba(95, 43, 68, 0.12);
+}
+
+.collage-baking {
+  width: 43%;
+  height: 37%;
+  left: 12%;
+  top: 7%;
+  z-index: 1;
+}
+
+/* Top-right image: cosmetics */
+.collage-cosmetics {
+  width: 43%;
+  height: 56%;
+  left: 49%;
+  top: 1%;
+  z-index: 3;
+}
+
+/* Middle-left image: pottery
+   Its position is lowered to leave a visible gap from baking. */
+/* Middle-left image: pottery
+   Positioned lower than baking to create a visible pink gap. */
+.collage-pottery {
+  width: 46%;
+  height: 52%;
+  left: 2%;
+  top: 47%;
+  z-index: 2;
+}
+
+/* Bottom-right image: jewellery */
+.collage-jewellery {
+  width: 47%;
+  height: 45%;
+  left: 39%;
+  top: 68%;
+  z-index: 4;
+}
+
+
+/* =========================================================
+   5. SHARED SECTION HEADING STYLES
+   Used by Benefits, How It Works and Customer Reviews
+   ========================================================= */
+
+.section {
+  position: relative;
+  padding: 90px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 55px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: #b77b95;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  font-family: var(--heading-font);
+  font-size: clamp(30px, 3vw, 42px);
+  color: var(--plum);
+  margin-bottom: 12px;
+}
+
+.section-heading > p:last-child {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   6. BENEFITS SECTION
+   Four benefit items and their icons from images/icon
+   ========================================================= */
+
+.benefits-section {
+  background: var(--light-pink);
+  padding-top: 75px;
+  padding-bottom: 95px;
+}
+
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 35px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.benefit-card {
+  text-align: center;
+  padding: 5px 10px;
+}
+
+.icon-circle {
+  width: 66px;
+  height: 66px;
+  background: #fae5ee;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 18px;
+}
+
+.icon-circle img {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+}
+
+.benefit-card h3 {
+  font-family: var(--body-font);
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.benefit-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   7. HOW STARTUPSAKHI WORKS
+   Four steps with slightly larger numbers, titles and descriptions
+   ========================================================= */
+
+.works-section {
+  background: var(--pink);
+  padding-top: 90px;
+  padding-bottom: 105px;
+}
+
+.works-section .section-heading {
+  margin-bottom: 65px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 55px;
+  max-width: 1500px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.step-card {
+  padding: 0 5px;
+}
+
+.step-number {
+  display: block;
+  color: #b77b95;
+  font-family: var(--heading-font);
+  font-size: 29px;
+  margin-bottom: 22px;
+}
+
+.step-card h3 {
+  font-family: var(--heading-font);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--plum);
+  margin-bottom: 15px;
+}
+
+.step-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+
+/* =========================================================
+   8. CLOSING SECTION
+   White background, final message, button and transparent lady image
+   ========================================================= */
+
+.closing-section {
+  background: var(--light-pink);
+  min-height: 480px;
+  padding: 65px 7%;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  gap: 20px;
+}
+
+.closing-copy {
+  position: relative;
+  z-index: 2;
+  padding-left: 25px;
+}
+
+.closing-copy h2 {
+  font-family: var(--heading-font);
+  font-size: clamp(35px, 3.4vw, 50px);
+  line-height: 1.55;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--plum);
+  margin-bottom: 25px;
+}
+
+.closing-description {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 650px;
+  margin-bottom: 30px;
+}
+
+.closing-button {
+  font-size: 17px;
+  font-style: normal;
+  padding: 16px 30px;
+}
+
+.closing-image-wrap {
+  width: 100%;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.closing-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  background: transparent;
+}
+
+
+/* =========================================================
+   9. CUSTOMER REVIEWS
+   Three testimonial columns and decorative side flowers
+   ========================================================= */
+
+.reviews-section {
+  background: var(--pink);
+  padding-top: 85px;
+  padding-bottom: 75px;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 55px;
+  max-width: 1450px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.testimonial {
+  padding: 10px;
+}
+
+.testimonial blockquote {
+  font-family: var(--heading-font);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--plum);
+  margin-bottom: 25px;
+}
+
+.divider {
+  display: block;
+  width: 38px;
+  height: 1px;
+  background: #bd829b;
+  margin-bottom: 15px;
+}
+
+.testimonial figcaption {
+  font-family: var(--body-font);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.illustrative {
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 45px;
+}
+
+
+/* =========================================================
+   10. FOOTER
+   Dark plum background and larger, slightly bolder footer text
+   ========================================================= */
+
+footer {
+  background: var(--plum);
+  color: var(--white);
+  padding: 55px 7% 25px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-bottom: 50px;
+}
+
+.footer-brand h2 {
+  font-family: var(--heading-font);
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.footer-brand p {
+  font-size: 15px;
+  color: #e6d4de;
+  font-weight: 500;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.footer-column h3 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.footer-column a {
+  color: #e6d4de;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.footer-note {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 12px;
+  font-weight: 500;
+  color: #e6d4de;
+}
+
+
+/* =========================================================
+   11. JOIN POPUP
+   Popup styling for the Join Now and Start Your Journey links
+   ========================================================= */
+
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 15, 27, 0.65);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop:target {
+  display: flex;
+}
+
+.join-modal {
+  width: min(100%, 460px);
+  background: var(--light-pink);
+  border-radius: 20px;
+  padding: 40px;
+  position: relative;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.join-modal h2 {
+  font-family: var(--heading-font);
+  font-size: 30px;
+  color: var(--plum);
+  margin-bottom: 12px;
+}
+
+.join-modal > p:not(.eyebrow) {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.close-button {
+  position: absolute;
+  right: 20px;
+  top: 12px;
+  font-size: 30px;
+  color: var(--plum);
+}
+
+.join-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.join-modal label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.join-modal input {
+  width: 100%;
+  border: 1px solid #e4c5d3;
+  background: white;
+  border-radius: 9px;
+  padding: 13px;
+  font-family: var(--body-font);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.join-modal input:focus {
+  outline: 2px solid var(--button-pink);
+}
+
+.join-modal button {
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+
+/* =========================================================
+   12. RESPONSIVE DESIGN
+   Tablet and mobile screen adjustments
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+  .hero {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .hero-inner {
+    grid-template-columns: 42% 58%;
+  }
+
+  .hero-copy h1 {
+    font-size: 45px;
+  }
+
+  .support {
+    font-size: 39px;
+    margin-bottom: 35px;
+  }
+
+  .hero-intro {
+    font-size: 17px;
+  }
+
+  .image-collage {
+    height: 430px;
+  }
+
+  .steps-grid {
+    gap: 25px;
+  }
+
+  .step-card h3 {
+    font-size: 18px;
+  }
+
+  .step-card p {
+    font-size: 13px;
+  }
+
+  .closing-section {
+    grid-template-columns: 52% 48%;
+  }
+}
+
+
+/* Tablet layout */
+@media (max-width: 800px) {
+
+  .navbar {
+    padding: 0 5%;
+    min-height: 70px;
+  }
+
+  .nav-links {
+    gap: 22px;
+    font-size: 15px;
+  }
+
+  .hero {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .hero-copy {
+    max-width: 650px;
+  }
+
+  .image-collage {
+    max-width: 650px;
+    height: 440px;
+    margin: 0 auto;
+  }
+
+  .benefit-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 45px;
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 45px;
+  }
+
+  .closing-section {
+    grid-template-columns: 1fr 1fr;
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .closing-copy {
+    padding-left: 0;
+  }
+
+  .closing-copy h2 {
+    font-size: 32px;
+  }
+
+  .closing-image-wrap {
+    height: 320px;
+  }
+
+  .testimonial-grid {
+    gap: 20px;
+  }
+
+  .testimonial blockquote {
+    font-size: 16px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+  .navbar {
+    min-height: 65px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .brand img {
+    width: 29px;
+    height: 29px;
+  }
+
+  .menu-button {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .menu-button span {
+    width: 25px;
+    height: 2px;
+    background: var(--plum);
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: #eee0e5;
+    padding: 20px;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav-toggle:checked ~ .nav-links {
+    display: flex;
+  }
+
+  .nav-join {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 55px 6% 60px;
+  }
+
+  .hero-copy h1 {
+    font-size: 40px;
+  }
+
+  .support {
+    font-size: 36px;
+    margin-bottom: 35px;
+  }
+
+  .hero-intro {
+    font-size: 16px;
+  }
+
+  .hero-button {
+    min-width: 220px;
+    font-size: 16px;
+  }
+
+  .image-collage {
+    height: 300px;
+  }
+
+  .collage-baking {
+    width: 45%;
+    height: 38%;
+    left: 5%;
+    top: 5%;
+  }
+
+  .collage-cosmetics {
+    width: 44%;
+    height: 54%;
+    left: 50%;
+    top: 0;
+  }
+
+  /* Mobile pottery image: maintain a small gap below baking */
+.collage-pottery {
+  width: 48%;
+  height: 48%;
+  left: 0;
+  top: 46%;
+}
+
+  .collage-jewellery {
+    width: 49%;
+    height: 46%;
+    left: 43%;
+    top: 65%;
+  }
+
+  .section {
+    padding: 65px 6%;
+  }
+
+  .section-heading {
+    margin-bottom: 40px;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+  }
+
+  .benefit-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 15px;
+  }
+
+  .benefit-card h3 {
+    font-size: 13px;
+  }
+
+  .benefit-card p {
+    font-size: 11px;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .step-number {
+    font-size: 25px;
+    margin-bottom: 12px;
+  }
+
+  .step-card h3 {
+    font-size: 16px;
+  }
+
+  .step-card p {
+    font-size: 12px;
+  }
+
+  .closing-section {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 60px 7%;
+  }
+
+  .closing-copy h2 {
+    font-size: 32px;
+  }
+
+  .closing-description {
+    font-size: 14px;
+  }
+
+  .closing-image-wrap {
+    height: 300px;
+  }
+
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .testimonial {
+    padding: 0;
+  }
+
+  .testimonial blockquote {
+    font-size: 17px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .footer-brand h2 {
+    font-size: 25px;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+  }
+
+  .footer-column h3 {
+    font-size: 11px;
+  }
+
+  .footer-column a {
+    font-size: 13px;
+  }
+
+  .footer-note {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .flower-decoration {
+    opacity: 0.85;
+  }
+
+  .hero-flower-left,
+  .works-flower-left,
+  .closing-flower,
+  .reviews-flower-left {
+    width: 65px;
+    height: 115px;
+  }
+
+  .hero-flower-right,
+  .works-flower-right,
+  .reviews-flower-right {
+    width: 60px;
+    height: 100px;
+  }
+
+  .join-modal {
+    padding: 30px 22px;
+  }
+}
+
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+/* =========================================================
+   13. HOVER EFFECTS
+   Makes images and content gently move forward on mouse hover
+   ========================================================= */
+
+/* Hero collage images */
+.image-collage img {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  cursor: pointer;
+}
+
+.image-collage img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 12px 25px rgba(73, 40, 58, 0.25);
+  z-index: 10;
+}
+
+/* Benefit cards */
+.benefit-card {
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.benefit-card:hover {
+  transform: translateY(-8px);
+}
+
+/* How It Works steps */
+.step-card {
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.step-card:hover {
+  transform: translateY(-7px);
+}
+
+/* Customer review cards */
+.testimonial {
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.testimonial:hover {
+  transform: translateY(-7px);
+}
+
+/* Closing section image */
+.closing-image {
+  transition: transform 0.4s ease;
+}
+
+.closing-image:hover {
+  transform: scale(1.04);
+}

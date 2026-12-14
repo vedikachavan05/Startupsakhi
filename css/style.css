@@ -82,6 +82,10 @@ a {
   width: 34px;
   height: 34px;
   object-fit: contain;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  flex-shrink: 0;
 }
 
 .nav-links {
@@ -121,20 +125,23 @@ a {
 
 /* =========================================================
    3. FLOWER DECORATIONS
-   Individual flower images are positioned around the page.
-   Different sizes and positions create a natural, uneven look.
+   Individual flower images positioned around the page.
    ========================================================= */
 
 .flower-decoration {
   position: absolute;
   z-index: 1;
   pointer-events: none;
+  display: block;
+  visibility: visible;
+  opacity: 1;
 }
 
 .flower-decoration img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  display: block;
 }
 
 /* Hero flower at the lower-left edge */
@@ -202,13 +209,13 @@ a {
 /* =========================================================
    4. HERO SECTION
    Pink background, introduction text and four separate images.
-   Each image has its own position to match the Figma layout.
    ========================================================= */
 
 .hero {
   min-height: 690px;
   background: var(--pink);
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   padding: 70px 6.2%;
@@ -298,9 +305,7 @@ a {
 }
 
 
-/* Four-image hero arrangement:
-   These are not equal cards or a regular grid.
-   Their individual positions create the overlapping Figma composition. */
+/* Four-image hero arrangement */
 
 .image-collage {
   width: 100%;
@@ -309,7 +314,6 @@ a {
   margin-left: 5px;
 }
 
-/* Top-left image: baking */
 .image-collage img {
   position: absolute;
   object-fit: cover;
@@ -318,6 +322,7 @@ a {
   box-shadow: 0 3px 8px rgba(95, 43, 68, 0.12);
 }
 
+/* Baking */
 .collage-baking {
   width: 43%;
   height: 37%;
@@ -326,7 +331,7 @@ a {
   z-index: 1;
 }
 
-/* Top-right image: cosmetics */
+/* Cosmetics */
 .collage-cosmetics {
   width: 43%;
   height: 56%;
@@ -335,10 +340,7 @@ a {
   z-index: 3;
 }
 
-/* Middle-left image: pottery
-   Its position is lowered to leave a visible gap from baking. */
-/* Middle-left image: pottery
-   Positioned lower than baking to create a visible pink gap. */
+/* Pottery */
 .collage-pottery {
   width: 46%;
   height: 52%;
@@ -347,7 +349,7 @@ a {
   z-index: 2;
 }
 
-/* Bottom-right image: jewellery */
+/* Jewellery */
 .collage-jewellery {
   width: 47%;
   height: 45%;
@@ -359,11 +361,11 @@ a {
 
 /* =========================================================
    5. SHARED SECTION HEADING STYLES
-   Used by Benefits, How It Works and Customer Reviews
    ========================================================= */
 
 .section {
   position: relative;
+  isolation: isolate;
   padding: 90px 7%;
 }
 
@@ -399,10 +401,12 @@ a {
 
 /* =========================================================
    6. BENEFITS SECTION
-   Four benefit items and their icons from images/icon
+   Four benefit items and their icons
    ========================================================= */
 
 .benefits-section {
+  position: relative;
+  isolation: isolate;
   background: var(--light-pink);
   padding-top: 75px;
   padding-bottom: 95px;
@@ -457,10 +461,11 @@ a {
 
 /* =========================================================
    7. HOW STARTUPSAKHI WORKS
-   Four steps with slightly larger numbers, titles and descriptions
    ========================================================= */
 
 .works-section {
+  position: relative;
+  isolation: isolate;
   background: var(--pink);
   padding-top: 90px;
   padding-bottom: 105px;
@@ -509,10 +514,11 @@ a {
 
 /* =========================================================
    8. CLOSING SECTION
-   White background, final message, button and transparent lady image
    ========================================================= */
 
 .closing-section {
+  position: relative;
+  isolation: isolate;
   background: var(--light-pink);
   min-height: 480px;
   padding: 65px 7%;
@@ -573,10 +579,11 @@ a {
 
 /* =========================================================
    9. CUSTOMER REVIEWS
-   Three testimonial columns and decorative side flowers
    ========================================================= */
 
 .reviews-section {
+  position: relative;
+  isolation: isolate;
   background: var(--pink);
   padding-top: 85px;
   padding-bottom: 75px;
@@ -630,7 +637,6 @@ a {
 
 /* =========================================================
    10. FOOTER
-   Dark plum background and larger, slightly bolder footer text
    ========================================================= */
 
 footer {
@@ -693,7 +699,6 @@ footer {
 
 /* =========================================================
    11. JOIN POPUP
-   Popup styling for the Join Now and Start Your Journey links
    ========================================================= */
 
 .modal-backdrop {
@@ -776,7 +781,6 @@ footer {
 
 /* =========================================================
    12. RESPONSIVE DESIGN
-   Tablet and mobile screen adjustments
    ========================================================= */
 
 @media (max-width: 1050px) {
@@ -991,13 +995,12 @@ footer {
     top: 0;
   }
 
-  /* Mobile pottery image: maintain a small gap below baking */
-.collage-pottery {
-  width: 48%;
-  height: 48%;
-  left: 0;
-  top: 46%;
-}
+  .collage-pottery {
+    width: 48%;
+    height: 48%;
+    left: 0;
+    top: 46%;
+  }
 
   .collage-jewellery {
     width: 49%;
@@ -1131,21 +1134,8 @@ footer {
 }
 
 
-/* Respect users who prefer reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-  }
-}
 /* =========================================================
    13. HOVER EFFECTS
-   Makes images and content gently move forward on mouse hover
    ========================================================= */
 
 /* Hero collage images */
@@ -1197,4 +1187,22 @@ footer {
 
 .closing-image:hover {
   transform: scale(1.04);
+}
+
+
+/* =========================================================
+   14. ACCESSIBILITY
+   Respect users who prefer reduced motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

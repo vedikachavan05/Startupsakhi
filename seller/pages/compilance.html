@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>StartupSakhi — Business Compliance</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared seller header and footer -->
+  <link rel="stylesheet" href="../../css/categoryselection.css">
+
+  <!-- Compliance page styling -->
+  <link rel="stylesheet" href="../../css/compilance.css">
+</head>
+
+<body>
+
+  <!-- Decorative flowers -->
+  <img src="../../assets/category_selection_seller/decorator_items/flower1.png"
+       class="side-decor side-decor-left" alt="" aria-hidden="true">
+
+  <img src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+       class="side-decor side-decor-right" alt="" aria-hidden="true">
+
+
+  <!-- HEADER -->
+  <header class="top-header">
+
+    <div class="header-inner">
+      <a href="#" class="brand-logo">
+        <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+             alt="StartupSakhi Logo" class="logo-img">
+        <span class="brand-name">StartupSakhi</span>
+      </a>
+
+      <a href="business_info.html" class="back-home-link">
+        <span class="arrow">←</span> Back
+      </a>
+    </div>
+
+    <!-- ONBOARDING PROGRESS -->
+    <nav class="stepper" aria-label="Onboarding progress">
+
+      <div class="step completed">
+        <div class="step-circle">✓</div>
+        <span class="step-label">CATEGORY</span>
+      </div>
+
+      <div class="step-line completed-line"></div>
+
+      <div class="step completed">
+        <div class="step-circle">✓</div>
+        <span class="step-label">ACCOUNT</span>
+      </div>
+
+      <div class="step-line completed-line"></div>
+
+      <div class="step completed">
+        <div class="step-circle">✓</div>
+        <span class="step-label">BUSINESS</span>
+      </div>
+
+      <div class="step-line completed-line"></div>
+
+      <div class="step active">
+        <div class="step-circle">4</div>
+        <span class="step-label">COMPLIANCE</span>
+      </div>
+
+    </nav>
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="compliance-main">
+
+    <section class="compliance-card">
+
+      <div class="compliance-heading">
+        <p class="eyebrow">BUSINESS COMPLIANCE</p>
+
+        <h1>Let’s keep your business ready.</h1>
+
+        <p class="heading-description">
+          We’ll only ask for documents relevant to your business category.
+        </p>
+      </div>
+
+
+      <form id="complianceForm" novalidate>
+
+        <!-- GST REGISTRATION -->
+        <div class="compliance-question">
+
+          <div class="question-icon">GST</div>
+
+          <div class="question-content">
+            <h3>Do you have a GST registration?</h3>
+            <p>Required for businesses that need GST registration.</p>
+          </div>
+
+          <div class="choice-group">
+            <label class="choice-option">
+              <input type="radio" name="gstStatus" value="yes">
+              <span>Yes</span>
+            </label>
+
+            <label class="choice-option">
+              <input type="radio" name="gstStatus" value="no">
+              <span>No</span>
+            </label>
+          </div>
+
+        </div>
+
+
+        <!-- GST DOCUMENT UPLOAD -->
+        <div class="upload-section" id="gstUploadSection">
+
+          <div class="upload-heading">
+            <div>
+              <h3>GST Registration Certificate</h3>
+              <p>Upload your certificate if available.</p>
+            </div>
+            <span class="optional-tag">Optional</span>
+          </div>
+
+          <label class="upload-box" for="gstDocument">
+            <span class="upload-icon">↑</span>
+            <span class="upload-text">
+              <strong>Choose a file</strong> or drag it here
+              <small>PDF, JPG or PNG · Maximum 5 MB</small>
+            </span>
+          </label>
+
+          <input type="file" id="gstDocument"
+                 accept=".pdf,.jpg,.jpeg,.png" hidden>
+
+          <div class="file-preview" id="gstFilePreview"></div>
+
+        </div>
+
+
+        <!-- FSSAI REGISTRATION -->
+        <div class="compliance-question">
+
+          <div class="question-icon fssai-icon">FSSAI</div>
+
+          <div class="question-content">
+            <h3>Do you have an FSSAI licence?</h3>
+            <p>Relevant to food businesses and food-related products.</p>
+          </div>
+
+          <div class="choice-group fssai-choices">
+
+            <label class="choice-option">
+              <input type="radio" name="fssaiStatus" value="yes">
+              <span>Yes</span>
+            </label>
+
+            <label class="choice-option">
+              <input type="radio" name="fssaiStatus" value="no">
+              <span>No</span>
+            </label>
+
+            <label class="choice-option">
+              <input type="radio" name="fssaiStatus" value="na">
+              <span>Not applicable</span>
+            </label>
+
+          </div>
+
+        </div>
+
+
+        <!-- FSSAI DOCUMENT UPLOAD -->
+        <div class="upload-section" id="fssaiUploadSection">
+
+          <div class="upload-heading">
+            <div>
+              <h3>FSSAI Registration Certificate</h3>
+              <p>Upload your licence if available.</p>
+            </div>
+            <span class="optional-tag">Optional</span>
+          </div>
+
+          <label class="upload-box" for="fssaiDocument">
+            <span class="upload-icon">↑</span>
+            <span class="upload-text">
+              <strong>Choose a file</strong> or drag it here
+              <small>PDF, JPG or PNG · Maximum 5 MB</small>
+            </span>
+          </label>
+
+          <input type="file" id="fssaiDocument"
+                 accept=".pdf,.jpg,.jpeg,.png" hidden>
+
+          <div class="file-preview" id="fssaiFilePreview"></div>
+
+        </div>
+
+
+        <!-- HELP SECTION -->
+        <div class="compliance-help">
+
+          <div class="help-icon">i</div>
+
+          <div class="help-content">
+            <h3>Not sure where to begin?</h3>
+            <p>Our simple guides explain what you may need for your business.</p>
+          </div>
+
+          <a href="#" id="viewGuides">View guides →</a>
+
+        </div>
+
+
+        <!-- OPTIONAL DOCUMENTS MESSAGE -->
+        <div class="later-note">
+          <span>✿</span>
+          You can add business information or upload documents later.
+        </div>
+
+
+        <!-- FORM FEEDBACK -->
+        <p id="complianceMessage" class="form-message"
+           role="status" aria-live="polite"></p>
+
+
+        <!-- BOTTOM ACTION -->
+        <div class="compliance-actions">
+
+          <a href="business_info.html" class="back-link">
+            ← Previous step
+          </a>
+
+          <button type="submit" class="complete-button">
+            Complete setup <span>→</span>
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER — SAME AS OTHER SELLER PAGES -->
+  <footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <h2>StartupSakhi</h2>
+        </div>
+        <p>A little support for big dreams.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>EXPLORE</h3>
+        <a href="../../index.html#home">Home</a>
+        <a href="../../index.html#benefits">About</a>
+        <a href="../../index.html#works">How it works</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>CONNECT</h3>
+        <a href="../../index.html#join">Contact us</a>
+        <a href="mailto:hello@startupsakhi.com">hello@startupsakhi.com</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>FOLLOW ALONG</h3>
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+      </div>
+
+    </div>
+
+    <div class="footer-note">
+      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+      Made for small businesses with big dreams
+    </div>
+
+  </footer>
+
+  <script src="../../js/compliance.js"></script>
+
+</body>
+</html>

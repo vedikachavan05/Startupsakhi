@@ -1,0 +1,709 @@
+/* ==========================================================================
+   1. THEME COLOR VARIABLES
+   Edit these hex values anytime to recolor the entire page easily.
+   ========================================================================== */
+/* ==========================================================================
+   1. GLOBAL SETTINGS & LANDING PAGE PALETTE
+   ========================================================================== */
+:root {
+  /* Your Landing Page Core Variables */
+  --pink: #f9dfeb;
+  --light-pink: #fffafb;
+  --soft-pink: #f8e4ed;
+  --button-pink: #c76891;
+  --button-dark: #a94f77;
+  --plum: #49283a;
+  --text: #34202c;
+  --muted: #8b7b83;
+  --white: #ffffff;
+
+  --heading-font: "Playfair Display", Georgia, serif;
+  --body-font: "Poppins", Arial, sans-serif;
+
+  /* Mapped Page Tokens (Automatically uses your palette above) */
+  --bg-page: var(--light-pink);                /* #fffafb page background */
+  --bg-card: var(--white);                     /* #ffffff main card */
+  --bg-subtle: var(--soft-pink);               /* #f8e4ed inner form box & selected card tint */
+  --bg-footer: var(--plum);                    /* #49283a deep plum footer */
+
+  --primary-maroon: var(--button-pink);        /* #c76891 headings, active step, buttons */
+  --primary-maroon-dark: var(--button-dark);   /* #a94f77 hover states */
+  --primary-border: var(--button-pink);        /* #c76891 selected card border */
+
+  --text-dark: var(--text);                    /* #34202c card titles & labels */
+  --text-muted: var(--muted);                  /* #8b7b83 subtitles & helper text */
+  --text-light: var(--light-pink);             /* #fffafb footer text */
+  --text-footer-muted: var(--pink);            /* #f9dfeb footer links & copyright */
+
+  --border-light: var(--pink);                 /* #f9dfeb subtle borders & dividers */
+  --shadow-card: 0 12px 36px rgba(73, 40, 58, 0.07);
+  --shadow-btn: 0 6px 18px rgba(199, 104, 145, 0.3);
+
+  --font-serif: var(--heading-font);
+  --font-sans: var(--body-font);
+}
+
+/* ==========================================================================
+   2. RESET & BASE STYLES
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Decorative Side Flowers / Line Art */
+.side-decor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+  max-width: 180px;
+}
+
+.side-decor-left {
+  left: -30px;
+  top: 52%;
+}
+
+.side-decor-right {
+  right: -30px;
+  top: 40%;
+}
+
+/* ==========================================================================
+   3. TOP HEADER & STEPPER
+   ========================================================================== */
+.top-header {
+  background-color: rgba(255, 255, 255, 0.75);
+  border-bottom: 1px solid var(--border-light);
+  padding: 16px 40px 22px;
+  position: relative;
+  z-index: 2;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  height: auto;
+}
+
+.logo-img {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--primary-maroon);
+}
+
+.back-home-link {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+
+.back-home-link:hover {
+  color: var(--primary-maroon);
+}
+
+/* Progress Stepper */
+.stepper {
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #f3eaec;
+  color: #9e888f;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #9e888f;
+}
+
+.step.active .step-circle {
+  background-color: var(--primary-maroon);
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(126, 37, 65, 0.14);
+}
+
+.step.active .step-label {
+  color: var(--primary-maroon);
+}
+
+.step-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-light);
+  margin: 0 12px 18px;
+}
+
+/* ==========================================================================
+   4. MAIN ONBOARDING CONTAINER
+   ========================================================================== */
+.main-wrapper {
+  max-width: 1120px;
+  margin: 34px auto 60px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.onboarding-card {
+  background-color: var(--bg-card);
+  border-radius: 28px;
+  padding: 48px 52px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(239, 226, 229, 0.8);
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.card-header h1 {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: var(--primary-maroon);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   5. CATEGORY SELECTION GRID
+   ========================================================================== */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.category-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  border-radius: 18px;
+  padding: 12px 12px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.category-card:hover {
+  border-color: var(--primary-border);
+  transform: translateY(-2px);
+}
+
+.category-card.selected {
+  background-color: var(--bg-subtle);
+  border-color: var(--primary-border);
+  box-shadow: 0 6px 20px rgba(126, 37, 65, 0.08);
+}
+
+.card-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background-color: #f3e8ea;
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Top-right selection circle indicator */
+.check-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: transparent;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.category-card.selected .check-badge {
+  background-color: var(--primary-maroon);
+  color: #ffffff;
+}
+
+.category-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   6. UPDATED "MAKE IT MORE SPECIFIC" FORM BOX
+   ========================================================================== */
+.specific-box {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 28px 32px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Small maroon accent line at top-left of box */
+.specific-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 32px;
+  width: 56px;
+  height: 3px;
+  background-color: var(--primary-maroon);
+  border-radius: 0 0 4px 4px;
+}
+
+.specific-box h2 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--primary-maroon);
+  margin-bottom: 20px;
+}
+
+.specific-form {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr auto;
+  gap: 18px;
+  align-items: end;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.form-group input,
+.form-group select {
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background-color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.form-group input[readonly] {
+  background-color: #f6ecef;
+  font-weight: 600;
+  color: var(--primary-maroon);
+  cursor: default;
+}
+
+.form-group select:focus {
+  border-color: var(--primary-maroon);
+}
+
+.btn-proceed {
+  height: 46px;
+  padding: 0 28px;
+  border-radius: 10px;
+  border: none;
+  background-color: var(--primary-maroon);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-proceed:hover {
+  background-color: var(--primary-maroon-dark);
+}
+
+/* ==========================================================================
+   7. CARD FOOTER NAVIGATION & HELPER LINK
+   ========================================================================== */
+.card-divider {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: 34px 0 26px;
+}
+
+.card-footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-back {
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background-color: #ffffff;
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+  border-color: var(--primary-maroon);
+  color: var(--primary-maroon);
+}
+
+.btn-continue {
+  padding: 13px 32px;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--primary-maroon);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-btn);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-continue:hover {
+  background-color: var(--primary-maroon-dark);
+  transform: translateY(-1px);
+}
+
+.help-text {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.help-text a {
+  color: var(--primary-maroon);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+
+/* ==========================================================================
+   SHARED FOOTER STYLES (Consistent across all pages, zero bottom gap)
+   ========================================================================== */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer,
+#contact {
+  background-color: var(--plum, #49283a);
+  color: var(--light-pink, #fffafb);
+  padding: 56px 40px 16px;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.footer-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.2fr 1fr;
+  gap: 40px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(249, 223, 235, 0.16);
+}
+
+.footer-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.footer-logo-img {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer-brand h2 {
+  font-family: var(--heading-font, "Playfair Display", Georgia, serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--white, #ffffff);
+  margin: 0;
+}
+
+.footer-brand p {
+  font-family: var(--body-font, "Poppins", Arial, sans-serif);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--pink, #f9dfeb);
+  max-width: 280px;
+  margin: 0;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-column h3 {
+  font-family: var(--body-font, "Poppins", Arial, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white, #ffffff);
+  margin: 0 0 6px;
+}
+
+.footer-column a {
+  font-family: var(--body-font, "Poppins", Arial, sans-serif);
+  font-size: 0.88rem;
+  color: var(--pink, #f9dfeb);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+  color: var(--white, #ffffff);
+}
+
+.footer-note {
+  max-width: 1120px;
+  margin: 14px auto 0;
+  padding-bottom: 0;
+  text-align: left;
+  font-family: var(--body-font, "Poppins", Arial, sans-serif);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--pink, #f9dfeb);
+  opacity: 0.88;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINT (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .site-footer,
+  #contact {
+    padding: 40px 24px 14px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+    padding-bottom: 28px;
+  }
+
+  .footer-brand h2 {
+    font-size: 25px;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+  }
+
+  .footer-column h3 {
+    font-size: 11px;
+  }
+
+  .footer-column a {
+    font-size: 13px;
+  }
+
+  .footer-note {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+}
+/* ==========================================================================
+   YOUR RESPONSIVE FOOTER SETTINGS (Tablet / Mobile)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .site-footer {
+    padding: 40px 24px 12px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .footer-brand h2 {
+    font-size: 25px;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+  }
+
+  .footer-column h3 {
+    font-size: 11px;
+  }
+
+  .footer-column a {
+    font-size: 13px;
+  }
+
+  .footer-note {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+}
+
+/* Responsive Footer Adjustment */
+@media (max-width: 960px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   9. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 960px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .specific-form {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .top-header {
+    padding: 14px 20px 18px;
+  }
+
+  .onboarding-card {
+    padding: 32px 20px;
+  }
+
+  .card-header h1 {
+    font-size: 1.85rem;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}

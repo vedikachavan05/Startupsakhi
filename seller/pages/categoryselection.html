@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StartupSakhi — Seller Onboarding</title>
+
+  <!-- Google Fonts matching the serif headings and clean sans-serif UI -->
+  <!-- Google Fonts matching your landing page -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- External CSS File -->
+  <link rel="stylesheet" href="../../css/categoryselection.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       DECORATIVE SIDE FLOWERS / MANDALA ACCENTS
+       Replace 'src' with your transparent PNG/SVG floral artwork
+  ========================================================== -->
+  <img 
+    src="../../assets/category_selection_seller/decorator_items/flower1.png" 
+    alt="" 
+    aria-hidden="true" 
+    class="side-decor side-decor-left" 
+  />
+  <img 
+    src="../../assets/category_selection_seller/decorator_items/flower2.jpg" 
+    alt="" 
+    aria-hidden="true" 
+    class="side-decor side-decor-right" 
+  />
+
+  <!-- =========================================================
+       TOP HEADER & STEPPER NAVIGATION
+  ========================================================== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <!-- Brand Logo (Change 'src' to your new logo file path) -->
+      <a href="#" class="brand-logo">
+        <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png" alt="StartupSakhi Logo" class="logo-img" />
+        <span class="brand-name">StartupSakhi</span>
+      </a>
+
+      <!-- Back Link -->
+      <a href="index.html" class="back-home-link">
+        <span class="arrow">←</span> Back to seller home
+      </a>
+    </div>
+
+    <!-- 4-Step Progress Bar -->
+    <nav class="stepper" aria-label="Onboarding progress">
+      <div class="step active">
+        <div class="step-circle">1</div>
+        <span class="step-label">CATEGORY</span>
+      </div>
+      <div class="step-line"></div>
+
+      <div class="step">
+        <div class="step-circle">2</div>
+        <span class="step-label">ACCOUNT</span>
+      </div>
+      <div class="step-line"></div>
+
+      <div class="step">
+        <div class="step-circle">3</div>
+        <span class="step-label">BUSINESS</span>
+      </div>
+      <div class="step-line"></div>
+
+      <div class="step">
+        <div class="step-circle">4</div>
+        <span class="step-label">COMPLIANCE</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT CARD
+  ========================================================== -->
+  <main class="main-wrapper">
+    <section class="onboarding-card">
+      
+      <!-- Section Heading -->
+      <div class="card-header">
+        <p class="eyebrow">BEGIN YOUR SELLER JOURNEY</p>
+        <h1>What do you want to sell?</h1>
+        <p class="subtitle">Choose the category that best describes your business.</p>
+      </div>
+
+      <!-- 8-Category Grid (4 columns x 2 rows on desktop) -->
+      <div class="category-grid" id="categoryGrid">
+
+        <!-- Card 1: Pottery & Ceramics -->
+        <div class="category-card" data-category="Pottery & Ceramics" tabindex="0" role="button">
+          <div class="card-img-wrap">
+            <!-- Category Image: Pottery & Ceramics -->
+            <img src="../../assets/category_selection_seller/images/category-pottery.jpeg" alt="Pottery & Ceramics" />
+            <span class="check-badge" aria-hidden="true">✓</span>
+          </div>
+          <h3>Pottery &amp;<br>Ceramics</h3>
+        </div>
+
+        <!-- Card 2: Handicrafts -->
+        <div class="category-card" data-category="Handicrafts" tabindex="0" role="button">
+          <div class="card-img-wrap">
+            <!-- Category Image: Handicrafts -->
+            <img src="../../assets/category_selection_seller/images/category-handicrafts.jpeg" alt="Handicrafts" />
+            <span class="check-badge" aria-hidden="true">✓</span>
+          </div>
+          <h3>Handicrafts</h3>
+        </div>
+
+        <!-- Card 3: Homemade Food (Selected by default) -->
+        <div class="category-card selected" data-category="Homemade Food" tabindex="0" role="button">
+          <div class="card-img-wrap">
+            <!-- Category Image: Homemade Food -->
+            <img src="../../assets/category_selection_seller/images/category-food.jpeg" alt="Homemade Food" />
+            <span class="check-badge" aria-hidden="true">✓</span>
+          </div>
+          <h3>Homemade Food</h3>
+        </div>
+
+        <!-- Card 4: Jewellery & Accessories -->
+        <div class="category-card" data-category="Jewellery & Accessories" tabindex="0" role="button">
+          <div class="card-img-wrap">
+            <!-- Category Image: Jewellery & Accessories -->
+            <img src="../../assets/category_selection_seller/images/category-jewellery.jpeg" alt="Jewellery & Accessories" />
+            <span class="check-badge" aria-hidden="true">✓</span>
+          </div>
+          <h3>Jewellery &amp;<br>Accessories</h3>
+        </div>
+
+        <!-- Card 5: Textiles & Fashion -->
+        <div class="category-card" data-category="Textiles & Fashion" tabindex="0" role="button">
+          <div class="card-img-wrap">
+            <!-- Category Image: Textiles & Fashion -->
+            <img src="../../assets/category_selection_seller/images/category-textiles.jpeg" alt="Textiles & Fashion" />
+            <span class="check-badge" aria-hidden="true">✓</span>
+          </div>
+          <h3>Textiles &amp;<br>Fashion</h3>
+        </div>
+
+        <!-- Card 6: Home Decor -->
+        <div class="category-card" data-category="Home Decor" tabindex="0" role="button">
+          <div class="card-img-wrap">
+            <!-- Category Image: Home Decor -->
+            <img src="../../assets/category_selection_seller/images/category-home-decor.jpeg" alt="Home Decor" />
+            <span class="check-badge" aria-hidden="true">✓</span>
+          </div>
+          <h3>Home Decor</h3>
+        </div>
+
+        <!-- Card 7: Beauty & Skincare -->
+        <div class="category-card" data-category="Beauty & Skincare" tabindex="0" role="button">
+          <div class="card-img-wrap">
+            <!-- Category Image: Beauty & Skincare -->
+            <img src="../../assets/category_selection_seller/images/category-beauty.jpeg" alt="Beauty & Skincare" />
+            <span class="check-badge" aria-hidden="true">✓</span>
+          </div>
+          <h3>Beauty &amp;<br>Skincare</h3>
+        </div>
+
+        <!-- Card 8: Art & Paintings -->
+        <div class="category-card" data-category="Art & Paintings" tabindex="0" role="button">
+          <div class="card-img-wrap">
+            <!-- Category Image: Art & Paintings -->
+            <img src="../../assets/category_selection_seller/images/category-art.jpeg" alt="Art & Paintings" />
+            <span class="check-badge" aria-hidden="true">✓</span>
+          </div>
+          <h3>Art &amp; Paintings</h3>
+        </div>
+
+      </div>
+
+      <!-- =========================================================
+           UPDATED "MAKE IT MORE SPECIFIC" COMPACT FORM BLOCK
+      ========================================================== -->
+      <div class="specific-box">
+        <div class="specific-accent-bar"></div>
+        <p class="eyebrow">MAKE IT MORE SPECIFIC</p>
+        <h2>Refine your product focus</h2>
+
+        <form id="specificForm" class="specific-form">
+          <!-- Field 1: Displays the currently chosen category -->
+          <div class="form-group">
+            <label for="chosenCategory">Chosen Category</label>
+            <input 
+              type="text" 
+              id="chosenCategory" 
+              name="chosenCategory" 
+              value="Homemade Food" 
+              readonly 
+            />
+          </div>
+
+          <!-- Field 2: Dropdown list of items/specialties for that category -->
+          <div class="form-group">
+            <label for="itemSelect">Select Item / Specialty</label>
+            <select id="itemSelect" name="itemSelect" required>
+              <!-- Populated dynamically via script.js -->
+            </select>
+          </div>
+
+          <!-- Field 3: Proceed button inside the specific block -->
+          <div class="form-group form-action">
+            <button type="submit" class="btn-proceed">Proceed</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Divider Line -->
+      <hr class="card-divider" />
+
+      <!-- Bottom Card Navigation Buttons -->
+      <div class="card-footer-nav">
+        <button type="button" class="btn-back" id="btnBack">
+          <span>←</span> Back
+        </button>
+        <button type="button" class="btn-continue" id="btnContinue">
+          Continue <span>→</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- Helper Link Below Card -->
+    <p class="help-text">
+      Not sure where your products fit? <a href="#">Our seller team can help you decide.</a>
+    </p>
+  </main>
+
+  <!-- =========================================================
+       FOOTER SECTION ('DREAM • CREATE • GROW' REMOVED)
+  ========================================================== -->
+ <!-- =========================================================
+       FOOTER: Brand description, Explore links, Connect & Social links
+  ========================================================== -->
+  
+  <!-- =========================================================
+     SHARED FOOTER: Consistent across all pages
+========================================================== -->
+<footer id="contact" class="site-footer">
+
+  <div class="footer-grid">
+
+    <!-- Brand Column (Update logo 'src' to your shared light logo path) -->
+    <div class="footer-brand">
+      <div class="footer-brand-row">
+        <!--<img src="assets/images/logo-light.png" alt="StartupSakhi Logo" class="footer-logo-img" />-->        <h2>StartupSakhi</h2>
+      </div>
+      <p>A little support for big dreams.</p>
+    </div>
+
+    <!-- Explore Column -->
+    <div class="footer-column">
+      <h3>EXPLORE</h3>
+      <a href="index.html#home">Home</a>
+      <a href="index.html#benefits">About</a>
+      <a href="index.html#works">How it works</a>
+    </div>
+
+    <!-- Connect Column -->
+    <div class="footer-column">
+      <h3>CONNECT</h3>
+      <a href="index.html#join">Contact us</a>
+      <a href="mailto:hello@startupsakhi.com">hello@startupsakhi.com</a>
+    </div>
+
+    <!-- Follow Along Column -->
+    <div class="footer-column">
+      <h3>FOLLOW ALONG</h3>
+      <a href="#contact">Instagram</a>
+      <a href="#contact">LinkedIn</a>
+      <a href="#contact">Pinterest</a>
+    </div>
+
+  </div>
+
+  <!-- Bottom Copyright Note -->
+  <div class="footer-note">
+    © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;Made for small businesses with big dreams
+  </div>
+
+</footer>
+
+</div>
+
+
+  <!-- Floating Help Button 
+  <button type="button" class="floating-help-btn" aria-label="Help">?</button>
+-->
+  <!-- External JavaScript File -->
+  <script src="../../js/category_selection.js"></script>
+</body>
+</html>

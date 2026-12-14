@@ -1,11 +1,13 @@
+
 /**
  * StartupSakhi - Seller Category Onboarding Script
- * Handles category card selection, dynamic item dropdown population,
- * and form submission.
+ * Handles category selection, dynamic specialties,
+ * saving seller selections and navigation to Account page.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Mapping of each category to its selectable items/specialties
+
+  // 1. Category to specialty mapping
   const categoryItemsMap = {
     "Pottery & Ceramics": [
       "Terracotta Cookware & Pots",
@@ -14,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Clay Diya & Festiveware",
       "Other Pottery Items"
     ],
+
     "Handicrafts": [
       "Bamboo & Cane Baskets",
       "Wooden Carvings & Boxes",
@@ -21,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Macrame & Jute Crafts",
       "Other Handicrafts"
     ],
+
     "Homemade Food": [
       "Cakes & Desserts",
       "Cookies & Biscuits",
@@ -31,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Homemade Masalas",
       "Other Food Items"
     ],
+
     "Jewellery & Accessories": [
       "Terracotta & Clay Jewellery",
       "Kundan & Festive Sets",
@@ -38,6 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Handmade Earrings & Jhumkas",
       "Other Jewellery"
     ],
+
     "Textiles & Fashion": [
       "Handloom Sarees & Dupattas",
       "Block-Printed Kurtis & Fabrics",
@@ -45,6 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Handmade Bags & Pouches",
       "Other Apparel"
     ],
+
     "Home Decor": [
       "Scented & Soy Candles",
       "Hand-Painted Wall Plates",
@@ -52,6 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Brass & Metal Decor",
       "Other Decor Items"
     ],
+
     "Beauty & Skincare": [
       "Handmade Herbal Soaps",
       "Organic Lip Balms & Scrubs",
@@ -59,6 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Rosewater & Facial Mists",
       "Other Skincare Products"
     ],
+
     "Art & Paintings": [
       "Madhubani & Warli Folk Art",
       "Canvas & Watercolor Paintings",
@@ -68,7 +77,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ]
   };
 
-  // 2. DOM Element References
+
+  // 2. DOM Elements
   const categoryCards = document.querySelectorAll(".category-card");
   const chosenCategoryInput = document.getElementById("chosenCategory");
   const itemSelect = document.getElementById("itemSelect");
@@ -76,96 +86,129 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnContinue = document.getElementById("btnContinue");
   const btnBack = document.getElementById("btnBack");
 
-  /**
-   * Populates the 'Select Item / Specialty' dropdown based on chosen category
-   * @param {string} categoryName 
-   */
+
+  // 3. Populate specialty dropdown
   function updateItemDropdown(categoryName) {
-    const items = categoryItemsMap[categoryName] || ["General Item"];
-    itemSelect.innerHTML = ""; // Clear existing options
 
-    // Default placeholder option
-    const placeholderOption = document.createElement("option");
-    placeholderOption.value = "";
-    placeholderOption.textContent = "-- Select an item --";
-    placeholderOption.disabled = true;
-    placeholderOption.selected = true;
-    itemSelect.appendChild(placeholderOption);
+    const items = categoryItemsMap[categoryName] || [];
 
-    // Add category-specific options
-    items.forEach((item) => {
+    itemSelect.innerHTML = "";
+
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "-- Select an item --";
+    placeholder.disabled = true;
+    placeholder.selected = true;
+
+    itemSelect.appendChild(placeholder);
+
+    items.forEach(item => {
+
       const option = document.createElement("option");
       option.value = item;
       option.textContent = item;
+
       itemSelect.appendChild(option);
+
     });
+
   }
 
-  /**
-   * Handles selecting a category card
-   * @param {HTMLElement} selectedCard 
-   */
-  function selectCategory(selectedCard) {
-    // Remove 'selected' class from all cards
-    categoryCards.forEach((card) => card.classList.remove("selected"));
 
-    // Highlight clicked card
+  // 4. Category card selection
+  function selectCategory(selectedCard) {
+
+    categoryCards.forEach(card => {
+      card.classList.remove("selected");
+    });
+
     selectedCard.classList.add("selected");
 
-    // Update the 'Chosen Category' input field & dropdown list
-    const categoryName = selectedCard.getAttribute("data-category");
+    const categoryName = selectedCard.dataset.category;
+
     chosenCategoryInput.value = categoryName;
+
+    // Reset specialty when category changes
     updateItemDropdown(categoryName);
+
   }
 
-  // 3. Attach click & keyboard events to all category cards
-  categoryCards.forEach((card) => {
-    card.addEventListener("click", () => selectCategory(card));
 
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        selectCategory(card);
-      }
+  // 5. Click and keyboard events
+  categoryCards.forEach(card => {
+
+    card.addEventListener("click", () => {
+      selectCategory(card);
     });
+
+    card.addEventListener("keydown", event => {
+
+      if (event.key === "Enter" || event.key === " ") {
+
+        event.preventDefault();
+        selectCategory(card);
+
+      }
+
+    });
+
   });
 
-  // 4. Initialize dropdown for default selected category ('Homemade Food')
+
+  // 6. Initialize selected category
   updateItemDropdown(chosenCategoryInput.value);
 
-  // 5. Handle 'Proceed' button inside the 'Make it more specific' form
-  specificForm.addEventListener("submit", (e) => {
-    e.preventDefault();
+
+  // 7. Save selection and navigate
+  function proceedToAccount() {
+
     const chosenCategory = chosenCategoryInput.value;
     const chosenItem = itemSelect.value;
 
+    if (!chosenCategory) {
+      alert("Please select a category.");
+      return;
+    }
+
     if (!chosenItem) {
-      alert("Please select an item from the list before proceeding.");
+      alert("Please select an item or specialty first.");
       itemSelect.focus();
       return;
     }
 
-    alert(`Saved selection:\nCategory: ${chosenCategory}\nItem: ${chosenItem}`);
+    // Save category and specialty for upcoming registration pages
+    localStorage.setItem("sellerCategory", chosenCategory);
+    localStorage.setItem("sellerSpecialty", chosenItem);
+
+    console.log("Seller selection saved:", {
+      category: chosenCategory,
+      specialty: chosenItem
+    });
+
+    // Navigate to Account Creation Page
+    window.location.href = "selleraccount.html";
+
+  }
+
+
+  // 8. Proceed button inside specific form
+  specificForm.addEventListener("submit", event => {
+
+    event.preventDefault();
+    proceedToAccount();
+
   });
 
-  // 6. Handle main 'Continue' button
-  btnContinue.addEventListener("click", () => {
-    const chosenCategory = chosenCategoryInput.value;
-    const chosenItem = itemSelect.value;
 
-    if (!chosenItem) {
-      alert("Please choose an item in the 'Make it more specific' form first.");
-      itemSelect.focus();
-      return;
-    }
+  // 9. Main Continue button
+  btnContinue.addEventListener("click", proceedToAccount);
 
-    // Replace with your Step 2 (Account) page redirect
-    console.log("Proceeding to Step 2:", { chosenCategory, chosenItem });
-    alert(`Moving to Step 2 (Account) with ${chosenCategory} → ${chosenItem}`);
-  });
 
-  // 7. Handle 'Back' button
+  // 10. Back button
   btnBack.addEventListener("click", () => {
+
     window.history.back();
+
   });
+
 });

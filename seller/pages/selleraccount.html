@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>StartupSakhi — Create Seller Account</title>
+
+  <!-- Google Fonts: Same fonts as category selection -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Existing category CSS: Reuse the original header and footer styling -->
+  <link rel="stylesheet" href="../../css/categoryselection.css">
+
+  <!-- New account page CSS -->
+  <link rel="stylesheet" href="../../css/seller_account.css">
+</head>
+
+<body>
+
+  <!-- =====================================================
+       DECORATIVE FLOWERS
+  ====================================================== -->
+
+  <img
+    src="../../assets/category_selection_seller/decorator_items/flower1.png"
+    alt=""
+    aria-hidden="true"
+    class="side-decor side-decor-left"
+  >
+
+  <img
+    src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+    alt=""
+    aria-hidden="true"
+    class="side-decor side-decor-right"
+  >
+
+
+  <!-- =====================================================
+       HEADER — SAME STRUCTURE AS CATEGORY SELECTION
+  ====================================================== -->
+
+  <header class="top-header">
+
+    <div class="header-inner">
+
+      <!-- StartupSakhi Logo -->
+      <a href="#" class="brand-logo">
+        <img
+          src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+          alt="StartupSakhi Logo"
+          class="logo-img"
+        >
+        <span class="brand-name">StartupSakhi</span>
+      </a>
+
+      <!-- Back Link -->
+      <a href="index.html" class="back-home-link">
+        <span class="arrow">←</span> Back to seller home
+      </a>
+
+    </div>
+
+
+    <!-- Registration Progress -->
+    <nav class="stepper" aria-label="Onboarding progress">
+
+      <!-- Step 1: Completed -->
+      <div class="step completed">
+        <div class="step-circle">✓</div>
+        <span class="step-label">CATEGORY</span>
+      </div>
+
+      <div class="step-line completed-line"></div>
+
+      <!-- Step 2: Active -->
+      <div class="step active">
+        <div class="step-circle">2</div>
+        <span class="step-label">ACCOUNT</span>
+      </div>
+
+      <div class="step-line"></div>
+
+      <!-- Step 3 -->
+      <div class="step">
+        <div class="step-circle">3</div>
+        <span class="step-label">BUSINESS</span>
+      </div>
+
+      <div class="step-line"></div>
+
+      <!-- Step 4 -->
+      <div class="step">
+        <div class="step-circle">4</div>
+        <span class="step-label">COMPLIANCE</span>
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <!-- =====================================================
+       MAIN ACCOUNT CREATION SECTION
+  ====================================================== -->
+
+  <main class="account-main">
+
+    <section class="account-card">
+
+      <!-- LEFT SIDE: ILLUSTRATION -->
+      <div class="account-visual">
+
+        <div class="visual-decoration visual-decoration-one"></div>
+        <div class="visual-decoration visual-decoration-two"></div>
+
+        <div class="store-illustration">
+
+          <div class="store-roof">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="store-sign">
+            <img
+              src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+              alt=""
+            >
+            <span>YOUR STORE</span>
+          </div>
+
+          <div class="store-body">
+            <div class="store-window">
+              <div class="window-flower">✿</div>
+              <div class="window-flower">❀</div>
+              <div class="window-flower">✿</div>
+            </div>
+
+            <div class="store-door"></div>
+          </div>
+
+          <div class="store-ground"></div>
+
+        </div>
+
+        <div class="visual-text">
+          <span class="visual-small">A NEW BEGINNING</span>
+
+          <h2>
+            Grow your business<br>
+            with <span>StartupSakhi</span>
+          </h2>
+
+          <p>
+            Every big dream starts with one small step.
+            Let's build something beautiful together.
+          </p>
+
+          <div class="lotus-decoration">❀</div>
+        </div>
+
+        <div class="floating-petal petal-one">✿</div>
+        <div class="floating-petal petal-two">❀</div>
+        <div class="floating-petal petal-three">✿</div>
+
+      </div>
+
+
+      <!-- RIGHT SIDE: REGISTRATION FORM -->
+      <div class="account-form-section">
+
+        <div class="form-heading">
+
+          <p class="eyebrow">CREATE YOUR SELLER ACCOUNT</p>
+
+          <h1>A few details to<br>get started.</h1>
+
+          <p class="form-subtitle">
+            Your information is safe and secure and never
+            shared without permission.
+          </p>
+
+        </div>
+
+
+        <!-- ACCOUNT FORM -->
+        <form id="sellerAccountForm" novalidate>
+
+          <!-- Full Name -->
+          <div class="account-field">
+            <label for="fullName">Full Name <span>*</span></label>
+
+            <div class="input-wrapper">
+              <span class="field-icon">♙</span>
+
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <small class="field-error" id="nameError"></small>
+          </div>
+
+
+          <!-- Email -->
+          <div class="account-field">
+            <label for="email">Email Address <span>*</span></label>
+
+            <div class="input-wrapper">
+              <span class="field-icon">✉</span>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <small class="field-error" id="emailError"></small>
+          </div>
+
+
+          <!-- Phone Number -->
+          <div class="account-field">
+            <label for="phone">Phone Number <span>*</span></label>
+
+            <div class="input-wrapper">
+              <span class="phone-prefix">+91</span>
+
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="98765 43210"
+                maxlength="10"
+                autocomplete="tel-national"
+                inputmode="numeric"
+                required
+              >
+            </div>
+
+            <small class="field-error" id="phoneError"></small>
+          </div>
+
+
+          <!-- Create Password -->
+          <div class="account-field">
+            <label for="password">Create Password <span>*</span></label>
+
+            <div class="input-wrapper">
+              <span class="field-icon">♙</span>
+
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="new-password"
+                required
+              >
+
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="password"
+                aria-label="Show password"
+              >◉</button>
+            </div>
+
+            <small class="field-hint">
+              Use at least 8 characters, including a number.
+            </small>
+
+            <small class="field-error" id="passwordError"></small>
+          </div>
+
+
+          <!-- Re-enter Password -->
+          <div class="account-field">
+            <label for="confirmPassword">
+              Re-enter Password <span>*</span>
+            </label>
+
+            <div class="input-wrapper">
+              <span class="field-icon">♙</span>
+
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+                required
+              >
+
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="confirmPassword"
+                aria-label="Show password"
+              >◉</button>
+            </div>
+
+            <small class="field-error" id="confirmError"></small>
+          </div>
+
+
+          <!-- Terms and Conditions -->
+          <div class="terms-row">
+
+            <input
+              type="checkbox"
+              id="terms"
+              name="terms"
+              required
+            >
+
+            <label for="terms">
+              I agree to the
+              <a href="#" class="terms-link">Terms and Conditions</a>
+              and
+              <a href="#" class="terms-link">Privacy Policy</a>.
+            </label>
+
+          </div>
+
+          <small class="field-error" id="termsError"></small>
+
+
+          <!-- Form Feedback -->
+          <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+
+
+          <!-- Bottom Actions -->
+          <div class="form-bottom">
+
+            <p class="login-text">
+              Already have an account?
+              <a href="#">Log in</a>
+            </p>
+
+            <button type="submit" class="btn-create-account">
+              Create Account <span>→</span>
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </section>
+
+    <!-- Bottom Helper Text -->
+    <p class="account-help">
+      Need assistance?
+      <a href="mailto:hello@startupsakhi.com">Contact our seller support team.</a>
+    </p>
+
+  </main>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <h2>StartupSakhi</h2>
+        </div>
+        <p>A little support for big dreams.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>EXPLORE</h3>
+        <a href="index.html#home">Home</a>
+        <a href="index.html#benefits">About</a>
+        <a href="index.html#works">How it works</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>CONNECT</h3>
+        <a href="index.html#join">Contact us</a>
+        <a href="mailto:hello@startupsakhi.com">
+          hello@startupsakhi.com
+        </a>
+      </div>
+
+      <div class="footer-column">
+        <h3>FOLLOW ALONG</h3>
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+      </div>
+
+    </div>
+
+    <div class="footer-note">
+      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+      Made for small businesses with big dreams
+    </div>
+
+  </footer>
+
+
+  <!-- External JavaScript -->
+  <script src="../../js/seller_account.js"></script>
+
+</body>
+</html>

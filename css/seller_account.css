@@ -1,0 +1,682 @@
+
+/* =========================================================
+   STARTUPSAKHI - SELLER ACCOUNT CREATION PAGE
+   Reuses the existing category selection header and footer.
+========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL SETTINGS
+========================================================= */
+
+:root {
+  --pink: #C66B98;
+  --light-pink: #F9DFEB;
+  --background: #FFF9FB;
+  --dark-plum: #513B48;
+  --white: #FFFFFF;
+  --lavender: #F1EAF8;
+  --border: #F0DCE6;
+  --muted: #987E8B;
+  --danger: #D45B70;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: var(--dark-plum);
+  background:
+    radial-gradient(circle at 10% 20%, #F9DFEB 0, transparent 30%),
+    radial-gradient(circle at 90% 80%, #F1EAF8 0, transparent 30%),
+    #FFF9FB;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+
+/* =========================================================
+   2. HEADER - SAME AS CATEGORY SELECTION
+   Existing categoryselection.css provides the base styling.
+========================================================= */
+
+.top-header {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* =========================================================
+   3. PROGRESS INDICATOR
+========================================================= */
+
+.step.completed .step-circle {
+  background: var(--pink);
+  color: white;
+  border-color: var(--pink);
+}
+
+.step.completed .step-label {
+  color: var(--pink);
+}
+
+.step-line.completed-line {
+  background: var(--pink);
+}
+
+
+/* =========================================================
+   4. MAIN PAGE WRAPPER
+========================================================= */
+
+.account-main {
+  width: min(1160px, 92%);
+  margin: 45px auto 65px;
+  position: relative;
+  z-index: 1;
+}
+
+.account-card {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  background: white;
+  border: 1px solid #F5E2EA;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px rgba(110, 65, 90, 0.09);
+}
+
+
+/* =========================================================
+   5. LEFT ILLUSTRATION SECTION
+========================================================= */
+
+.account-visual {
+  position: relative;
+  overflow: hidden;
+  min-height: 680px;
+  padding: 65px 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at 15% 20%, white 0, transparent 30%),
+    linear-gradient(145deg, #FCEAF1, #F6E9F7);
+}
+
+.visual-decoration {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+}
+
+.visual-decoration-one {
+  width: 260px;
+  height: 260px;
+  top: -90px;
+  left: -80px;
+}
+
+.visual-decoration-two {
+  width: 220px;
+  height: 220px;
+  bottom: -80px;
+  right: -60px;
+}
+
+
+/* Storefront illustration */
+
+.store-illustration {
+  width: 270px;
+  max-width: 100%;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 45px;
+  filter: drop-shadow(0 12px 12px rgba(130, 80, 110, 0.12));
+}
+
+.store-roof {
+  height: 65px;
+  background: #C66B98;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.store-roof span {
+  flex: 1;
+  background: #EAA8C6;
+  border-radius: 0 0 18px 18px;
+  margin: 0 1px;
+}
+
+.store-roof span:nth-child(even) {
+  background: #FFF4F8;
+}
+
+.store-sign {
+  background: #FFF8FB;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--dark-plum);
+}
+
+.store-sign img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+.store-body {
+  height: 160px;
+  background: #EFC8D9;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 12px;
+}
+
+.store-window {
+  width: 105px;
+  height: 110px;
+  background: #FFF9FB;
+  border: 6px solid #D88BAD;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.window-flower {
+  color: var(--pink);
+  font-size: 25px;
+}
+
+.store-door {
+  height: 125px;
+  width: 65px;
+  background: #D18AAA;
+  border: 5px solid #FFF5F8;
+  border-radius: 30px 30px 0 0;
+}
+
+.store-ground {
+  height: 12px;
+  background: #B97C9D;
+  border-radius: 0 0 5px 5px;
+}
+
+
+/* Illustration text */
+
+.visual-text {
+  text-align: center;
+  max-width: 330px;
+  position: relative;
+  z-index: 1;
+}
+
+.visual-small {
+  color: var(--pink);
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.visual-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 31px;
+  line-height: 1.35;
+  margin: 12px 0;
+  color: var(--dark-plum);
+}
+
+.visual-text h2 span {
+  color: var(--pink);
+  font-style: italic;
+}
+
+.visual-text p {
+  color: #866D7B;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.lotus-decoration {
+  font-size: 32px;
+  color: var(--pink);
+  margin-top: 20px;
+}
+
+.floating-petal {
+  position: absolute;
+  color: #D88BAD;
+  opacity: 0.6;
+}
+
+.petal-one {
+  top: 12%;
+  right: 15%;
+  font-size: 30px;
+}
+
+.petal-two {
+  top: 48%;
+  left: 8%;
+  font-size: 23px;
+}
+
+.petal-three {
+  bottom: 12%;
+  right: 12%;
+  font-size: 35px;
+}
+
+
+/* =========================================================
+   6. RIGHT FORM SECTION
+========================================================= */
+
+.account-form-section {
+  padding: 55px 55px 45px;
+  background: white;
+}
+
+.form-heading {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--pink);
+  margin: 0 0 12px;
+}
+
+.form-heading h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  line-height: 1.25;
+  color: var(--dark-plum);
+  margin: 0;
+}
+
+.form-subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 12px;
+}
+
+
+/* =========================================================
+   7. FORM FIELDS
+========================================================= */
+
+#sellerAccountForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 19px 17px;
+}
+
+.account-field {
+  min-width: 0;
+}
+
+.account-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--dark-plum);
+}
+
+.account-field label span {
+  color: var(--pink);
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  height: 49px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #FFFCFD;
+  padding: 0 12px;
+  transition: 0.25s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(198, 107, 152, 0.10);
+  background: white;
+}
+
+.input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--dark-plum);
+  font-size: 11px;
+  padding: 0 8px;
+}
+
+.input-wrapper input::placeholder {
+  color: #BBAAB3;
+}
+
+.field-icon {
+  color: #B9829D;
+  font-size: 17px;
+}
+
+.phone-prefix {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--pink);
+  border-right: 1px solid var(--border);
+  padding-right: 10px;
+}
+
+.toggle-password {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #A98295;
+  font-size: 16px;
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.toggle-password:hover {
+  color: var(--pink);
+}
+
+.field-hint,
+.field-error {
+  display: block;
+  font-size: 9px;
+  margin-top: 6px;
+}
+
+.field-hint {
+  color: #A68D9A;
+}
+
+.field-error {
+  color: var(--danger);
+  min-height: 12px;
+}
+
+.account-field.invalid .input-wrapper {
+  border-color: var(--danger);
+}
+
+
+/* =========================================================
+   8. TERMS AND CONDITIONS
+========================================================= */
+
+.terms-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.terms-row input {
+  accent-color: var(--pink);
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+  cursor: pointer;
+}
+
+.terms-row label {
+  font-size: 10px;
+  color: #806C78;
+  line-height: 1.8;
+  cursor: pointer;
+}
+
+.terms-link {
+  color: var(--pink);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   9. FORM FEEDBACK
+========================================================= */
+
+.form-message {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: -8px 0 0;
+  color: #32845A;
+}
+
+.form-message:empty {
+  display: none;
+}
+
+.form-message.error {
+  color: var(--danger);
+}
+
+
+/* =========================================================
+   10. BOTTOM ACTIONS
+========================================================= */
+
+.form-bottom {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 5px;
+}
+
+.login-text {
+  font-size: 11px;
+  color: #907B88;
+  margin: 0;
+  text-align: center;
+}
+
+.login-text a {
+  color: var(--pink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-text a:hover {
+  text-decoration: underline;
+}
+
+.btn-create-account {
+  width: 100%;
+  min-height: 49px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(100deg, #C66B98, #DF8EB3);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(198, 107, 152, 0.22);
+  transition: 0.3s ease;
+}
+
+.btn-create-account span {
+  margin-left: 10px;
+  font-size: 16px;
+}
+
+.btn-create-account:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 23px rgba(198, 107, 152, 0.3);
+}
+
+.btn-create-account:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   11. HELP TEXT
+========================================================= */
+
+.account-help {
+  text-align: center;
+  color: #907B88;
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+.account-help a {
+  color: var(--pink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   12. RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 950px) {
+
+  .account-main {
+    width: 94%;
+  }
+
+  .account-form-section {
+    padding: 40px 30px;
+  }
+
+  .account-visual {
+    padding: 40px 20px;
+  }
+
+  .form-heading h1 {
+    font-size: 30px;
+  }
+
+}
+
+
+@media (max-width: 700px) {
+
+  .account-main {
+    width: 92%;
+    margin: 25px auto 45px;
+  }
+
+  .account-card {
+    grid-template-columns: 1fr;
+  }
+
+  .account-visual {
+    min-height: 380px;
+    padding: 35px 20px;
+  }
+
+  .store-illustration {
+    width: 210px;
+    margin-bottom: 25px;
+  }
+
+  .store-body {
+    height: 125px;
+  }
+
+  .store-door {
+    height: 100px;
+  }
+
+  .store-window {
+    height: 90px;
+  }
+
+  .visual-text h2 {
+    font-size: 26px;
+  }
+
+  .account-form-section {
+    padding: 35px 25px;
+  }
+
+  .form-heading h1 {
+    font-size: 30px;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  #sellerAccountForm {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .account-field,
+  .terms-row,
+  .form-bottom,
+  .form-message {
+    grid-column: 1 / -1;
+  }
+
+  .account-form-section {
+    padding: 30px 20px;
+  }
+
+  .account-visual {
+    min-height: 350px;
+  }
+
+  .form-heading h1 {
+    font-size: 28px;
+  }
+
+  .stepper {
+    transform: scale(0.88);
+    transform-origin: center;
+  }
+
+}
+
+
+/* =========================================================
+   13. ACCESSIBILITY
+========================================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}

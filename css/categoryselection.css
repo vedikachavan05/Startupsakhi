@@ -117,7 +117,8 @@ body {
   font-family: var(--font-serif);
   font-size: 1.45rem;
   font-weight: 700;
-  color: var(--primary-maroon);
+    color: #5b3446;
+
 }
 
 .back-home-link {

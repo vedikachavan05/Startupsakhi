@@ -1,0 +1,498 @@
+
+/* =========================================================
+   StartupSakhi — Business Compliance
+   File: css/compliance.css
+   ========================================================= */
+
+:root {
+  --pink: #C66B98;
+  --light-pink: #F9DFEB;
+  --background: #FFF9FB;
+  --dark-plum: #513B48;
+  --white: #FFFFFF;
+  --lavender: #F1EAF8;
+  --border: #F0DCE6;
+  --muted: #987E8B;
+  --success: #548B70;
+  --danger: #D45B70;
+}
+
+/* PAGE BACKGROUND */
+
+body {
+  background:
+    radial-gradient(circle at 10% 25%, #FCE7F1 0, transparent 35%),
+    radial-gradient(circle at 90% 75%, #F1EAF8 0, transparent 35%),
+    var(--background);
+  color: var(--dark-plum);
+  font-family: "Poppins", sans-serif;
+}
+
+.compliance-main {
+  width: min(1000px, 90%);
+  margin: 35px auto 55px;
+  position: relative;
+  z-index: 1;
+}
+
+/* MAIN CARD */
+
+.compliance-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 42px 48px;
+  box-shadow: 0 15px 45px rgba(150, 91, 122, 0.09);
+}
+
+.compliance-heading {
+  margin-bottom: 27px;
+}
+
+.eyebrow {
+  color: var(--pink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0 0 7px;
+}
+
+.compliance-heading h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(27px, 4vw, 39px);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--dark-plum);
+  margin: 0 0 9px;
+}
+
+.heading-description {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* GST AND FSSAI QUESTION ROWS */
+
+.compliance-question {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 17px 19px;
+  margin-bottom: 13px;
+  background: #FFFFFF;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.compliance-question:focus-within {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(198, 107, 152, 0.08);
+}
+
+.question-icon {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #FCECF3;
+  color: var(--pink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fssai-icon {
+  background: var(--lavender);
+  color: #80528E;
+  font-size: 11px;
+}
+
+.question-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.question-content h3,
+.upload-heading h3,
+.help-content h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 5px;
+  color: var(--dark-plum);
+}
+
+.question-content p,
+.upload-heading p,
+.help-content p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* YES / NO OPTIONS */
+
+.choice-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.choice-option {
+  cursor: pointer;
+  position: relative;
+}
+
+.choice-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice-option span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  padding: 10px 17px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  color: var(--pink);
+  background: white;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.choice-option input:checked + span {
+  color: white;
+  background: var(--pink);
+  border-color: var(--pink);
+}
+
+.choice-option input:focus-visible + span {
+  outline: 3px solid rgba(198, 107, 152, 0.25);
+  outline-offset: 3px;
+}
+
+.fssai-choices .choice-option span {
+  min-width: 58px;
+  padding-inline: 12px;
+}
+
+/* DOCUMENT UPLOAD SECTIONS */
+
+.upload-section {
+  background: #FFFBFD;
+  border: 1px dashed #E7C5D6;
+  border-radius: 15px;
+  padding: 17px 19px;
+  margin: -3px 0 15px 71px;
+}
+
+.upload-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.optional-tag {
+  color: #80528E;
+  background: var(--lavender);
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.upload-box {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  background: white;
+  border: 1px dashed #DAB4C8;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.upload-box:hover,
+.upload-box.drag-over {
+  border-color: var(--pink);
+  background: #FFF4F8;
+}
+
+.upload-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--light-pink);
+  color: var(--pink);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.upload-text {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.upload-text strong {
+  color: var(--pink);
+}
+
+.upload-text small {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  color: #A58D99;
+}
+
+.file-preview {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #F6F0F8;
+  border-radius: 9px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--dark-plum);
+}
+
+.file-preview.visible {
+  display: flex;
+}
+
+.file-name {
+  overflow-wrap: anywhere;
+}
+
+.remove-file {
+  border: none;
+  background: none;
+  color: var(--danger);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* HELP / GUIDES SECTION */
+
+.compliance-help {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 20px;
+  margin-top: 23px;
+  background: linear-gradient(100deg, #F0E2F5, #F5E7F7);
+  border-radius: 16px;
+}
+
+.help-icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #80528E;
+  border-radius: 50%;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.help-content {
+  flex: 1;
+}
+
+.help-content h3 {
+  margin-bottom: 3px;
+}
+
+.compliance-help a {
+  color: var(--pink);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.compliance-help a:hover {
+  text-decoration: underline;
+}
+
+/* ADD LATER MESSAGE */
+
+.later-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 22px;
+}
+
+.later-note span {
+  color: var(--pink);
+  font-size: 16px;
+}
+
+/* FORM FEEDBACK */
+
+.form-message {
+  min-height: 18px;
+  font-size: 12px;
+  margin: 12px 0 0;
+}
+
+.form-message.error {
+  color: var(--danger);
+}
+
+.form-message.success {
+  color: var(--success);
+}
+
+/* BOTTOM BUTTONS */
+
+.compliance-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 14px;
+}
+
+.back-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  color: var(--pink);
+}
+
+.complete-button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 24px;
+  background: linear-gradient(110deg, #E477AB, #C94D8D);
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 13px rgba(198, 107, 152, 0.17);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.complete-button span {
+  margin-left: 8px;
+  font-size: 17px;
+}
+
+.complete-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 17px rgba(198, 107, 152, 0.24);
+}
+
+.complete-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+
+  .compliance-main {
+    width: 92%;
+    margin: 22px auto 35px;
+  }
+
+  .compliance-card {
+    padding: 25px 19px;
+    border-radius: 21px;
+  }
+
+  .compliance-question {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .question-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+  }
+
+  .question-content {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .choice-group {
+    width: 100%;
+    padding-left: 55px;
+  }
+
+  .upload-section {
+    margin-left: 0;
+  }
+
+  .compliance-help {
+    flex-wrap: wrap;
+  }
+
+  .compliance-help a {
+    margin-left: 49px;
+  }
+
+  .compliance-actions {
+    align-items: flex-start;
+  }
+
+  .complete-button {
+    padding: 12px 16px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .fssai-choices {
+    padding-left: 0;
+    flex-wrap: wrap;
+  }
+
+  .fssai-choices .choice-option span {
+    min-width: 0;
+    padding: 9px 12px;
+  }
+
+  .compliance-actions {
+    flex-direction: column;
+  }
+
+  .complete-button {
+    width: 100%;
+  }
+
+}

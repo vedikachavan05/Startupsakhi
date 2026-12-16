@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>StartupSakhi — Edit Product</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/categoryselection.css">
+  <link rel="stylesheet" href="../../css/seller_dashboard.css">
+  <link rel="stylesheet" href="../../css/add_product.css">
+  <link rel="stylesheet" href="../../css/edit_product.css">
+</head>
+
+<body>
+
+  <!-- DECORATIONS -->
+  <img src="../../assets/category_selection_seller/decorator_items/flower1.png"
+       class="side-decor side-decor-left" alt="">
+
+  <img src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+       class="side-decor side-decor-right" alt="">
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="header-inner">
+
+      <a href="sellerdashboard.html" class="brand-logo">
+        <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+             alt="StartupSakhi Logo" class="logo-img">
+        <span class="brand-name">StartupSakhi</span>
+      </a>
+
+      <div class="header-actions">
+        <button class="mobile-menu-btn" id="menuToggle"
+                aria-label="Toggle navigation">☰</button>
+
+        <button class="notification-btn" aria-label="Notifications">♧</button>
+
+        <div class="profile-menu">
+          <div class="profile-avatar">S</div>
+          <div class="profile-details">
+            <span class="profile-name">Seller Name</span>
+            <span class="profile-role">Seller Account</span>
+          </div>
+          <span class="profile-arrow">⌄</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- DASHBOARD LAYOUT -->
+  <main class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+
+      <div class="sidebar-heading">YOUR WORKSPACE</div>
+
+      <nav class="sidebar-nav">
+
+        <a href="sellerdashboard.html" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <div class="nav-group open">
+
+          <button class="nav-item nav-parent" id="productsMenuToggle"
+                  type="button" aria-expanded="true">
+            <span class="nav-icon">♧</span>
+            <span>My Products</span>
+            <span class="submenu-arrow">⌄</span>
+          </button>
+
+          <div class="nav-submenu" id="productsSubmenu">
+            <a href="my_products.html" class="submenu-item">View All Products</a>
+            <a href="add_product.html" class="submenu-item">+ Add Product</a>
+            <a href="my_products.html?mode=edit" class="submenu-item active-submenu">Edit Products</a>
+            <a href="my_products.html?mode=remove" class="submenu-item">Remove Products</a>
+          </div>
+
+        </div>
+
+        <a href="sellerdashboard.html#orders" class="nav-item">
+          <span class="nav-icon">▤</span>
+          <span>Orders</span>
+          <span class="nav-count">3</span>
+        </a>
+
+        <a href="sellerdashboard.html#earnings" class="nav-item">
+          <span class="nav-icon">₹</span>
+          <span>Earnings</span>
+        </a>
+
+        <a href="sellerdashboard.html#analytics" class="nav-item">
+          <span class="nav-icon">▥</span>
+          <span>Analytics</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-heading">ACCOUNT</div>
+
+        <a href="sellerdashboard.html#store" class="nav-item">
+          <span class="nav-icon">⌑</span>
+          <span>My Store</span>
+        </a>
+
+        <a href="sellerdashboard.html#settings" class="nav-item">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-support">
+        <div class="support-flower">✿</div>
+        <h3>Need a little help?</h3>
+        <p>We're here to support your business journey.</p>
+        <a href="mailto:hello@startupsakhi.com">Contact Support →</a>
+      </div>
+
+      <a href="index.html" class="logout-link">
+        <span>↪</span> Log Out
+      </a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <section class="dashboard-content">
+
+      <div class="page-heading">
+        <div>
+          <p class="dashboard-eyebrow">MANAGE YOUR COLLECTION</p>
+          <h1>Edit <span>Product</span></h1>
+          <p class="welcome-description">
+            Make changes to your product information.
+          </p>
+        </div>
+
+        <a href="my_products.html" class="back-link">
+          ← Back to My Products
+        </a>
+      </div>
+
+      <form id="editProductForm" class="product-form">
+
+        <!-- PRODUCT IMAGES -->
+        <div class="form-section">
+          <div class="form-section-heading">
+            <h2>01. Product Images</h2>
+            <p>Review your current images or select replacements.</p>
+          </div>
+
+          <div id="currentImagePreview" class="image-preview"></div>
+
+          <label class="upload-area" for="productImages">
+            <span class="upload-icon">＋</span>
+            <strong>Choose New Product Photos</strong>
+            <span>Select images to replace the current product photos</span>
+            <small>PNG, JPG or JPEG · Maximum 5 images</small>
+          </label>
+
+          <input type="file" id="productImages"
+                 accept="image/png,image/jpeg" multiple hidden>
+
+          <div id="newImagePreview" class="image-preview"></div>
+        </div>
+
+        <!-- BASIC INFORMATION -->
+        <div class="form-section">
+          <div class="form-section-heading">
+            <h2>02. Basic Information</h2>
+            <p>Update your product name and description.</p>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-group full-width">
+              <label for="productName">Product Name *</label>
+              <input type="text" id="productName" maxlength="100" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="productDescription">Product Description *</label>
+              <textarea id="productDescription" rows="5"
+                        maxlength="1500" required></textarea>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CATEGORY -->
+        <div class="form-section">
+          <div class="form-section-heading">
+            <h2>03. Category Details</h2>
+            <p>Update where your product belongs.</p>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="productCategory">Category *</label>
+              <select id="productCategory" required>
+                <option value="">Select category</option>
+                <option>Pottery & Ceramics</option>
+                <option>Handicrafts</option>
+                <option>Homemade Food</option>
+                <option>Jewellery & Accessories</option>
+                <option>Textiles & Fashion</option>
+                <option>Home Decor</option>
+                <option>Beauty & Skincare</option>
+                <option>Art & Paintings</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="productSubcategory">Subcategory</label>
+              <input type="text" id="productSubcategory">
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PRICING -->
+        <div class="form-section">
+          <div class="form-section-heading">
+            <h2>04. Pricing</h2>
+            <p>Update your product prices.</p>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="sellingPrice">Selling Price (₹) *</label>
+              <input type="number" id="sellingPrice"
+                     min="1" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+              <label for="originalPrice">Original Price / MRP (₹)</label>
+              <input type="number" id="originalPrice"
+                     min="0" step="0.01">
+            </div>
+
+          </div>
+        </div>
+
+        <!-- INVENTORY -->
+        <div class="form-section">
+          <div class="form-section-heading">
+            <h2>05. Inventory</h2>
+            <p>Update the available quantity.</p>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="stockQuantity">Stock Quantity *</label>
+              <input type="number" id="stockQuantity"
+                     min="0" step="1" required>
+            </div>
+
+            <div class="form-group">
+              <label for="productSku">Product SKU</label>
+              <input type="text" id="productSku">
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ADDITIONAL DETAILS -->
+        <div class="form-section">
+          <div class="form-section-heading">
+            <h2>06. Additional Details</h2>
+            <p>Update more information about your creation.</p>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="productMaterial">Material</label>
+              <input type="text" id="productMaterial">
+            </div>
+
+            <div class="form-group">
+              <label for="productWeight">Weight</label>
+              <input type="text" id="productWeight">
+            </div>
+
+            <div class="form-group">
+              <label for="productDimensions">Dimensions</label>
+              <input type="text" id="productDimensions">
+            </div>
+
+            <div class="form-group">
+              <label for="productTags">Product Tags</label>
+              <input type="text" id="productTags">
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="form-actions">
+
+          <a href="my_products.html" class="cancel-btn">Cancel</a>
+
+          <button type="submit" class="publish-btn">
+            Save Changes →
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+  </main>
+
+  <!-- SAME FOOTER -->
+  <footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <h2>StartupSakhi</h2>
+        </div>
+        <p>A little support for big dreams.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>EXPLORE</h3>
+        <a href="index.html#home">Home</a>
+        <a href="index.html#benefits">About</a>
+        <a href="index.html#works">How it works</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>CONNECT</h3>
+        <a href="index.html#join">Contact us</a>
+        <a href="mailto:hello@startupsakhi.com">hello@startupsakhi.com</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>FOLLOW ALONG</h3>
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+      </div>
+
+    </div>
+
+    <div class="footer-note">
+      © StartupSakhi · Made for small businesses with big dreams
+    </div>
+
+  </footer>
+
+  <script src="../../js/edit_product.js"></script>
+
+</body>
+</html>

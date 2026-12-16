@@ -91,11 +91,38 @@
           <span class="nav-icon">⌂</span>
           <span>Dashboard</span>
         </a>
+          
+        <!-- MY PRODUCTS MENU -->
+<div class="nav-group">
 
-        <a href="#products" class="nav-item">
-          <span class="nav-icon">♧</span>
-          <span>My Products</span>
-        </a>
+  <button class="nav-item nav-parent" id="productsMenuToggle"
+          type="button" aria-expanded="false">
+    <span class="nav-icon">♧</span>
+    <span>My Products</span>
+    <span class="submenu-arrow">⌄</span>
+  </button>
+
+  <div class="nav-submenu" id="productsSubmenu">
+
+    <a href="my_products.html" class="submenu-item">
+      View All Products
+    </a>
+
+    <a href="add_product.html" class="submenu-item">
+      Add Product
+    </a>
+
+    <a href="my_products.html?mode=edit" class="submenu-item">
+      Edit Products
+    </a>
+
+    <a href="my_products.html?mode=remove" class="submenu-item">
+      Remove Products
+    </a>
+
+  </div>
+
+</div>
 
         <a href="#orders" class="nav-item">
           <span class="nav-icon">▤</span>
@@ -140,7 +167,7 @@
         </a>
       </div>
 
-      <a href="#" class="logout-link">
+      <a href="index.html" class="logout-link">
         <span>↪</span> Log Out
       </a>
 
@@ -325,7 +352,7 @@
             </div>
           </div>
 
-          <a href="#products" class="quick-action">
+          <a href="add_product.html" class="quick-action">
             <span class="quick-icon">＋</span>
             <div>
               <h3>Add New Product</h3>
@@ -434,44 +461,19 @@
             <p>Your beautiful creations, all in one place.</p>
           </div>
 
-          <a href="#products" class="add-product-btn">
+          <a href="add_product.html" class="add-product-btn">
             + Add Product
           </a>
         </div>
 
-        <div class="products-grid">
-
-          <div class="product-card">
-            <div class="product-placeholder product-one">🏺</div>
-            <div class="product-info">
-              <h3>Handmade Clay Pot</h3>
-              <p>₹850</p>
-              <span>In Stock · 12 pieces</span>
-            </div>
-            <button class="edit-product">Edit →</button>
-          </div>
-
-          <div class="product-card">
-            <div class="product-placeholder product-two">🧺</div>
-            <div class="product-info">
-              <h3>Handwoven Basket</h3>
-              <p>₹1,200</p>
-              <span>In Stock · 8 pieces</span>
-            </div>
-            <button class="edit-product">Edit →</button>
-          </div>
-
-          <div class="product-card">
-            <div class="product-placeholder product-three">🕯️</div>
-            <div class="product-info">
-              <h3>Artisan Candle Set</h3>
-              <p>₹650</p>
-              <span>Low Stock · 3 pieces</span>
-            </div>
-            <button class="edit-product">Edit →</button>
-          </div>
-
-        </div>
+      
+              
+            <div class="products-grid" id="productsGrid">
+  <!-- JavaScript will generate product cards here -->
+</div>
+          
+            
+        
 
       </div>
 

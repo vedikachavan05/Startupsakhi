@@ -366,12 +366,19 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
       showMessage(
-        "Your compliance details have been saved successfully!",
-        "success"
-      );
+  "Your compliance details have been saved successfully! Redirecting to your dashboard...",
+  "success"
+);
 
-      completeButton.textContent = "Setup completed ✓";
+completeButton.textContent = "Setup completed ✓";
 
+// Save verification status separately
+localStorage.setItem("sellerVerificationStatus", "pending");
+
+// Redirect to Seller Dashboard
+setTimeout(() => {
+  window.location.href = "sellerdashboard.html";
+}, 1500);
     } catch (error) {
 
       console.error("Compliance saving error:", error);

@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>StartupSakhi — View Order</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Common CSS -->
+  <link rel="stylesheet" href="../../css/categoryselection.css">
+  <link rel="stylesheet" href="../../css/seller_dashboard.css">
+  <link rel="stylesheet" href="../../css/view_order.css">
+</head>
+
+<body>
+
+  <!-- DECORATIVE FLOWERS -->
+  <img src="../../assets/category_selection_seller/decorator_items/flower1.png"
+       alt="" aria-hidden="true"
+       class="side-decor side-decor-left">
+
+  <img src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+       alt="" aria-hidden="true"
+       class="side-decor side-decor-right">
+
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="header-inner">
+
+      <a href="sellerdashboard.html" class="brand-logo">
+        <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+             alt="StartupSakhi Logo" class="logo-img">
+        <span class="brand-name">StartupSakhi</span>
+      </a>
+
+      <div class="header-actions">
+
+        <button class="mobile-menu-btn" id="menuToggle"
+                aria-label="Toggle navigation">
+          ☰
+        </button>
+
+        <button class="notification-btn" aria-label="Notifications">
+          ♧
+          <span class="notification-dot"></span>
+        </button>
+
+        <div class="profile-menu">
+          <div class="profile-avatar">S</div>
+          <div class="profile-details">
+            <span class="profile-name">Seller Name</span>
+            <span class="profile-role">Seller Account</span>
+          </div>
+          <span class="profile-arrow">⌄</span>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- DASHBOARD LAYOUT -->
+  <main class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+
+      <div class="sidebar-heading">
+        <span>YOUR WORKSPACE</span>
+      </div>
+
+      <nav class="sidebar-nav">
+
+        <a href="sellerdashboard.html" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <div class="nav-group">
+
+          <button class="nav-item nav-parent" id="productsMenuToggle"
+                  type="button" aria-expanded="false">
+            <span class="nav-icon">♧</span>
+            <span>My Products</span>
+            <span class="submenu-arrow">⌄</span>
+          </button>
+
+          <div class="nav-submenu" id="productsSubmenu">
+
+            <a href="my_products.html" class="submenu-item">
+              View All Products
+            </a>
+
+            <a href="add_product.html" class="submenu-item">
+              Add Product
+            </a>
+
+            <a href="my_products.html?mode=edit" class="submenu-item">
+              Edit Products
+            </a>
+
+            <a href="my_products.html?mode=remove" class="submenu-item">
+              Remove Products
+            </a>
+
+          </div>
+        </div>
+
+        <a href="sellerorders.html" class="nav-item active">
+          <span class="nav-icon">▤</span>
+          <span>Orders</span>
+        </a>
+
+        <a href="earnings.html" class="nav-item">
+          <span class="nav-icon">₹</span>
+          <span>Earnings</span>
+        </a>
+
+        <a href="#analytics" class="nav-item">
+          <span class="nav-icon">▥</span>
+          <span>Analytics</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-heading">
+          <span>ACCOUNT</span>
+        </div>
+
+        <a href="#store" class="nav-item">
+          <span class="nav-icon">⌑</span>
+          <span>My Store</span>
+        </a>
+
+        <a href="#settings" class="nav-item">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-support">
+        <div class="support-flower">✿</div>
+        <h3>Need a little help?</h3>
+        <p>We're here to support your business journey.</p>
+        <a href="mailto:hello@startupsakhi.com">
+          Contact Support →
+        </a>
+      </div>
+
+      <a href="index.html" class="logout-link">
+        <span>↪</span> Log Out
+      </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <section class="dashboard-content view-order-content">
+
+      <!-- PAGE HEADING -->
+      <div class="order-back-row">
+        <a href="sellerorders.html" class="back-orders">
+          ← Back to Orders
+        </a>
+      </div>
+
+      <div class="view-order-heading">
+
+        <div>
+          <p class="dashboard-eyebrow">ORDER MANAGEMENT</p>
+          <h1>Order <span>Details</span></h1>
+          <p class="welcome-description">
+            View customer information and manage this order.
+          </p>
+        </div>
+
+        <div class="order-reference">
+          <span>ORDER ID</span>
+          <h2 id="detailOrderId">#SS-1048</h2>
+          <p id="detailOrderDate">17 Dec 2026</p>
+        </div>
+
+      </div>
+
+
+      <!-- ORDER STATUS -->
+      <div class="dashboard-panel status-management-panel">
+
+        <div class="view-panel-heading">
+          <div>
+            <h2>Order Status</h2>
+            <p>Keep your customer updated about their order.</p>
+          </div>
+
+          <span class="current-order-status" id="currentOrderStatus">
+            New
+          </span>
+        </div>
+
+        <div class="status-update-form">
+
+          <div class="status-select-group">
+            <label for="orderStatusSelect">Update Order Status</label>
+
+            <select id="orderStatusSelect">
+              <option value="New">New</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Processing">Processing</option>
+              <option value="Ready to Ship">Ready to Ship</option>
+              <option value="Shipped">Shipped</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <button type="button" id="updateStatusBtn"
+                  class="update-status-btn">
+            Update Status →
+          </button>
+
+        </div>
+
+        <p class="status-feedback" id="statusFeedback"></p>
+
+        <!-- STATUS TIMELINE -->
+        <div class="order-timeline" id="orderTimeline">
+
+          <div class="timeline-step completed">
+            <span class="timeline-dot">✓</span>
+            <div>
+              <h4>Order Placed</h4>
+              <p>Customer placed the order</p>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <span class="timeline-dot">2</span>
+            <div>
+              <h4>Accepted</h4>
+              <p>Seller accepted the order</p>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <span class="timeline-dot">3</span>
+            <div>
+              <h4>Processing</h4>
+              <p>Product is being prepared</p>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <span class="timeline-dot">4</span>
+            <div>
+              <h4>Ready to Ship</h4>
+              <p>Order is ready for dispatch</p>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <span class="timeline-dot">5</span>
+            <div>
+              <h4>Shipped</h4>
+              <p>Order has been dispatched</p>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <span class="timeline-dot">6</span>
+            <div>
+              <h4>Delivered</h4>
+              <p>Order successfully delivered</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- CUSTOMER AND PAYMENT DETAILS -->
+      <div class="order-detail-grid">
+
+        <!-- CUSTOMER INFORMATION -->
+        <div class="dashboard-panel detail-panel">
+
+          <div class="view-panel-heading">
+            <div>
+              <h2>Customer Details</h2>
+              <p>Information about your customer.</p>
+            </div>
+            <span class="detail-heading-icon">♡</span>
+          </div>
+
+          <div class="customer-profile-detail">
+            <div class="large-customer-avatar" id="customerAvatar">M</div>
+            <div>
+              <h3 id="customerName">Meera Joshi</h3>
+              <p>Customer</p>
+            </div>
+          </div>
+
+          <div class="detail-info-list">
+
+            <div class="detail-info-item">
+              <span>✉</span>
+              <div>
+                <small>Email Address</small>
+                <p id="customerEmail">meera@example.com</p>
+              </div>
+            </div>
+
+            <div class="detail-info-item">
+              <span>☎</span>
+              <div>
+                <small>Phone Number</small>
+                <p id="customerPhone">+91 98765 43210</p>
+              </div>
+            </div>
+
+            <div class="detail-info-item">
+              <span>⌖</span>
+              <div>
+                <small>Shipping Address</small>
+                <p id="customerAddress">
+                  24 Green Park, Pune, Maharashtra - 411001
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- PAYMENT DETAILS -->
+        <div class="dashboard-panel detail-panel">
+
+          <div class="view-panel-heading">
+            <div>
+              <h2>Payment Summary</h2>
+              <p>Order payment breakdown.</p>
+            </div>
+            <span class="detail-heading-icon">₹</span>
+          </div>
+
+          <div class="payment-info-list">
+
+            <div>
+              <span>Product Price</span>
+              <strong id="paymentProductPrice">₹1,499</strong>
+            </div>
+
+            <div>
+              <span>Quantity</span>
+              <strong id="paymentQuantity">1</strong>
+            </div>
+
+            <div>
+              <span>Delivery Charge</span>
+              <strong id="paymentDelivery">₹50</strong>
+            </div>
+
+            <div>
+              <span>Discount</span>
+              <strong id="paymentDiscount">- ₹50</strong>
+            </div>
+
+            <div class="payment-total">
+              <span>Total Amount</span>
+              <strong id="paymentTotal">₹1,499</strong>
+            </div>
+
+          </div>
+
+          <div class="payment-method">
+            <span>PAYMENT METHOD</span>
+            <p id="paymentMethod">UPI Payment</p>
+            <span class="payment-paid" id="paymentStatus">Paid</span>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- PRODUCT DETAILS -->
+      <div class="dashboard-panel ordered-product-panel">
+
+        <div class="view-panel-heading">
+          <div>
+            <h2>Ordered Product</h2>
+            <p>Product information for this order.</p>
+          </div>
+        </div>
+
+        <div class="ordered-product-card">
+
+          <div class="ordered-product-image" id="productImagePlaceholder">
+            ♧
+          </div>
+
+          <div class="ordered-product-info">
+            <span class="product-category" id="productCategory">
+              Handcrafted Accessories
+            </span>
+
+            <h3 id="orderedProductName">Handwoven Tote Bag</h3>
+
+            <p id="orderedProductDescription">
+              Beautifully handcrafted tote bag made with care.
+            </p>
+
+            <div class="product-order-meta">
+              <span>Quantity: <strong id="productQuantity">1</strong></span>
+              <span>Price: <strong id="productPrice">₹1,499</strong></span>
+            </div>
+          </div>
+
+          <div class="product-total">
+            <small>PRODUCT TOTAL</small>
+            <h3 id="productTotal">₹1,499</h3>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ORDER NOTES -->
+      <div class="dashboard-panel order-notes-panel">
+
+        <div class="view-panel-heading">
+          <div>
+            <h2>Order Notes</h2>
+            <p>Special instructions from the customer.</p>
+          </div>
+        </div>
+
+        <p class="customer-note" id="customerNote">
+          Please pack the product carefully. This is a gift.
+        </p>
+
+      </div>
+
+
+      <!-- BOTTOM ACTION -->
+      <div class="order-bottom-actions">
+        <a href="sellerorders.html" class="back-to-orders-btn">
+          ← Back to All Orders
+        </a>
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <h2>StartupSakhi</h2>
+        </div>
+        <p>A little support for big dreams.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>EXPLORE</h3>
+        <a href="index.html#home">Home</a>
+        <a href="index.html#benefits">About</a>
+        <a href="index.html#works">How it works</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>CONNECT</h3>
+        <a href="mailto:hello@startupsakhi.com">Contact us</a>
+        <a href="mailto:hello@startupsakhi.com">
+          hello@startupsakhi.com
+        </a>
+      </div>
+
+      <div class="footer-column">
+        <h3>FOLLOW ALONG</h3>
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+      </div>
+
+    </div>
+
+    <div class="footer-note">
+      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+      Made for small businesses with big dreams
+    </div>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="../../js/view_order.js"></script>
+
+</body>
+</html>

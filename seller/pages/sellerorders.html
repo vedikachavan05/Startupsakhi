@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>StartupSakhi — Order Management</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Common CSS -->
+  <link rel="stylesheet" href="../../css/categoryselection.css">
+  <link rel="stylesheet" href="../../css/seller_dashboard.css">
+  <link rel="stylesheet" href="../../css/sellerorder.css">
+</head>
+
+<body>
+
+  <!-- DECORATIVE FLOWERS -->
+  <img src="../../assets/category_selection_seller/decorator_items/flower1.png"
+       alt="" aria-hidden="true"
+       class="side-decor side-decor-left">
+
+  <img src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+       alt="" aria-hidden="true"
+       class="side-decor side-decor-right">
+
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="header-inner">
+
+      <a href="sellerdashboard.html" class="brand-logo">
+        <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+             alt="StartupSakhi Logo" class="logo-img">
+        <span class="brand-name">StartupSakhi</span>
+      </a>
+
+      <div class="header-actions">
+
+        <button class="mobile-menu-btn" id="menuToggle"
+                aria-label="Toggle navigation">
+          ☰
+        </button>
+
+        <button class="notification-btn" aria-label="Notifications">
+          ♧
+          <span class="notification-dot"></span>
+        </button>
+
+        <div class="profile-menu">
+          <div class="profile-avatar">S</div>
+          <div class="profile-details">
+            <span class="profile-name">Seller Name</span>
+            <span class="profile-role">Seller Account</span>
+          </div>
+          <span class="profile-arrow">⌄</span>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- DASHBOARD LAYOUT -->
+  <main class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+
+      <div class="sidebar-heading">
+        <span>YOUR WORKSPACE</span>
+      </div>
+
+      <nav class="sidebar-nav">
+
+        <a href="sellerdashboard.html" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+<!-- MY PRODUCTS -->
+<div class="nav-group">
+
+  <div class="nav-item nav-parent">
+
+    <!-- Clicking the text opens My Products page -->
+    <a href="my_products.html" class="nav-parent-link">
+      <span class="nav-icon">♧</span>
+      <span>My Products</span>
+    </a>
+
+    <!-- Clicking the arrow expands submenu -->
+    <button class="submenu-toggle"
+            id="productsMenuToggle"
+            type="button"
+            aria-expanded="false"
+            aria-label="Toggle My Products submenu">
+      <span class="submenu-arrow">⌄</span>
+    </button>
+
+  </div>
+
+  <div class="nav-submenu" id="productsSubmenu">
+
+    <a href="my_products.html" class="submenu-item">
+      View All Products
+    </a>
+
+    <a href="add_product.html" class="submenu-item">
+      Add Product
+    </a>
+
+    <a href="my_products.html?mode=edit" class="submenu-item">
+      Edit Product
+    </a>
+
+    <a href="my_products.html?mode=remove" class="submenu-item">
+      Remove Product
+    </a>
+
+  </div>
+
+</div>
+        <a href="sellerorders.html" class="nav-item active">
+          <span class="nav-icon">▤</span>
+          <span>Orders</span>
+          <span class="nav-count">4</span>
+        </a>
+
+        <a href="earnings.html" class="nav-item">
+          <span class="nav-icon">₹</span>
+          <span>Earnings</span>
+        </a>
+
+        <a href="#analytics" class="nav-item">
+          <span class="nav-icon">▥</span>
+          <span>Analytics</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-heading">
+          <span>ACCOUNT</span>
+        </div>
+
+        <a href="#store" class="nav-item">
+          <span class="nav-icon">⌑</span>
+          <span>My Store</span>
+        </a>
+
+        <a href="#settings" class="nav-item">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </a>
+
+      </nav>
+
+      <!-- SUPPORT -->
+      <div class="sidebar-support">
+        <div class="support-flower">✿</div>
+        <h3>Need a little help?</h3>
+        <p>We're here to support your business journey.</p>
+        <a href="mailto:hello@startupsakhi.com">
+          Contact Support →
+        </a>
+      </div>
+
+      <a href="index.html" class="logout-link">
+        <span>↪</span> Log Out
+      </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <section class="dashboard-content orders-content">
+
+      <!-- PAGE INTRO -->
+      <div class="welcome-section orders-welcome">
+
+        <div>
+          <p class="dashboard-eyebrow">YOUR BUSINESS SPACE</p>
+
+          <h1>Order <span>Management</span></h1>
+
+          <p class="welcome-description">
+            Every order is a little milestone in your business journey.
+            Keep track of your customers and manage orders with ease.
+          </p>
+        </div>
+
+        <div class="welcome-date">
+          <span>✿</span>
+          <div>
+            <small>TODAY</small>
+            <p id="currentDate">Loading date...</p>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- ORDER SUMMARY -->
+      <div class="section-heading">
+        <div>
+          <h2>Your Orders Overview</h2>
+          <p>A quick look at your store's orders.</p>
+        </div>
+      </div>
+
+      <div class="order-stats-grid">
+
+        <div class="order-stat-card">
+          <div class="order-stat-top">
+            <span class="order-stat-icon">▤</span>
+            <span class="order-stat-label">TOTAL ORDERS</span>
+          </div>
+          <h3 id="totalOrders">5</h3>
+          <p>Orders received</p>
+        </div>
+
+        <div class="order-stat-card">
+          <div class="order-stat-top">
+            <span class="order-stat-icon new-icon">◷</span>
+            <span class="order-stat-label">NEW ORDERS</span>
+          </div>
+          <h3 id="newOrders">1</h3>
+          <p>Waiting for your response</p>
+        </div>
+
+        <div class="order-stat-card">
+          <div class="order-stat-top">
+            <span class="order-stat-icon processing-icon">♧</span>
+            <span class="order-stat-label">IN PROGRESS</span>
+          </div>
+          <h3 id="processingOrders">2</h3>
+          <p>Orders being prepared or shipped</p>
+        </div>
+
+        <div class="order-stat-card">
+          <div class="order-stat-top">
+            <span class="order-stat-icon completed-icon">✓</span>
+            <span class="order-stat-label">COMPLETED</span>
+          </div>
+          <h3 id="completedOrders">1</h3>
+          <p>Successfully delivered</p>
+        </div>
+
+      </div>
+
+
+      <!-- ORDER MANAGEMENT PANEL -->
+      <div class="dashboard-panel order-management-panel">
+
+        <div class="panel-heading order-panel-heading">
+          <div>
+            <h2>All Orders</h2>
+            <p>View and manage every customer order.</p>
+          </div>
+
+          <span class="order-total-label">
+            <span id="visibleOrderCount">5</span> Orders
+          </span>
+        </div>
+
+
+        <!-- SEARCH -->
+        <div class="order-toolbar">
+
+          <div class="order-search-box">
+            <span>⌕</span>
+            <input
+              type="search"
+              id="orderSearch"
+              placeholder="Search by order ID, customer or product..."
+              aria-label="Search orders">
+          </div>
+
+          <select id="orderSort" class="order-sort"
+                  aria-label="Sort orders">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="highest">Highest Amount</option>
+            <option value="lowest">Lowest Amount</option>
+          </select>
+
+        </div>
+
+
+        <!-- STATUS FILTERS -->
+        <div class="order-filter-tabs" id="orderFilterTabs">
+
+          <button class="order-filter active" data-status="all">
+            All Orders
+          </button>
+
+          <button class="order-filter" data-status="New">
+            New
+          </button>
+
+          <button class="order-filter" data-status="Accepted">
+            Accepted
+          </button>
+
+          <button class="order-filter" data-status="Processing">
+            Processing
+          </button>
+
+          <button class="order-filter" data-status="Ready to Ship">
+            Ready to Ship
+          </button>
+
+          <button class="order-filter" data-status="Shipped">
+            Shipped
+          </button>
+
+          <button class="order-filter" data-status="Delivered">
+            Delivered
+          </button>
+
+          <button class="order-filter" data-status="Cancelled">
+            Cancelled
+          </button>
+
+        </div>
+
+
+        <!-- ORDERS TABLE -->
+        <div class="table-wrapper order-table-wrapper">
+
+          <table class="orders-table management-orders-table">
+
+            <thead>
+              <tr>
+                <th>ORDER ID</th>
+                <th>CUSTOMER</th>
+                <th>PRODUCT</th>
+                <th>ORDER DATE</th>
+                <th>AMOUNT</th>
+                <th>STATUS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+
+            <tbody id="ordersTableBody">
+
+              <tr data-status="New" data-date="2026-12-17" data-amount="1499">
+                <td class="order-id">#SS-1048</td>
+                <td>
+                  <div class="customer-cell">
+                    <span class="customer-avatar">M</span>
+                    <span>Meera Joshi</span>
+                  </div>
+                </td>
+                <td>Handwoven Tote Bag</td>
+                <td>17 Dec 2026</td>
+                <td class="order-amount">₹1,499</td>
+                <td><span class="order-status status-new">New</span></td>
+                <td>
+                  <a href="view_order.html?id=SS-1048"
+                     class="view-order-btn">View Order →</a>
+                </td>
+              </tr>
+
+              <tr data-status="Accepted" data-date="2026-12-16" data-amount="899">
+                <td class="order-id">#SS-1047</td>
+                <td>
+                  <div class="customer-cell">
+                    <span class="customer-avatar">R</span>
+                    <span>Ritika Shah</span>
+                  </div>
+                </td>
+                <td>Macramé Plant Hanger</td>
+                <td>16 Dec 2026</td>
+                <td class="order-amount">₹899</td>
+                <td><span class="order-status status-accepted">Accepted</span></td>
+                <td>
+                  <a href="view_order.html?id=SS-1047"
+                     class="view-order-btn">View Order →</a>
+                </td>
+              </tr>
+
+              <tr data-status="Processing" data-date="2026-12-15" data-amount="1850">
+                <td class="order-id">#SS-1046</td>
+                <td>
+                  <div class="customer-cell">
+                    <span class="customer-avatar">A</span>
+                    <span>Ananya Rao</span>
+                  </div>
+                </td>
+                <td>Block Print Cushion Set</td>
+                <td>15 Dec 2026</td>
+                <td class="order-amount">₹1,850</td>
+                <td><span class="order-status status-processing">Processing</span></td>
+                <td>
+                  <a href="view_order.html?id=SS-1046"
+                     class="view-order-btn">View Order →</a>
+                </td>
+              </tr>
+
+              <tr data-status="Delivered" data-date="2026-12-14" data-amount="1200">
+                <td class="order-id">#SS-1045</td>
+                <td>
+                  <div class="customer-cell">
+                    <span class="customer-avatar">N</span>
+                    <span>Naina Kapoor</span>
+                  </div>
+                </td>
+                <td>Indigo Table Runner</td>
+                <td>14 Dec 2026</td>
+                <td class="order-amount">₹1,200</td>
+                <td><span class="order-status status-delivered">Delivered</span></td>
+                <td>
+                  <a href="view_order.html?id=SS-1045"
+                     class="view-order-btn">View Order →</a>
+                </td>
+              </tr>
+
+              <tr data-status="Cancelled" data-date="2026-12-13" data-amount="750">
+                <td class="order-id">#SS-1044</td>
+                <td>
+                  <div class="customer-cell">
+                    <span class="customer-avatar">P</span>
+                    <span>Priya Desai</span>
+                  </div>
+                </td>
+                <td>Hand Painted Clay Vase</td>
+                <td>13 Dec 2026</td>
+                <td class="order-amount">₹750</td>
+                <td><span class="order-status status-cancelled">Cancelled</span></td>
+                <td>
+                  <a href="view_order.html?id=SS-1044"
+                     class="view-order-btn">View Order →</a>
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <div class="no-orders-message" id="noOrdersMessage"
+               style="display:none;">
+            <span>♡</span>
+            <h3>No orders found</h3>
+            <p>Try changing your search or status filter.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- MOTIVATIONAL BANNER -->
+      <div class="motivation-banner">
+
+        <div>
+          <span class="motivation-eyebrow">A LITTLE REMINDER</span>
+          <h2>Every order carries a little trust.</h2>
+          <p>
+            Thank your customers through beautiful products
+            and thoughtful service.
+          </p>
+        </div>
+
+        <div class="motivation-flower">❀</div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <h2>StartupSakhi</h2>
+        </div>
+        <p>A little support for big dreams.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>EXPLORE</h3>
+        <a href="index.html#home">Home</a>
+        <a href="index.html#benefits">About</a>
+        <a href="index.html#works">How it works</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>CONNECT</h3>
+        <a href="mailto:hello@startupsakhi.com">Contact us</a>
+        <a href="mailto:hello@startupsakhi.com">
+          hello@startupsakhi.com
+        </a>
+      </div>
+
+      <div class="footer-column">
+        <h3>FOLLOW ALONG</h3>
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+      </div>
+
+    </div>
+
+    <div class="footer-note">
+      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+      Made for small businesses with big dreams
+    </div>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="../../js/sellerorders.js"></script>
+
+</body>
+</html>

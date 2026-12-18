@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>StartupSakhi — My Store</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Common Styling -->
+  <link rel="stylesheet" href="../../css/categoryselection.css">
+
+  <!-- Seller Dashboard Styling -->
+  <link rel="stylesheet" href="../../css/seller_dashboard.css">
+
+  <!-- My Store Styling -->
+  <link rel="stylesheet" href="../../css/my_store.css">
+</head>
+
+<body>
+
+  <!-- DECORATIVE FLOWERS -->
+  <img
+    src="../../assets/category_selection_seller/decorator_items/flower1.png"
+    alt=""
+    aria-hidden="true"
+    class="side-decor side-decor-left"
+  >
+
+  <img
+    src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+    alt=""
+    aria-hidden="true"
+    class="side-decor side-decor-right"
+  >
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="header-inner">
+
+      <a href="sellerdashboard.html" class="brand-logo">
+        <img
+          src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+          alt="StartupSakhi Logo"
+          class="logo-img"
+        >
+        <span class="brand-name">StartupSakhi</span>
+      </a>
+
+      <div class="header-actions">
+
+        <button class="mobile-menu-btn" id="menuToggle"
+          aria-label="Toggle navigation">
+          ☰
+        </button>
+
+        <button class="notification-btn" aria-label="Notifications">
+          ♧
+          <span class="notification-dot"></span>
+        </button>
+
+        <div class="profile-menu">
+          <div class="profile-avatar">S</div>
+
+          <div class="profile-details">
+            <span class="profile-name">Seller Name</span>
+            <span class="profile-role">Seller Account</span>
+          </div>
+
+          <span class="profile-arrow">⌄</span>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- DASHBOARD LAYOUT -->
+  <main class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+
+      <div class="sidebar-heading">
+        <span>YOUR WORKSPACE</span>
+      </div>
+
+      <nav class="sidebar-nav">
+
+        <a href="sellerdashboard.html" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <!-- MY PRODUCTS MENU -->
+        <div class="nav-group">
+
+          <button class="nav-item nav-parent" id="productsMenuToggle"
+            type="button" aria-expanded="false">
+
+            <span class="nav-icon">♧</span>
+            <span>My Products</span>
+            <span class="submenu-arrow">⌄</span>
+
+          </button>
+
+          <div class="nav-submenu" id="productsSubmenu">
+
+            <a href="my_products.html" class="submenu-item">
+              View All Products
+            </a>
+
+            <a href="add_product.html" class="submenu-item">
+              Add Product
+            </a>
+
+            <a href="my_products.html?mode=edit" class="submenu-item">
+              Edit Products
+            </a>
+
+            <a href="my_products.html?mode=remove" class="submenu-item">
+              Remove Products
+            </a>
+
+          </div>
+        </div>
+
+        <a href="sellerorders.html" class="nav-item">
+          <span class="nav-icon">▤</span>
+          <span>Orders</span>
+          <span class="nav-count">3</span>
+        </a>
+
+        <a href="earnings.html" class="nav-item">
+          <span class="nav-icon">₹</span>
+          <span>Earnings</span>
+        </a>
+
+        <a href="analytics.html" class="nav-item">
+          <span class="nav-icon">▥</span>
+          <span>Analytics</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-heading">
+          <span>ACCOUNT</span>
+        </div>
+
+        <a href="my_store.html" class="nav-item active">
+          <span class="nav-icon">⌑</span>
+          <span>My Store</span>
+        </a>
+
+        <a href="#settings" class="nav-item">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </a>
+
+      </nav>
+
+      <!-- SUPPORT -->
+      <div class="sidebar-support">
+        <div class="support-flower">✿</div>
+        <h3>Need a little help?</h3>
+        <p>We're here to support your business journey.</p>
+
+        <a href="mailto:hello@startupsakhi.com">
+          Contact Support →
+        </a>
+      </div>
+
+      <!-- LOGOUT -->
+      <a href="index.html" class="logout-link">
+        <span>↪</span> Log Out
+      </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <section class="dashboard-content my-store-content">
+
+      <!-- PAGE HEADING -->
+      <div class="store-welcome">
+
+        <div>
+          <p class="dashboard-eyebrow">YOUR BUSINESS SPACE</p>
+
+          <h1>My <span>Store</span></h1>
+
+          <p class="welcome-description">
+            Give your business a beautiful identity.
+            Manage your store details and create a space
+            that reflects your creativity.
+          </p>
+        </div>
+
+        <div class="store-status-card">
+          <span class="status-indicator"></span>
+
+          <div>
+            <small>STORE STATUS</small>
+            <strong id="storeStatusText">Active</strong>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- STORE PROFILE OVERVIEW -->
+      <div class="store-profile-card">
+
+        <div class="store-profile-top">
+
+          <div class="store-avatar" id="storeAvatar">
+            <span id="storeInitial">S</span>
+          </div>
+
+          <div class="store-profile-details">
+            <h2 id="displayStoreName">My Beautiful Store</h2>
+            <p id="displayStoreCategory">Handmade & Lifestyle</p>
+
+            <span class="store-profile-tag">
+              ✿ StartupSakhi Seller
+            </span>
+          </div>
+
+          <a href="#store-information" class="edit-profile-link">
+            ✎ Edit Store
+          </a>
+
+        </div>
+
+        <div class="store-profile-stats">
+
+          <div>
+            <strong id="profileProductCount">12</strong>
+            <span>Products</span>
+          </div>
+
+          <div>
+            <strong>--</strong>
+            <span>Store Views</span>
+          </div>
+
+          <div>
+            <strong>--</strong>
+            <span>Customer Reviews</span>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- STORE MANAGEMENT -->
+      <div class="store-section-heading">
+        <div>
+          <h2>Manage Your Store</h2>
+          <p>Everything your customers should know about you.</p>
+        </div>
+      </div>
+
+
+      <!-- STORE INFORMATION -->
+      <div class="store-panel" id="store-information">
+
+        <div class="store-panel-heading">
+          <div>
+            <span class="store-section-icon">♡</span>
+            <h2>Store Information</h2>
+            <p>Tell customers the story behind your business.</p>
+          </div>
+
+          <span class="required-note">* Required fields</span>
+        </div>
+
+        <form id="storeProfileForm">
+
+          <div class="store-form-grid">
+
+            <div class="store-form-group">
+              <label for="storeName">Store Name *</label>
+
+              <input
+                type="text"
+                id="storeName"
+                name="storeName"
+                placeholder="Enter your store name"
+                required
+                maxlength="100"
+              >
+            </div>
+
+            <div class="store-form-group">
+              <label for="storeCategory">Business Category *</label>
+
+              <select id="storeCategory" name="storeCategory" required>
+                <option value="">Select category</option>
+                <option value="Handmade & Crafts">Handmade & Crafts</option>
+                <option value="Fashion & Clothing">Fashion & Clothing</option>
+                <option value="Jewellery & Accessories">Jewellery & Accessories</option>
+                <option value="Home Decor">Home Decor</option>
+                <option value="Beauty & Wellness">Beauty & Wellness</option>
+                <option value="Food & Beverages">Food & Beverages</option>
+                <option value="Art & Paintings">Art & Paintings</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="store-form-group full-width">
+              <label for="storeDescription">About Your Store *</label>
+
+              <textarea
+                id="storeDescription"
+                name="storeDescription"
+                rows="5"
+                maxlength="1000"
+                placeholder="Share your business story, what inspires you and what makes your products special..."
+                required
+              ></textarea>
+
+              <small>Maximum 1000 characters.</small>
+            </div>
+
+            <div class="store-form-group">
+              <label for="sellerEmail">Business Email</label>
+
+              <input
+                type="email"
+                id="sellerEmail"
+                name="sellerEmail"
+                placeholder="yourbusiness@example.com"
+              >
+            </div>
+
+            <div class="store-form-group">
+              <label for="sellerPhone">Contact Number</label>
+
+              <input
+                type="tel"
+                id="sellerPhone"
+                name="sellerPhone"
+                placeholder="Enter contact number"
+                maxlength="15"
+              >
+            </div>
+
+          </div>
+
+          <div class="store-form-actions">
+            <button type="reset" class="store-reset-btn">
+              Reset
+            </button>
+
+            <button type="submit" class="store-save-btn">
+              Save Store Information
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+
+      <!-- STORE BRANDING -->
+      <div class="store-panel store-branding-panel">
+
+        <div class="store-panel-heading">
+          <div>
+            <span class="store-section-icon">✿</span>
+            <h2>Store Branding</h2>
+            <p>Make your store instantly recognizable.</p>
+          </div>
+        </div>
+
+        <div class="branding-grid">
+
+          <!-- STORE LOGO -->
+          <div class="branding-upload-card">
+
+            <h3>Store Logo</h3>
+            <p>Upload your business logo.</p>
+
+            <div class="logo-upload-preview" id="logoPreview">
+              <span>✿</span>
+            </div>
+
+            <input
+              type="file"
+              id="storeLogo"
+              accept="image/png,image/jpeg,image/webp"
+              hidden
+            >
+
+            <label for="storeLogo" class="upload-btn">
+              Upload Logo
+            </label>
+
+            <small>Recommended: Square image.</small>
+
+            <button type="button" class="remove-image-btn"
+              id="removeLogo">
+              Remove Logo
+            </button>
+
+          </div>
+
+
+          <!-- COVER IMAGE -->
+          <div class="branding-upload-card cover-upload-card">
+
+            <h3>Store Cover Image</h3>
+            <p>Choose a beautiful banner for your store.</p>
+
+            <div class="cover-upload-preview" id="coverPreview">
+              <span>✿ Your Store Banner</span>
+            </div>
+
+            <input
+              type="file"
+              id="storeCover"
+              accept="image/png,image/jpeg,image/webp"
+              hidden
+            >
+
+            <label for="storeCover" class="upload-btn">
+              Upload Cover Image
+            </label>
+
+            <small>Recommended: Landscape image.</small>
+
+            <button type="button" class="remove-image-btn"
+              id="removeCover">
+              Remove Cover
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- STORE LOCATION -->
+      <div class="store-panel">
+
+        <div class="store-panel-heading">
+          <div>
+            <span class="store-section-icon">⌖</span>
+            <h2>Business Address</h2>
+            <p>Let customers know where your business is located.</p>
+          </div>
+        </div>
+
+        <form id="storeAddressForm">
+
+          <div class="store-form-grid">
+
+            <div class="store-form-group full-width">
+              <label for="businessAddress">Street Address</label>
+
+              <input
+                type="text"
+                id="businessAddress"
+                name="businessAddress"
+                placeholder="House number, street, area"
+              >
+            </div>
+
+            <div class="store-form-group">
+              <label for="businessCity">City</label>
+              <input
+                type="text"
+                id="businessCity"
+                name="businessCity"
+                placeholder="Enter city"
+              >
+            </div>
+
+            <div class="store-form-group">
+              <label for="businessState">State</label>
+              <input
+                type="text"
+                id="businessState"
+                name="businessState"
+                placeholder="Enter state"
+              >
+            </div>
+
+            <div class="store-form-group">
+              <label for="businessPincode">PIN Code</label>
+              <input
+                type="text"
+                id="businessPincode"
+                name="businessPincode"
+                placeholder="Enter PIN code"
+                maxlength="6"
+                inputmode="numeric"
+              >
+            </div>
+
+            <div class="store-form-group">
+              <label for="businessCountry">Country</label>
+              <input
+                type="text"
+                id="businessCountry"
+                name="businessCountry"
+                value="India"
+              >
+            </div>
+
+          </div>
+
+          <div class="store-form-actions">
+            <button type="submit" class="store-save-btn">
+              Save Address
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+
+      <!-- SOCIAL MEDIA -->
+      <div class="store-panel">
+
+        <div class="store-panel-heading">
+          <div>
+            <span class="store-section-icon">♡</span>
+            <h2>Social Media Links</h2>
+            <p>Help customers connect with your brand.</p>
+          </div>
+        </div>
+
+        <form id="storeSocialForm">
+
+          <div class="store-form-grid">
+
+            <div class="store-form-group">
+              <label for="instagramLink">Instagram</label>
+              <input
+                type="url"
+                id="instagramLink"
+                name="instagramLink"
+                placeholder="https://instagram.com/yourstore"
+              >
+            </div>
+
+            <div class="store-form-group">
+              <label for="facebookLink">Facebook</label>
+              <input
+                type="url"
+                id="facebookLink"
+                name="facebookLink"
+                placeholder="https://facebook.com/yourstore"
+              >
+            </div>
+
+            <div class="store-form-group">
+              <label for="websiteLink">Website</label>
+              <input
+                type="url"
+                id="websiteLink"
+                name="websiteLink"
+                placeholder="https://yourwebsite.com"
+              >
+            </div>
+
+            <div class="store-form-group">
+              <label for="youtubeLink">YouTube</label>
+              <input
+                type="url"
+                id="youtubeLink"
+                name="youtubeLink"
+                placeholder="https://youtube.com/@yourstore"
+              >
+            </div>
+
+          </div>
+
+          <div class="store-form-actions">
+            <button type="submit" class="store-save-btn">
+              Save Social Links
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+
+      <!-- STORE POLICIES -->
+      <div class="store-panel">
+
+        <div class="store-panel-heading">
+          <div>
+            <span class="store-section-icon">▤</span>
+            <h2>Store Policies</h2>
+            <p>Set clear expectations for your customers.</p>
+          </div>
+        </div>
+
+        <form id="storePolicyForm">
+
+          <div class="store-form-grid">
+
+            <div class="store-form-group full-width">
+              <label for="shippingPolicy">Shipping Policy</label>
+              <textarea
+                id="shippingPolicy"
+                name="shippingPolicy"
+                rows="3"
+                placeholder="Explain your shipping and delivery process..."
+              ></textarea>
+            </div>
+
+            <div class="store-form-group full-width">
+              <label for="returnPolicy">Return & Refund Policy</label>
+              <textarea
+                id="returnPolicy"
+                name="returnPolicy"
+                rows="3"
+                placeholder="Explain your return and refund conditions..."
+              ></textarea>
+            </div>
+
+            <div class="store-form-group full-width">
+              <label for="cancellationPolicy">Cancellation Policy</label>
+              <textarea
+                id="cancellationPolicy"
+                name="cancellationPolicy"
+                rows="3"
+                placeholder="Explain your cancellation conditions..."
+              ></textarea>
+            </div>
+
+          </div>
+
+          <div class="store-form-actions">
+            <button type="submit" class="store-save-btn">
+              Save Policies
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+
+      <!-- STORE PREVIEW -->
+      <div class="store-preview-section">
+
+        <div class="store-section-heading">
+          <div>
+            <h2>Store Preview</h2>
+            <p>Take a look at how your store appears to customers.</p>
+          </div>
+        </div>
+
+        <div class="store-preview-card">
+
+          <div class="preview-cover" id="previewCover">
+            <span>Your Store</span>
+          </div>
+
+          <div class="preview-store-body">
+
+            <div class="preview-logo" id="previewLogo">
+              ✿
+            </div>
+
+            <h2 id="previewStoreName">My Beautiful Store</h2>
+
+            <span class="preview-category" id="previewCategory">
+              Handmade & Lifestyle
+            </span>
+
+            <p id="previewDescription">
+              Your store description will appear here.
+              Tell your customers what makes your business special.
+            </p>
+
+            <div class="preview-contact" id="previewContact">
+              <span>♡</span> Welcome to our store!
+            </div>
+
+          </div>
+
+        </div>
+
+        <p class="preview-note">
+          ✿ This is a basic preview of your store profile.
+          Your customer-facing storefront will be connected separately.
+        </p>
+
+      </div>
+
+
+      <!-- MOTIVATIONAL BANNER -->
+      <div class="motivation-banner">
+
+        <div>
+          <span class="motivation-eyebrow">YOUR STORY MATTERS</span>
+
+          <h2>Your store is more than a business. It's your dream.</h2>
+
+          <p>
+            Keep creating, keep believing and let the world
+            discover the beautiful work you do.
+          </p>
+        </div>
+
+        <div class="motivation-flower">❀</div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER — SAME AS SELLER DASHBOARD -->
+  <footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <h2>StartupSakhi</h2>
+        </div>
+        <p>A little support for big dreams.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>EXPLORE</h3>
+        <a href="index.html#home">Home</a>
+        <a href="index.html#benefits">About</a>
+        <a href="index.html#works">How it works</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>CONNECT</h3>
+        <a href="index.html#join">Contact us</a>
+        <a href="mailto:hello@startupsakhi.com">
+          hello@startupsakhi.com
+        </a>
+      </div>
+
+      <div class="footer-column">
+        <h3>FOLLOW ALONG</h3>
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+      </div>
+
+    </div>
+
+    <div class="footer-note">
+      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+      Made for small businesses with big dreams
+    </div>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="../../js/seller_dashboard.js"></script>
+  <script src="../../js/my_store.js"></script>
+
+</body>
+</html>

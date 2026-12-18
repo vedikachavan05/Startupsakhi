@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>StartupSakhi — Analytics</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../css/categoryselection.css">
+  <link rel="stylesheet" href="../../css/seller_dashboard.css">
+  <link rel="stylesheet" href="../../css/analytics.css">
+</head>
+
+<body>
+
+  <!-- DECORATIONS -->
+  <img src="../../assets/category_selection_seller/decorator_items/flower1.png"
+       class="side-decor side-decor-left" alt="">
+
+  <img src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+       class="side-decor side-decor-right" alt="">
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="header-inner">
+
+      <a href="sellerdashboard.html" class="brand-logo">
+        <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+             alt="StartupSakhi Logo" class="logo-img">
+        <span class="brand-name">StartupSakhi</span>
+      </a>
+
+      <div class="header-actions">
+
+        <button class="mobile-menu-btn" id="menuToggle"
+                aria-label="Toggle navigation">☰</button>
+
+        <button class="notification-btn"
+                aria-label="Notifications">♧</button>
+
+        <div class="profile-menu">
+          <div class="profile-avatar">S</div>
+
+          <div class="profile-details">
+            <span class="profile-name">Seller Name</span>
+            <span class="profile-role">Seller Account</span>
+          </div>
+
+          <span class="profile-arrow">⌄</span>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- DASHBOARD LAYOUT -->
+  <main class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+
+      <div class="sidebar-heading">YOUR WORKSPACE</div>
+
+      <nav class="sidebar-nav">
+
+        <a href="sellerdashboard.html" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <!-- PRODUCTS SUBMENU -->
+        <div class="nav-group">
+
+          <button class="nav-item nav-parent"
+                  id="productsMenuToggle"
+                  type="button"
+                  aria-expanded="false">
+
+            <span class="nav-icon">♧</span>
+            <span>My Products</span>
+            <span class="submenu-arrow">⌄</span>
+
+          </button>
+
+          <div class="nav-submenu" id="productsSubmenu">
+
+            <a href="my_products.html" class="submenu-item">
+              View All Products
+            </a>
+
+            <a href="add_product.html" class="submenu-item">
+              + Add Product
+            </a>
+
+            <a href="my_products.html?mode=edit" class="submenu-item">
+              Edit Products
+            </a>
+
+            <a href="my_products.html?mode=remove" class="submenu-item">
+              Remove Products
+            </a>
+
+          </div>
+        </div>
+
+        <a href="sellerorders.html" class="nav-item">
+          <span class="nav-icon">▤</span>
+          <span>Orders</span>
+          <span class="nav-count">3</span>
+        </a>
+
+        <a href="earnings.html" class="nav-item">
+          <span class="nav-icon">₹</span>
+          <span>Earnings</span>
+        </a>
+
+        <a href="analytics.html" class="nav-item active">
+          <span class="nav-icon">▥</span>
+          <span>Analytics</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-heading">ACCOUNT</div>
+
+        <a href="sellerdashboard.html#store" class="nav-item">
+          <span class="nav-icon">⌑</span>
+          <span>My Store</span>
+        </a>
+
+        <a href="sellerdashboard.html#settings" class="nav-item">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </a>
+
+      </nav>
+
+      <!-- SUPPORT -->
+      <div class="sidebar-support">
+        <div class="support-flower">✿</div>
+        <h3>Need a little help?</h3>
+        <p>We're here to support your business journey.</p>
+        <a href="mailto:hello@startupsakhi.com">
+          Contact Support →
+        </a>
+      </div>
+
+      <a href="index.html" class="logout-link">
+        <span>↪</span> Log Out
+      </a>
+
+    </aside>
+
+
+    <!-- =================================
+         ANALYTICS MAIN CONTENT
+    ================================== -->
+    <section class="dashboard-content analytics-content">
+
+      <!-- PAGE HEADING -->
+      <div class="analytics-heading">
+        <div>
+          <h1>Business <span>Analytics</span></h1>
+          <p class="analytics-description">
+            Understand your business performance and discover what's
+            working best for your store.
+          </p>
+        </div>
+
+        <div class="analytics-date">
+          <span>Reporting Period</span>
+          <select id="analyticsPeriod">
+            <option value="7">Last 7 Days</option>
+            <option value="30" selected>Last 30 Days</option>
+            <option value="90">Last 3 Months</option>
+            <option value="365">This Year</option>
+          </select>
+        </div>
+      </div>
+
+
+      <!-- OVERVIEW CARDS -->
+      <div class="analytics-overview">
+
+        <div class="analytics-card">
+          <div class="analytics-card-top">
+            <div class="analytics-icon">₹</div>
+            <span>Total Sales</span>
+          </div>
+
+          <h2 id="analyticsTotalSales">₹45,800</h2>
+          <p class="analytics-growth positive" id="salesGrowth">
+            ↑ 12.5% compared to previous period
+          </p>
+        </div>
+
+
+        <div class="analytics-card">
+          <div class="analytics-card-top">
+            <div class="analytics-icon">▤</div>
+            <span>Total Orders</span>
+          </div>
+
+          <h2 id="analyticsTotalOrders">128</h2>
+          <p class="analytics-growth positive" id="ordersGrowth">
+            ↑ 8.2% compared to previous period
+          </p>
+        </div>
+
+
+        <div class="analytics-card">
+          <div class="analytics-card-top">
+            <div class="analytics-icon">♧</div>
+            <span>Products Sold</span>
+          </div>
+
+          <h2 id="analyticsProductsSold">96</h2>
+          <p class="analytics-growth positive" id="productsGrowth">
+            ↑ 6.4% compared to previous period
+          </p>
+        </div>
+
+
+        <div class="analytics-card">
+          <div class="analytics-card-top">
+            <div class="analytics-icon">◷</div>
+            <span>Average Order Value</span>
+          </div>
+
+          <h2 id="analyticsAverageOrder">₹477</h2>
+          <p class="analytics-growth positive" id="averageGrowth">
+            ↑ 4.1% compared to previous period
+          </p>
+        </div>
+
+      </div>
+
+
+      <!-- SALES PERFORMANCE CHART -->
+      <div class="analytics-panel sales-chart-panel">
+
+        <div class="analytics-panel-heading">
+          <div>
+            <h2>Sales Performance</h2>
+            <p>Track how your store sales change over time.</p>
+          </div>
+
+          <select id="salesChartType">
+            <option value="daily">Daily</option>
+            <option value="weekly" selected>Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </div>
+
+        <div class="analytics-chart-container">
+          <canvas id="salesPerformanceChart"></canvas>
+        </div>
+
+      </div>
+
+
+      <!-- LOWER ANALYTICS GRID -->
+      <div class="analytics-lower-grid">
+
+        <!-- TOP SELLING PRODUCTS -->
+        <div class="analytics-panel top-products-panel">
+
+          <div class="analytics-panel-heading">
+            <div>
+              <h2>Top Selling Products</h2>
+              <p>Your most popular products.</p>
+            </div>
+          </div>
+
+          <div class="top-products-list" id="topProductsList">
+
+            <div class="top-product-item">
+              <div class="product-rank">01</div>
+
+              <div class="top-product-details">
+                <h3>Handmade Tote Bag</h3>
+                <p>Accessories</p>
+              </div>
+
+              <div class="top-product-sales">
+                <strong>32 sold</strong>
+                <span>₹9,600</span>
+              </div>
+            </div>
+
+
+            <div class="top-product-item">
+              <div class="product-rank">02</div>
+
+              <div class="top-product-details">
+                <h3>Floral Jewellery Set</h3>
+                <p>Jewellery</p>
+              </div>
+
+              <div class="top-product-sales">
+                <strong>24 sold</strong>
+                <span>₹7,200</span>
+              </div>
+            </div>
+
+
+            <div class="top-product-item">
+              <div class="product-rank">03</div>
+
+              <div class="top-product-details">
+                <h3>Decorative Candle</h3>
+                <p>Home Decor</p>
+              </div>
+
+              <div class="top-product-sales">
+                <strong>18 sold</strong>
+                <span>₹5,400</span>
+              </div>
+            </div>
+
+
+            <div class="top-product-item">
+              <div class="product-rank">04</div>
+
+              <div class="top-product-details">
+                <h3>Handmade Diary</h3>
+                <p>Stationery</p>
+              </div>
+
+              <div class="top-product-sales">
+                <strong>12 sold</strong>
+                <span>₹3,600</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ORDER INSIGHTS -->
+        <div class="analytics-panel order-insights-panel">
+
+          <div class="analytics-panel-heading">
+            <div>
+              <h2>Order Insights</h2>
+              <p>Overview of your order status.</p>
+            </div>
+          </div>
+
+          <div class="order-chart-container">
+            <canvas id="orderInsightsChart"></canvas>
+          </div>
+
+          <div class="order-legend">
+
+            <div>
+              <span class="legend-dot completed-dot"></span>
+              Completed
+              <strong id="completedOrders">86</strong>
+            </div>
+
+            <div>
+              <span class="legend-dot pending-dot"></span>
+              Pending
+              <strong id="pendingOrders">28</strong>
+            </div>
+
+            <div>
+              <span class="legend-dot cancelled-dot"></span>
+              Cancelled
+              <strong id="cancelledOrders">14</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- BUSINESS INSIGHTS -->
+      <div class="analytics-panel business-insights-panel">
+
+        <div class="analytics-panel-heading">
+          <div>
+            <h2>Business Insights</h2>
+            <p>A quick look at your store's performance.</p>
+          </div>
+        </div>
+
+        <div class="insights-grid">
+
+          <div class="insight-item">
+            <span class="insight-icon">✿</span>
+            <div>
+              <h3>Best Performing Category</h3>
+              <p id="bestCategory">Accessories</p>
+            </div>
+          </div>
+
+          <div class="insight-item">
+            <span class="insight-icon">♡</span>
+            <div>
+              <h3>Customer Orders</h3>
+              <p id="customerOrders">128 orders received</p>
+            </div>
+          </div>
+
+          <div class="insight-item">
+            <span class="insight-icon">↗</span>
+            <div>
+              <h3>Store Performance</h3>
+              <p id="storePerformance">Growing steadily</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <h2>StartupSakhi</h2>
+        </div>
+        <p>A little support for big dreams.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>EXPLORE</h3>
+        <a href="index.html#home">Home</a>
+        <a href="index.html#benefits">About</a>
+        <a href="index.html#works">How it works</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>CONNECT</h3>
+        <a href="index.html#join">Contact us</a>
+        <a href="mailto:hello@startupsakhi.com">
+          hello@startupsakhi.com
+        </a>
+      </div>
+
+      <div class="footer-column">
+        <h3>FOLLOW ALONG</h3>
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+      </div>
+
+    </div>
+
+    <div class="footer-note">
+      © StartupSakhi · Made for small businesses with big dreams
+    </div>
+
+  </footer>
+
+
+  <!-- CHART.JS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- ANALYTICS JS -->
+  <script src="../../js/analytics.js"></script>
+
+</body>
+</html>

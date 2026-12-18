@@ -1,0 +1,388 @@
+
+/* =====================================================
+   STARTUPSAKHI — EARNINGS PAGE
+   Uses shared seller_dashboard.css
+===================================================== */
+
+/* 1. PAGE HEADING */
+
+.earnings-content {
+  min-width: 0;
+}
+
+.earnings-heading {
+  margin-bottom: 28px;
+}
+
+.earnings-heading h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 3vw, 34px);
+  color: var(--burgundy);
+  line-height: 1.3;
+}
+
+.earnings-description {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 9px;
+  line-height: 1.8;
+}
+
+
+/* 2. EARNINGS OVERVIEW */
+
+.earnings-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.earnings-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 19px 16px;
+  box-shadow: var(--shadow);
+  transition: 0.3s ease;
+  min-width: 0;
+}
+
+.earnings-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 25px rgba(91, 43, 65, 0.12);
+}
+
+.earnings-card-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.earnings-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  color: var(--burgundy);
+  background: var(--soft-pink);
+}
+
+.earnings-card-top span {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.earnings-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(19px, 2vw, 25px);
+  color: var(--burgundy);
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.earnings-card > p {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+
+/* 3. COMMON EARNINGS PANELS */
+
+.earnings-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+  min-width: 0;
+}
+
+.earnings-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.earnings-panel-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  color: var(--burgundy);
+}
+
+.earnings-panel-heading p {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+
+/* 4. CHART */
+
+.earnings-panel-heading select {
+  padding: 9px 12px;
+  background: var(--light-pink);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--burgundy);
+  font-size: 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+.earnings-chart-container {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  margin-top: 25px;
+}
+
+/* 5. PAYMENT HISTORY */
+
+.payment-panel {
+  margin-bottom: 25px;
+}
+
+.payment-heading {
+  margin-bottom: 22px;
+}
+
+.download-report-btn {
+  background: var(--rose);
+  color: var(--white);
+  border: none;
+  border-radius: 7px;
+  padding: 10px 15px;
+  font-size: 10px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+  white-space: nowrap;
+}
+
+.download-report-btn:hover {
+  background: var(--burgundy);
+  transform: translateY(-2px);
+}
+
+
+/* 6. SEARCH AND FILTER */
+
+.payment-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.payment-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 280px;
+  max-width: 100%;
+  padding: 9px 12px;
+  background: var(--light-pink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.payment-search span {
+  color: var(--rose);
+  font-size: 18px;
+}
+
+.payment-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 10px;
+  color: var(--text);
+}
+
+.payment-search input::placeholder {
+  color: #aa98a1;
+}
+
+.payment-toolbar select {
+  padding: 10px 13px;
+  background: var(--light-pink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--burgundy);
+  font-family: inherit;
+  font-size: 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+
+/* 7. PAYMENT TABLE */
+
+.payment-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.payment-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.payment-table th {
+  background: var(--cream);
+  color: #967d89;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 14px 12px;
+  white-space: nowrap;
+}
+
+.payment-table td {
+  padding: 15px 12px;
+  font-size: 10px;
+  color: var(--text);
+  border-bottom: 1px solid #f5eaf0;
+  white-space: nowrap;
+}
+
+.payment-table tbody tr:hover {
+  background: #fffbfd;
+}
+
+
+/* 8. PAYMENT STATUS */
+
+.payment-status {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.payment-status.completed {
+  color: #5f8b70;
+  background: #eaf5ed;
+}
+
+.payment-status.pending {
+  color: #a56c32;
+  background: #fff2df;
+}
+
+
+/* 9. EMPTY SEARCH RESULTS */
+
+.no-results {
+  padding: 25px 10px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+
+/* 10. RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+  .earnings-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .earnings-heading {
+    margin-bottom: 23px;
+  }
+
+  .earnings-panel {
+    padding: 18px 15px;
+  }
+
+  .earnings-chart-container {
+    height: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .earnings-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .earnings-card {
+    padding: 14px 10px;
+  }
+
+  .earnings-card-top {
+    gap: 6px;
+    margin-bottom: 13px;
+  }
+
+  .earnings-icon {
+    width: 27px;
+    height: 27px;
+    font-size: 14px;
+  }
+
+  .earnings-card-top span {
+    font-size: 8px;
+  }
+
+  .earnings-card h2 {
+    font-size: 19px;
+  }
+
+  .earnings-panel {
+    padding: 15px 12px;
+  }
+
+  .earnings-panel-heading h2 {
+    font-size: 16px;
+  }
+
+  .earnings-panel-heading p {
+    font-size: 9px;
+  }
+
+  .payment-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .download-report-btn {
+    width: 100%;
+  }
+
+  .payment-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .payment-search {
+    width: 100%;
+  }
+
+  .payment-toolbar select {
+    width: 100%;
+  }
+
+  .earnings-chart-container {
+    height: 220px;
+  }
+}

@@ -1,0 +1,566 @@
+
+/* =========================================================
+   STARTUPSAKHI — MY STORE PAGE
+   Matches Seller Dashboard Design
+========================================================= */
+
+.my-store-content {
+    width: 100%;
+    min-width: 0;
+}
+
+/* PAGE HEADING */
+
+.store-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.store-welcome h1 {
+    font-family: "Playfair Display", serif;
+    color: var(--burgundy, #702c48);
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.store-welcome p {
+    color: #777;
+    font-size: 14px;
+}
+
+.store-status-card {
+    background: #fff;
+    border: 1px solid #f1d8e3;
+    border-radius: 14px;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #27834c;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.store-status-dot {
+    width: 9px;
+    height: 9px;
+    background: #36a568;
+    border-radius: 50%;
+}
+
+/* STORE PROFILE OVERVIEW */
+
+.store-profile-card {
+    background: linear-gradient(120deg, #fff5f9, #fff);
+    border: 1px solid #f1d8e3;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.store-profile-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.store-avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 18px;
+    background: #f8eaf0;
+    color: #963e61;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 700;
+    overflow: hidden;
+}
+
+.store-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.store-profile-info h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    color: #702c48;
+    margin-bottom: 6px;
+}
+
+.store-profile-info p {
+    color: #888;
+    font-size: 13px;
+}
+
+.store-profile-badge {
+    display: inline-block;
+    background: #f8eaf0;
+    color: #963e61;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.store-profile-stats {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.store-stat {
+    text-align: center;
+    min-width: 75px;
+}
+
+.store-stat h3 {
+    color: #702c48;
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.store-stat p {
+    color: #888;
+    font-size: 12px;
+}
+
+/* SECTION HEADINGS */
+
+.store-section-heading {
+    margin: 32px 0 18px;
+}
+
+.store-section-heading h2 {
+    font-family: "Playfair Display", serif;
+    color: #702c48;
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.store-section-heading p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* COMMON PANELS */
+
+.store-panel {
+    background: #fff;
+    border: 1px solid #f0dce4;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 18px rgba(112, 44, 72, 0.04);
+}
+
+.store-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.store-panel-heading i {
+    width: 38px;
+    height: 38px;
+    background: #f9e8ef;
+    color: #963e61;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.store-panel-heading h3 {
+    color: #702c48;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.store-panel-heading p {
+    color: #999;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+/* FORM GRID */
+
+.store-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.store-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.store-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.store-form-group label {
+    color: #654052;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.store-form-group input,
+.store-form-group select,
+.store-form-group textarea {
+    width: 100%;
+    border: 1px solid #ead5df;
+    background: #fffafb;
+    border-radius: 9px;
+    padding: 12px 14px;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    color: #4d3943;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.store-form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.store-form-group input:focus,
+.store-form-group select:focus,
+.store-form-group textarea:focus {
+    border-color: #bb6488;
+    box-shadow: 0 0 0 3px rgba(187, 100, 136, 0.10);
+    background: #fff;
+}
+
+.store-form-group input::placeholder,
+.store-form-group textarea::placeholder {
+    color: #b7a5ad;
+}
+
+.store-form-group small {
+    color: #999;
+    font-size: 11px;
+}
+
+/* FORM BUTTONS */
+
+.store-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.store-save-btn,
+.store-reset-btn {
+    padding: 11px 23px;
+    border-radius: 9px;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.store-save-btn {
+    border: none;
+    background: #963e61;
+    color: #fff;
+}
+
+.store-save-btn:hover {
+    background: #702c48;
+    transform: translateY(-2px);
+}
+
+.store-reset-btn {
+    background: #fff;
+    color: #963e61;
+    border: 1px solid #dba9bd;
+}
+
+.store-reset-btn:hover {
+    background: #fff1f6;
+}
+
+/* BRANDING UPLOAD SECTION */
+
+.branding-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.branding-upload-card {
+    border: 1px dashed #d9a7bb;
+    background: #fff9fb;
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+}
+
+.branding-upload-card h4 {
+    color: #702c48;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.branding-upload-card p {
+    color: #999;
+    font-size: 11px;
+    margin-bottom: 16px;
+}
+
+.logo-upload-preview {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #f8eaf0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #bb6488;
+    font-size: 30px;
+}
+
+.cover-upload-preview {
+    width: 100%;
+    height: 130px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    background: #f8eaf0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #bb6488;
+}
+
+.logo-upload-preview img,
+.cover-upload-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-btn {
+    display: inline-block;
+    padding: 9px 17px;
+    background: #963e61;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.upload-btn:hover {
+    background: #702c48;
+}
+
+.upload-btn input {
+    display: none;
+}
+
+.remove-image-btn {
+    display: block;
+    margin: 10px auto 0;
+    border: none;
+    background: transparent;
+    color: #bb6488;
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* STORE PREVIEW */
+
+.store-preview-section {
+    margin-top: 35px;
+}
+
+.store-preview-card {
+    background: #fff;
+    border: 1px solid #edd7e1;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(112, 44, 72, 0.06);
+}
+
+.preview-cover {
+    height: 180px;
+    background: linear-gradient(120deg, #f8dce8, #fceef3);
+    overflow: hidden;
+}
+
+.preview-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.preview-store-body {
+    padding: 0 25px 25px;
+}
+
+.preview-logo {
+    width: 85px;
+    height: 85px;
+    margin-top: -42px;
+    border: 5px solid #fff;
+    border-radius: 50%;
+    background: #f8eaf0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #963e61;
+    font-size: 25px;
+}
+
+.preview-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.preview-store-body h3 {
+    font-family: "Playfair Display", serif;
+    color: #702c48;
+    font-size: 23px;
+    margin: 12px 0 5px;
+}
+
+.preview-category {
+    display: inline-block;
+    background: #f9e8ef;
+    color: #963e61;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin: 5px 0 12px;
+}
+
+.preview-store-body p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.preview-contact {
+    margin-top: 15px;
+    color: #963e61;
+    font-size: 12px;
+}
+
+/* MOTIVATION BANNER */
+
+.my-store-content .motivation-banner {
+    margin-top: 30px;
+    background: linear-gradient(120deg, #f9e5ed, #fff4f8);
+    border: 1px solid #f0d4df;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+}
+
+.my-store-content .motivation-banner h3 {
+    font-family: "Playfair Display", serif;
+    color: #702c48;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.my-store-content .motivation-banner p {
+    color: #8b6878;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .store-profile-card {
+        align-items: flex-start;
+    }
+
+    .store-profile-stats {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .store-welcome h1 {
+        font-size: 27px;
+    }
+
+    .store-form-grid,
+    .branding-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .store-panel {
+        padding: 18px;
+    }
+
+    .store-profile-card {
+        padding: 20px;
+    }
+
+    .store-profile-stats {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .store-welcome {
+        align-items: flex-start;
+    }
+
+    .store-profile-top {
+        align-items: flex-start;
+    }
+
+    .store-avatar {
+        width: 60px;
+        height: 60px;
+    }
+
+    .store-profile-info h2 {
+        font-size: 19px;
+    }
+
+    .store-form-actions {
+        flex-direction: column;
+    }
+
+    .store-save-btn,
+    .store-reset-btn {
+        width: 100%;
+    }
+
+    .preview-cover {
+        height: 130px;
+    }
+}

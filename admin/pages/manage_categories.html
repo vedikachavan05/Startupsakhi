@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>StartupSakhi — Manage Categories</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Common Website Styling -->
+  <link rel="stylesheet" href="../../css/categoryselection.css">
+
+  <!-- Admin Dashboard Styling -->
+  <link rel="stylesheet" href="../../css/admin_dashboard.css">
+
+  <!-- Manage Categories Styling -->
+  <link rel="stylesheet" href="../../css/manage_categories.css">
+</head>
+
+<body>
+
+  <!-- DECORATIVE FLOWERS -->
+  <img
+    src="../../assets/category_selection_seller/decorator_items/flower1.png"
+    alt=""
+    aria-hidden="true"
+    class="side-decor side-decor-left"
+  >
+
+  <img
+    src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+    alt=""
+    aria-hidden="true"
+    class="side-decor side-decor-right"
+  >
+
+  <!-- HEADER - COMMON ACROSS ADMIN PAGES -->
+  <header class="top-header">
+    <div class="header-inner">
+
+      <a href="../../index.html" class="brand-logo">
+        <img
+          src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+          alt="StartupSakhi Logo"
+          class="logo-img"
+        >
+        <span class="brand-name">StartupSakhi</span>
+      </a>
+
+      <div class="header-actions">
+
+        <button
+          class="mobile-menu-btn"
+          id="menuToggle"
+          aria-label="Toggle navigation"
+          type="button">
+          ☰
+        </button>
+
+        <button class="notification-btn" aria-label="Notifications">
+          ♧
+          <span class="notification-dot"></span>
+        </button>
+
+        <div class="profile-menu">
+          <div class="profile-avatar">A</div>
+
+          <div class="profile-details">
+            <span class="profile-name">Admin Name</span>
+            <span class="profile-role">Administrator</span>
+          </div>
+
+          <span class="profile-arrow">⌄</span>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ADMIN DASHBOARD LAYOUT -->
+  <main class="admin-layout">
+
+        <!-- COMMON SIDEBAR -->
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="sidebar-heading">ADMIN WORKSPACE</div>
+
+            <nav class="admin-nav">
+
+                <a href="admin_dashboard.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="admin-nav-group open" id="usersGroup">
+
+                    <button class="admin-nav-item admin-nav-parent"
+                            id="usersMenuToggle" type="button"
+                            aria-expanded="true">
+
+                        <span class="admin-nav-icon">♙</span>
+                        <span>Manage Users</span>
+                        <span class="admin-submenu-arrow">⌄</span>
+
+                    </button>
+
+                    <div class="admin-submenu" id="usersSubmenu">
+
+                        <a href="manage_sellers.html"
+                           class="admin-submenu-item active">Manage Sellers</a>
+
+                        <a href="manage_customer.html"
+                           class="admin-submenu-item">Manage Customers</a>
+
+                    </div>
+                </div>
+
+                <a href="manage_businesses.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌑</span>
+                    <span>Businesses</span>
+                </a>
+
+                <a href="manage_products.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">♧</span>
+                    <span>Products</span>
+                </a>
+
+                <a href="manage_orders.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▤</span>
+                    <span>Orders</span>
+                </a>
+
+                <a href="manage_categories.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▦</span>
+                    <span>Categories</span>
+                </a>
+
+                <a href="manage_reviews.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☆</span>
+                    <span>Reviews</span>
+                </a>
+
+                <a href="manage_complaints.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☏</span>
+                    <span>Complaints</span>
+                </a>
+
+                <div class="admin-sidebar-divider"></div>
+
+                <div class="sidebar-heading">PLATFORM</div>
+
+                <a href="adminanalytics.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="admin_settings.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-support">
+                <div class="admin-support-flower">✿</div>
+                <h3>Need assistance?</h3>
+                <p>We're here to help you manage your platform smoothly.</p>
+                <a href="mailto:hello@startupsakhi.com">Contact Support →</a>
+            </div>
+
+             <!-- LOGOUT -->
+      <a href="../../index.html" class="admin-logout">
+        <span>↪</span>
+        Log Out
+      </a>
+        </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <section class="admin-content">
+
+      <!-- PAGE HEADING -->
+      <div class="admin-welcome">
+
+        <div>
+          <p class="admin-eyebrow">ADMINISTRATION</p>
+
+          <h1>
+            Manage <span>Categories</span>
+          </h1>
+
+          <p class="admin-welcome-description">
+            Organise product categories, manage listings and keep
+            the StartupSakhi marketplace organised.
+          </p>
+        </div>
+
+        <button class="add-category-btn" id="openAddCategory" type="button">
+          + Add Category
+        </button>
+
+      </div>
+
+
+      <!-- CATEGORY STATISTICS -->
+      <div class="category-stats-grid">
+
+        <div class="category-stat-card">
+          <div class="category-stat-top">
+            <span>Total Categories</span>
+            <span class="category-stat-icon">▦</span>
+          </div>
+          <h2 id="totalCategories">8</h2>
+          <p>Available categories</p>
+        </div>
+
+        <div class="category-stat-card">
+          <div class="category-stat-top">
+            <span>Active Categories</span>
+            <span class="category-stat-icon">✓</span>
+          </div>
+          <h2 id="activeCategories">7</h2>
+          <p>Currently visible</p>
+        </div>
+
+        <div class="category-stat-card">
+          <div class="category-stat-top">
+            <span>Inactive Categories</span>
+            <span class="category-stat-icon">○</span>
+          </div>
+          <h2 id="inactiveCategories">1</h2>
+          <p>Currently hidden</p>
+        </div>
+
+        <div class="category-stat-card">
+          <div class="category-stat-top">
+            <span>Total Products</span>
+            <span class="category-stat-icon">♢</span>
+          </div>
+          <h2 id="totalCategoryProducts">156</h2>
+          <p>Across all categories</p>
+        </div>
+
+      </div>
+
+
+      <!-- CATEGORY MANAGEMENT PANEL -->
+      <div class="admin-panel category-management-panel">
+
+        <div class="admin-panel-heading">
+
+          <div>
+            <h2>All Categories</h2>
+            <p>View, edit and manage marketplace categories.</p>
+          </div>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+        <div class="category-filter-row">
+
+          <div class="category-search-box">
+            <span>⌕</span>
+            <input
+              type="text"
+              id="categorySearch"
+              placeholder="Search categories..."
+            >
+          </div>
+
+          <select id="categoryStatusFilter">
+            <option value="all">All Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+
+        </div>
+
+
+        <!-- CATEGORY TABLE -->
+        <div class="admin-table-wrapper">
+
+          <table class="category-table">
+
+            <thead>
+              <tr>
+                <th>CATEGORY</th>
+                <th>DESCRIPTION</th>
+                <th>PRODUCTS</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+
+            <tbody id="categoryTableBody">
+
+              <tr>
+                <td>
+                  <div class="category-name-cell">
+                    <span class="category-symbol">👗</span>
+                    <strong>Clothing &amp; Fashion</strong>
+                  </div>
+                </td>
+                <td>Traditional and modern fashion.</td>
+                <td>28</td>
+                <td><span class="category-status active">Active</span></td>
+                <td class="category-actions"></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="category-name-cell">
+                    <span class="category-symbol">🍰</span>
+                    <strong>Food &amp; Bakery</strong>
+                  </div>
+                </td>
+                <td>Homemade food and bakery products.</td>
+                <td>35</td>
+                <td><span class="category-status active">Active</span></td>
+                <td class="category-actions"></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="category-name-cell">
+                    <span class="category-symbol">💍</span>
+                    <strong>Jewellery</strong>
+                  </div>
+                </td>
+                <td>Beautiful handmade accessories.</td>
+                <td>20</td>
+                <td><span class="category-status active">Active</span></td>
+                <td class="category-actions"></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="category-name-cell">
+                    <span class="category-symbol">🏠</span>
+                    <strong>Home Decor</strong>
+                  </div>
+                </td>
+                <td>Decorative products for your home.</td>
+                <td>18</td>
+                <td><span class="category-status active">Active</span></td>
+                <td class="category-actions"></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="category-name-cell">
+                    <span class="category-symbol">🎨</span>
+                    <strong>Art &amp; Crafts</strong>
+                  </div>
+                </td>
+                <td>Creative and handmade craft products.</td>
+                <td>15</td>
+                <td><span class="category-status active">Active</span></td>
+                <td class="category-actions"></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="category-name-cell">
+                    <span class="category-symbol">🌸</span>
+                    <strong>Beauty &amp; Personal Care</strong>
+                  </div>
+                </td>
+                <td>Beauty and personal care products.</td>
+                <td>12</td>
+                <td><span class="category-status active">Active</span></td>
+                <td class="category-actions"></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="category-name-cell">
+                    <span class="category-symbol">🎁</span>
+                    <strong>Handmade Gifts</strong>
+                  </div>
+                </td>
+                <td>Unique gifts made with love.</td>
+                <td>16</td>
+                <td><span class="category-status active">Active</span></td>
+                <td class="category-actions"></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="category-name-cell">
+                    <span class="category-symbol">🛍️</span>
+                    <strong>Other Products</strong>
+                  </div>
+                </td>
+                <td>Other products listed by entrepreneurs.</td>
+                <td>12</td>
+                <td><span class="category-status inactive">Inactive</span></td>
+                <td class="category-actions"></td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <p id="categoryEmptyMessage" class="category-empty-message" hidden>
+            No categories found.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- ADD / EDIT CATEGORY MODAL -->
+      <div class="category-modal" id="categoryModal" hidden>
+
+        <div class="category-modal-content">
+
+          <div class="category-modal-header">
+
+            <div>
+              <p class="admin-eyebrow">CATEGORY DETAILS</p>
+              <h2 id="categoryModalTitle">Add New Category</h2>
+            </div>
+
+            <button
+              type="button"
+              id="closeCategoryModal"
+              class="category-modal-close">
+              &times;
+            </button>
+
+          </div>
+
+
+          <form id="categoryForm">
+
+            <input
+              type="hidden"
+              id="editingCategoryIndex"
+              value="-1"
+            >
+
+            <div class="category-form-group">
+
+              <label for="categoryName">Category Name</label>
+
+              <input
+                type="text"
+                id="categoryName"
+                placeholder="Enter category name"
+                required
+              >
+
+            </div>
+
+
+            <div class="category-form-group">
+
+              <label for="categoryDescription">Description</label>
+
+              <textarea
+                id="categoryDescription"
+                placeholder="Enter category description"
+                rows="3"
+                required
+              ></textarea>
+
+            </div>
+
+
+            <div class="category-form-group">
+
+              <label for="categoryIcon">Category Icon</label>
+
+              <input
+                type="text"
+                id="categoryIcon"
+                placeholder="Enter an emoji, e.g. 🌸"
+                required
+              >
+
+            </div>
+
+
+            <div class="category-modal-actions">
+
+              <button
+                type="button"
+                id="cancelCategory"
+                class="cancel-category-btn">
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                class="save-category-btn">
+                Save Category
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER - COMMON ACROSS ADMIN PAGES -->
+  <footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+
+        <div class="footer-brand-row">
+          <h2>StartupSakhi</h2>
+        </div>
+
+        <p>A little support for big dreams.</p>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>EXPLORE</h3>
+
+        <a href="../../index.html#home">Home</a>
+        <a href="../../index.html#benefits">About</a>
+        <a href="../../index.html#works">How it works</a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>CONNECT</h3>
+
+        <a href="../../index.html#join">Contact us</a>
+
+        <a href="mailto:hello@startupsakhi.com">
+          hello@startupsakhi.com
+        </a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>FOLLOW ALONG</h3>
+
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-note">
+      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+      Made for small businesses with big dreams
+    </div>
+
+  </footer>
+
+
+  <!-- ADMIN DASHBOARD JS -->
+  <script src="../../js/admin_dashboard.js"></script>
+
+  <!-- MANAGE CATEGORIES JS -->
+  <script src="../../js/manage_categories.js"></script>
+
+</body>
+</html>

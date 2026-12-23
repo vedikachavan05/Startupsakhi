@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Orders | StartupSakhi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/categoryselection.css">
+    <link rel="stylesheet" href="../../css/admin_dashboard.css">
+    <link rel="stylesheet" href="../../css/manage_orders.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="top-header">
+    <div class="header-inner">
+
+        <a href="admin_dashboard.html" class="brand-logo">
+            <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png" class="logo-img" alt="StartupSakhi Logo">
+            <span class="brand-name">StartupSakhi</span>
+        </a>
+
+        <div class="header-actions">
+
+            <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <button class="notification-btn" aria-label="Notifications">
+                <i class="fa-regular fa-bell"></i>
+                <span class="notification-dot"></span>
+            </button>
+
+            <div class="profile-menu">
+                <div class="profile-avatar">A</div>
+                <div class="profile-details">
+                    <span class="profile-name">Admin</span>
+                    <span class="profile-role">Administrator</span>
+                </div>
+                <i class="fa-solid fa-chevron-down profile-arrow"></i>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+
+<!-- ADMIN LAYOUT -->
+<div class="admin-layout">
+
+        <!-- COMMON SIDEBAR -->
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="sidebar-heading">ADMIN WORKSPACE</div>
+
+            <nav class="admin-nav">
+
+                <a href="admin_dashboard.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="admin-nav-group open" id="usersGroup">
+
+                    <button class="admin-nav-item admin-nav-parent"
+                            id="usersMenuToggle" type="button"
+                            aria-expanded="true">
+
+                        <span class="admin-nav-icon">♙</span>
+                        <span>Manage Users</span>
+                        <span class="admin-submenu-arrow">⌄</span>
+
+                    </button>
+
+                    <div class="admin-submenu" id="usersSubmenu">
+
+                        <a href="manage_sellers.html"
+                           class="admin-submenu-item active">Manage Sellers</a>
+
+                        <a href="manage_customer.html"
+                           class="admin-submenu-item">Manage Customers</a>
+
+                    </div>
+                </div>
+
+                <a href="manage_businesses.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌑</span>
+                    <span>Businesses</span>
+                </a>
+
+                <a href="manage_products.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">♧</span>
+                    <span>Products</span>
+                </a>
+
+                <a href="manage_orders.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▤</span>
+                    <span>Orders</span>
+                </a>
+
+                <a href="manage_categories.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▦</span>
+                    <span>Categories</span>
+                </a>
+
+                <a href="manage_reviews.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☆</span>
+                    <span>Reviews</span>
+                </a>
+
+                <a href="manage_complaints.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☏</span>
+                    <span>Complaints</span>
+                </a>
+
+                <div class="admin-sidebar-divider"></div>
+
+                <div class="sidebar-heading">PLATFORM</div>
+
+                <a href="adminanalytics.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="admin_settings.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-support">
+                <div class="admin-support-flower">✿</div>
+                <h3>Need assistance?</h3>
+                <p>We're here to help you manage your platform smoothly.</p>
+                <a href="mailto:hello@startupsakhi.com">Contact Support →</a>
+            </div>
+
+             <!-- LOGOUT -->
+      <a href="../../index.html" class="admin-logout">
+        <span>↪</span>
+        Log Out
+      </a>
+        </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-content">
+
+        <section class="orders-page">
+
+            <!-- PAGE HEADING -->
+            <div class="orders-heading">
+
+                <div>
+                    <p class="orders-eyebrow">ORDER MANAGEMENT</p>
+                    <h1>Manage Orders</h1>
+                    <p>Monitor customer orders and track their delivery progress.</p>
+                </div>
+
+                <div class="orders-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span>Order Overview</span>
+                </div>
+
+            </div>
+
+
+            <!-- ORDER STATISTICS -->
+            <div class="orders-stats">
+
+                <div class="order-stat-card">
+                    <div class="order-stat-icon">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <div>
+                        <p>Total Orders</p>
+                        <h2 id="totalOrders">5</h2>
+                    </div>
+                </div>
+
+                <div class="order-stat-card">
+                    <div class="order-stat-icon">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div>
+                        <p>Pending Orders</p>
+                        <h2 id="pendingOrders">2</h2>
+                    </div>
+                </div>
+
+                <div class="order-stat-card">
+                    <div class="order-stat-icon">
+                        <i class="fa-solid fa-truck"></i>
+                    </div>
+                    <div>
+                        <p>Shipped Orders</p>
+                        <h2 id="shippedOrders">1</h2>
+                    </div>
+                </div>
+
+                <div class="order-stat-card">
+                    <div class="order-stat-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <p>Delivered Orders</p>
+                        <h2 id="deliveredOrders">2</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- ORDER TABLE PANEL -->
+            <section class="orders-panel">
+
+                <div class="orders-panel-header">
+                    <div>
+                        <h2>Customer Orders</h2>
+                        <p>View order information and manage order status.</p>
+                    </div>
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+                <div class="orders-toolbar">
+
+                    <div class="orders-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="search"
+                            id="orderSearch"
+                            placeholder="Search order ID, customer or product..."
+                        >
+                    </div>
+
+                    <select id="orderStatusFilter">
+                        <option value="all">All Orders</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+
+                </div>
+
+
+                <!-- ORDERS TABLE -->
+                <div class="orders-table-wrapper">
+
+                    <table class="orders-table">
+
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Order Date</th>
+                                <th>Amount</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="orderTableBody">
+
+                            <!-- ORDER 1 -->
+                            <tr
+                                data-status="pending"
+                                data-order-id="SS-ORD-001"
+                                data-customer="Priya Deshmukh"
+                                data-email="priya@example.com"
+                                data-phone="9876543210"
+                                data-product="Handmade Soy Candle"
+                                data-quantity="2"
+                                data-amount="900"
+                                data-payment="Paid"
+                                data-address="Pune, Maharashtra"
+                                data-date="20 December 2026"
+                            >
+                                <td><strong>#SS-ORD-001</strong></td>
+                                <td>Priya Deshmukh</td>
+                                <td>Handmade Soy Candle</td>
+                                <td>20 Dec 2026</td>
+                                <td>₹900</td>
+                                <td><span class="payment-status paid">Paid</span></td>
+                                <td><span class="order-status pending">Pending</span></td>
+                                <td>
+                                    <div class="order-actions">
+                                        <button class="order-action-btn view-btn" data-action="view">View</button>
+                                        <button class="order-action-btn confirm-btn" data-action="confirm">Confirm</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+
+                            <!-- ORDER 2 -->
+                            <tr
+                                data-status="pending"
+                                data-order-id="SS-ORD-002"
+                                data-customer="Ananya Patil"
+                                data-email="ananya@example.com"
+                                data-phone="9876543211"
+                                data-product="Cotton Tote Bag"
+                                data-quantity="1"
+                                data-amount="599"
+                                data-payment="COD"
+                                data-address="Mumbai, Maharashtra"
+                                data-date="21 December 2026"
+                            >
+                                <td><strong>#SS-ORD-002</strong></td>
+                                <td>Ananya Patil</td>
+                                <td>Cotton Tote Bag</td>
+                                <td>21 Dec 2026</td>
+                                <td>₹599</td>
+                                <td><span class="payment-status cod">COD</span></td>
+                                <td><span class="order-status pending">Pending</span></td>
+                                <td>
+                                    <div class="order-actions">
+                                        <button class="order-action-btn view-btn" data-action="view">View</button>
+                                        <button class="order-action-btn confirm-btn" data-action="confirm">Confirm</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+
+                            <!-- ORDER 3 -->
+                            <tr
+                                data-status="confirmed"
+                                data-order-id="SS-ORD-003"
+                                data-customer="Riya Sharma"
+                                data-email="riya@example.com"
+                                data-phone="9876543212"
+                                data-product="Organic Homemade Pickle"
+                                data-quantity="3"
+                                data-amount="750"
+                                data-payment="Paid"
+                                data-address="Nashik, Maharashtra"
+                                data-date="19 December 2026"
+                            >
+                                <td><strong>#SS-ORD-003</strong></td>
+                                <td>Riya Sharma</td>
+                                <td>Organic Homemade Pickle</td>
+                                <td>19 Dec 2026</td>
+                                <td>₹750</td>
+                                <td><span class="payment-status paid">Paid</span></td>
+                                <td><span class="order-status confirmed">Confirmed</span></td>
+                                <td>
+                                    <div class="order-actions">
+                                        <button class="order-action-btn view-btn" data-action="view">View</button>
+                                        <button class="order-action-btn ship-btn" data-action="ship">Ship</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+
+                            <!-- ORDER 4 -->
+                            <tr
+                                data-status="shipped"
+                                data-order-id="SS-ORD-004"
+                                data-customer="Sneha Kulkarni"
+                                data-email="sneha@example.com"
+                                data-phone="9876543213"
+                                data-product="Embroidered Dupatta"
+                                data-quantity="1"
+                                data-amount="899"
+                                data-payment="Paid"
+                                data-address="Nagpur, Maharashtra"
+                                data-date="18 December 2026"
+                            >
+                                <td><strong>#SS-ORD-004</strong></td>
+                                <td>Sneha Kulkarni</td>
+                                <td>Embroidered Dupatta</td>
+                                <td>18 Dec 2026</td>
+                                <td>₹899</td>
+                                <td><span class="payment-status paid">Paid</span></td>
+                                <td><span class="order-status shipped">Shipped</span></td>
+                                <td>
+                                    <div class="order-actions">
+                                        <button class="order-action-btn view-btn" data-action="view">View</button>
+                                        <button class="order-action-btn deliver-btn" data-action="deliver">Deliver</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+
+                            <!-- ORDER 5 -->
+                            <tr
+                                data-status="delivered"
+                                data-order-id="SS-ORD-005"
+                                data-customer="Meera Joshi"
+                                data-email="meera@example.com"
+                                data-phone="9876543214"
+                                data-product="Handmade Flower Bouquet"
+                                data-quantity="1"
+                                data-amount="499"
+                                data-payment="Paid"
+                                data-address="Pimpri-Chinchwad, Maharashtra"
+                                data-date="15 December 2026"
+                            >
+                                <td><strong>#SS-ORD-005</strong></td>
+                                <td>Meera Joshi</td>
+                                <td>Handmade Flower Bouquet</td>
+                                <td>15 Dec 2026</td>
+                                <td>₹499</td>
+                                <td><span class="payment-status paid">Paid</span></td>
+                                <td><span class="order-status delivered">Delivered</span></td>
+                                <td>
+                                    <div class="order-actions">
+                                        <button class="order-action-btn view-btn" data-action="view">View</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="orderEmptyMessage" class="order-empty-message" hidden>
+                    No orders found.
+                </p>
+
+            </section>
+
+
+            <!-- ADMIN NOTE -->
+            <div class="orders-note">
+                <i class="fa-solid fa-circle-info"></i>
+
+                <p>
+                    <strong>Admin Note:</strong>
+                    Monitor order progress and ensure that sellers update shipping
+                    and delivery statuses. Order status changes on this demo page
+                    are not yet connected to the backend.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     FOOTER-->
+  <footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+
+        <div class="footer-brand-row">
+          <h2>StartupSakhi</h2>
+        </div>
+
+        <p>A little support for big dreams.</p>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>EXPLORE</h3>
+
+        <a href="../../index.html#home">Home</a>
+        <a href="../../index.html#benefits">About</a>
+        <a href="../../index.html#works">How it works</a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>CONNECT</h3>
+
+        <a href="../../index.html#join">Contact us</a>
+
+        <a href="mailto:hello@startupsakhi.com">
+          hello@startupsakhi.com
+        </a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>FOLLOW ALONG</h3>
+
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-note">
+      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+      Made for small businesses with big dreams
+    </div>
+
+  </footer>
+
+
+<script src="../../js/admin_dashboard.js"></script>
+<script src="../../js/manage_orders.js"></script>
+
+</body>
+</html>

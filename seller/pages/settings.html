@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StartupSakhi — Settings</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="../../css/categoryselection.css">
+    <link rel="stylesheet" href="../../css/seller_dashboard.css">
+
+    <!-- Settings CSS -->
+    <link rel="stylesheet" href="../../css/settings.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="top-header">
+    <div class="header-inner">
+
+        <a href="sellerdashboard.html" class="brand-logo">
+            <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+                 alt="StartupSakhi Logo"
+                 class="logo-img">
+
+            <span class="brand-name">StartupSakhi</span>
+        </a>
+
+        <div class="header-actions">
+
+            <button class="mobile-menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <button class="notification-btn" aria-label="Notifications">
+                <i class="far fa-bell"></i>
+            </button>
+
+            <div class="profile-menu">
+                <div class="profile-avatar">S</div>
+
+                <div class="profile-details">
+                    <span class="profile-name">Seller Name</span>
+                    <span class="profile-role">Seller Account</span>
+                </div>
+
+                <i class="fas fa-chevron-down profile-arrow"></i>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+
+<!-- ================= DASHBOARD LAYOUT ================= -->
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+
+        <div class="sidebar-heading">
+            MENU
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="sellerdashboard.html" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <!-- MY PRODUCTS -->
+
+            <div class="nav-group">
+
+                <button class="nav-item nav-parent"
+                        id="productsMenuToggle"
+                        type="button">
+
+                    <i class="fas fa-box"></i>
+                    <span>My Products</span>
+                    <i class="fas fa-chevron-down submenu-arrow"></i>
+
+                </button>
+
+                <div class="submenu" id="productsSubmenu">
+
+                    <a href="my_products.html" class="submenu-item">
+                        All Products
+                    </a>
+
+                    <a href="add_product.html" class="submenu-item">
+                        Add Product
+                    </a>
+
+                </div>
+            </div>
+
+            <a href="sellerorders.html" class="nav-item">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Orders</span>
+                <span class="nav-count">3</span>
+            </a>
+
+            <a href="earnings.html" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Earnings</span>
+            </a>
+
+            <a href="analytics.html" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+
+            <a href="mystore.html" class="nav-item">
+                <i class="fas fa-store"></i>
+                <span>My Store</span>
+            </a>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="sidebar-heading">
+                ACCOUNT
+            </div>
+
+            <a href="settings.html" class="nav-item active">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <!-- SUPPORT -->
+
+        <div class="sidebar-support">
+            <div class="support-icon">
+                <i class="fas fa-headset"></i>
+            </div>
+
+            <h4>Need Help?</h4>
+            <p>We're here to support your business.</p>
+
+            <a href="mailto:support@startupsakhi.com">
+                Contact Support
+            </a>
+        </div>
+
+        <a href="#" class="logout-link">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="dashboard-content settings-content">
+
+        <!-- PAGE HEADING -->
+
+        <section class="settings-welcome">
+
+            <div>
+                <h1>Settings</h1>
+
+                <p>
+                    Manage your account, preferences and security.
+                </p>
+            </div>
+
+            <div class="settings-heading-icon">
+                <i class="fas fa-sliders-h"></i>
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS NAVIGATION -->
+
+        <div class="settings-layout">
+
+            <div class="settings-menu">
+
+                <a href="#accountSettings" class="settings-menu-item active">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Account Settings</span>
+                </a>
+
+                <a href="#securitySettings" class="settings-menu-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Password & Security</span>
+                </a>
+
+                <a href="#appearanceSettings" class="settings-menu-item">
+                    <i class="fas fa-palette"></i>
+                    <span>Appearance</span>
+                </a>
+
+                <a href="#notificationSettings" class="settings-menu-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </a>
+
+                <a href="#privacySettings" class="settings-menu-item">
+                    <i class="fas fa-lock"></i>
+                    <span>Privacy</span>
+                </a>
+
+                <a href="#storePreferences" class="settings-menu-item">
+                    <i class="fas fa-store"></i>
+                    <span>Store Preferences</span>
+                </a>
+
+            </div>
+
+
+            <!-- SETTINGS PANELS -->
+
+            <div class="settings-panels">
+
+
+                <!-- ACCOUNT SETTINGS -->
+
+                <section class="settings-panel" id="accountSettings">
+
+                    <div class="settings-panel-heading">
+                        <div class="settings-icon">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+
+                        <div>
+                            <h2>Account Settings</h2>
+                            <p>Manage your personal account information.</p>
+                        </div>
+                    </div>
+
+                    <form id="accountSettingsForm">
+
+                        <div class="settings-form-grid">
+
+                            <div class="settings-field">
+                                <label for="sellerFirstName">First Name</label>
+                                <input type="text" id="sellerFirstName"
+                                       placeholder="Enter first name">
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="sellerLastName">Last Name</label>
+                                <input type="text" id="sellerLastName"
+                                       placeholder="Enter last name">
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="sellerEmail">Email Address</label>
+                                <input type="email" id="sellerEmail"
+                                       placeholder="Enter email address">
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="sellerPhone">Phone Number</label>
+                                <input type="tel" id="sellerPhone"
+                                       placeholder="Enter phone number">
+                            </div>
+
+                        </div>
+
+                        <div class="settings-actions">
+                            <button type="submit" class="settings-save-btn">
+                                Save Changes
+                            </button>
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- PASSWORD AND SECURITY -->
+
+                <section class="settings-panel" id="securitySettings">
+
+                    <div class="settings-panel-heading">
+                        <div class="settings-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+
+                        <div>
+                            <h2>Password & Security</h2>
+                            <p>Keep your seller account secure.</p>
+                        </div>
+                    </div>
+
+                    <form id="passwordSettingsForm">
+
+                        <div class="settings-form-grid">
+
+                            <div class="settings-field full-width">
+                                <label for="currentPassword">Current Password</label>
+                                <input type="password" id="currentPassword"
+                                       placeholder="Enter current password">
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" id="newPassword"
+                                       placeholder="Enter new password">
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="confirmPassword">Confirm New Password</label>
+                                <input type="password" id="confirmPassword"
+                                       placeholder="Confirm new password">
+                            </div>
+
+                        </div>
+
+                        <div class="settings-actions">
+                            <button type="submit" class="settings-save-btn">
+                                Update Password
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <div class="security-note">
+                        <i class="fas fa-info-circle"></i>
+                        Password changes will be connected to your secure account
+                        authentication when backend integration is implemented.
+                    </div>
+
+                </section>
+
+
+                <!-- APPEARANCE SETTINGS -->
+
+                <section class="settings-panel" id="appearanceSettings">
+
+                    <div class="settings-panel-heading">
+                        <div class="settings-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+
+                        <div>
+                            <h2>Appearance</h2>
+                            <p>Choose how your seller dashboard looks.</p>
+                        </div>
+                    </div>
+
+                    <div class="theme-options">
+
+                        <label class="theme-option active" data-theme-option="light">
+
+                            <input type="radio" name="theme"
+                                   value="light" checked>
+
+                            <div class="theme-preview light-preview">
+
+                                <div class="theme-preview-sidebar"></div>
+
+                                <div class="theme-preview-main">
+                                    <div class="theme-preview-line"></div>
+                                    <div class="theme-preview-card"></div>
+                                    <div class="theme-preview-card"></div>
+                                </div>
+
+                            </div>
+
+                            <div class="theme-option-info">
+                                <div>
+                                    <h3>
+                                        <i class="fas fa-sun"></i>
+                                        Light Mode
+                                    </h3>
+                                    <p>Soft and bright appearance.</p>
+                                </div>
+
+                                <span class="theme-radio"></span>
+                            </div>
+
+                        </label>
+
+
+                        <label class="theme-option" data-theme-option="dark">
+
+                            <input type="radio" name="theme"
+                                   value="dark">
+
+                            <div class="theme-preview dark-preview">
+
+                                <div class="theme-preview-sidebar"></div>
+
+                                <div class="theme-preview-main">
+                                    <div class="theme-preview-line"></div>
+                                    <div class="theme-preview-card"></div>
+                                    <div class="theme-preview-card"></div>
+                                </div>
+
+                            </div>
+
+                            <div class="theme-option-info">
+                                <div>
+                                    <h3>
+                                        <i class="fas fa-moon"></i>
+                                        Dark Mode
+                                    </h3>
+                                    <p>Comfortable low-light appearance.</p>
+                                </div>
+
+                                <span class="theme-radio"></span>
+                            </div>
+
+                        </label>
+
+
+                        <label class="theme-option" data-theme-option="system">
+
+                            <input type="radio" name="theme"
+                                   value="system">
+
+                            <div class="theme-preview system-preview">
+
+                                <div class="theme-preview-sidebar"></div>
+
+                                <div class="theme-preview-main">
+                                    <div class="theme-preview-line"></div>
+                                    <div class="theme-preview-card"></div>
+                                    <div class="theme-preview-card"></div>
+                                </div>
+
+                            </div>
+
+                            <div class="theme-option-info">
+                                <div>
+                                    <h3>
+                                        <i class="fas fa-desktop"></i>
+                                        System Default
+                                    </h3>
+                                    <p>Follow your device appearance.</p>
+                                </div>
+
+                                <span class="theme-radio"></span>
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                    <p class="theme-helper-text">
+                        Your appearance preference will be remembered
+                        across seller dashboard pages.
+                    </p>
+
+                </section>
+
+
+                <!-- NOTIFICATION SETTINGS -->
+
+                <section class="settings-panel" id="notificationSettings">
+
+                    <div class="settings-panel-heading">
+                        <div class="settings-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+
+                        <div>
+                            <h2>Notification Preferences</h2>
+                            <p>Choose which updates you want to receive.</p>
+                        </div>
+                    </div>
+
+                    <form id="notificationSettingsForm">
+
+                        <div class="settings-toggle-row">
+                            <div>
+                                <h4>New Order Notifications</h4>
+                                <p>Get notified when a customer places an order.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="newOrderNotification"
+                                       checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="settings-toggle-row">
+                            <div>
+                                <h4>Payment Updates</h4>
+                                <p>Receive updates about payments and earnings.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="paymentNotification"
+                                       checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="settings-toggle-row">
+                            <div>
+                                <h4>Product Updates</h4>
+                                <p>Get alerts about your product activity.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="productNotification"
+                                       checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="settings-toggle-row">
+                            <div>
+                                <h4>Promotional Updates</h4>
+                                <p>Receive news, tips and platform announcements.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="promotionNotification">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="settings-actions">
+                            <button type="submit" class="settings-save-btn">
+                                Save Preferences
+                            </button>
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- PRIVACY SETTINGS -->
+
+                <section class="settings-panel" id="privacySettings">
+
+                    <div class="settings-panel-heading">
+                        <div class="settings-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+
+                        <div>
+                            <h2>Privacy Settings</h2>
+                            <p>Manage your store's privacy preferences.</p>
+                        </div>
+                    </div>
+
+                    <form id="privacySettingsForm">
+
+                        <div class="settings-toggle-row">
+                            <div>
+                                <h4>Public Store Visibility</h4>
+                                <p>Allow customers to discover your store.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="publicStoreVisibility"
+                                       checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="settings-toggle-row">
+                            <div>
+                                <h4>Show Business Contact Information</h4>
+                                <p>Allow customers to see your public contact details.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="showContactInformation"
+                                       checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="settings-actions">
+                            <button type="submit" class="settings-save-btn">
+                                Save Privacy Settings
+                            </button>
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- STORE PREFERENCES -->
+
+                <section class="settings-panel" id="storePreferences">
+
+                    <div class="settings-panel-heading">
+                        <div class="settings-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+
+                        <div>
+                            <h2>Store Preferences</h2>
+                            <p>Manage your store availability.</p>
+                        </div>
+                    </div>
+
+                    <form id="storePreferencesForm">
+
+                        <div class="settings-toggle-row">
+                            <div>
+                                <h4>Store Availability</h4>
+                                <p>Allow customers to browse and purchase products.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="storeAvailability"
+                                       checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="settings-field store-vacation-field">
+                            <label for="storeNotice">Store Notice</label>
+
+                            <textarea id="storeNotice"
+                                      placeholder="Add a temporary notice for your customers..."></textarea>
+                        </div>
+
+                        <div class="settings-actions">
+                            <button type="submit" class="settings-save-btn">
+                                Save Store Preferences
+                            </button>
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOTTOM BANNER -->
+
+        <section class="settings-bottom-banner">
+
+            <div>
+                <h3>Your business, your preferences!</h3>
+                <p>
+                    Keep your account updated and make StartupSakhi
+                    work better for you.
+                </p>
+            </div>
+
+            <i class="fas fa-heart"></i>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+            <h3>StartupSakhi</h3>
+            <p>
+                Empowering women entrepreneurs and helping small
+                businesses grow together.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h4>Explore</h4>
+            <a href="#">Dashboard</a>
+            <a href="my_products.html">My Products</a>
+            <a href="sellerorders.html">Orders</a>
+            <a href="mystore.html">My Store</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Connect</h4>
+            <a href="#">About Us</a>
+            <a href="mailto:support@startupsakhi.com">Contact Support</a>
+            <a href="#">Help Centre</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Follow Along</h4>
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">LinkedIn</a>
+        </div>
+
+    </div>
+
+    <div class="footer-note">
+        © 2026 StartupSakhi. All rights reserved.
+    </div>
+
+</footer>
+
+
+<!-- SCRIPTS -->
+
+<script src="../../js/seller_dashboard.js"></script>
+<script src="../../js/settings.js"></script>
+
+</body>
+</html>

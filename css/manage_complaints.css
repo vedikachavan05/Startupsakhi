@@ -1,0 +1,418 @@
+/* =====================================================
+   STARTUPSAKHI — MANAGE COMPLAINTS CSS
+===================================================== */
+
+/* STATISTICS */
+
+.complaint-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.complaint-stat-card {
+    background: #ffffff;
+    border: 1px solid #edd3df;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 5px 22px rgba(91, 43, 65, 0.07);
+    transition: 0.25s ease;
+}
+
+.complaint-stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.complaint-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.complaint-stat-card h3 {
+    color: #907984;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.complaint-stat-card h2 {
+    color: #492638;
+    font-family: "Playfair Display", serif;
+    font-size: 29px;
+    margin: 12px 0 0;
+}
+
+.complaint-stat-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #fbeaf1;
+    color: #a94f75;
+    font-size: 19px;
+}
+
+/* COMPLAINT MANAGEMENT PANEL */
+
+.complaint-management-panel {
+    background: #ffffff;
+    border: 1px solid #edd3df;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 5px 22px rgba(91, 43, 65, 0.07);
+    margin-bottom: 25px;
+}
+
+.complaint-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.complaint-panel-heading h2 {
+    color: #492638;
+    font-family: "Playfair Display", serif;
+    font-size: 21px;
+    margin: 0 0 6px;
+}
+
+.complaint-panel-heading p {
+    color: #907984;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* SEARCH AND FILTERS */
+
+.complaint-filter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 22px 0;
+}
+
+.complaint-search-box {
+    flex: 1;
+    min-width: 220px;
+}
+
+.complaint-search-box input,
+.complaint-filter-row select {
+    width: 100%;
+    min-height: 43px;
+    border: 1px solid #edd3df;
+    border-radius: 9px;
+    padding: 10px 13px;
+    background: #fff8fb;
+    color: #49323c;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    outline: none;
+}
+
+.complaint-filter-row select {
+    width: 175px;
+    cursor: pointer;
+}
+
+.complaint-search-box input:focus,
+.complaint-filter-row select:focus {
+    border-color: #a94f75;
+    box-shadow: 0 0 0 3px rgba(169, 79, 117, 0.10);
+}
+
+/* TABLE */
+
+.complaint-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.complaint-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+}
+
+.complaint-table th {
+    background: #fff8fb;
+    color: #492638;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 15px 12px;
+    border-bottom: 1px solid #edd3df;
+    white-space: nowrap;
+}
+
+.complaint-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #f3e5eb;
+    color: #49323c;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.complaint-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.complaint-table tbody tr:hover {
+    background: #fffafd;
+}
+
+.complaint-table td:first-child {
+    color: #a94f75;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.complaint-table td:nth-child(2),
+.complaint-table td:nth-child(3) {
+    font-weight: 500;
+}
+
+/* STATUS BADGES */
+
+.complaint-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.complaint-status.pending {
+    background: #fff0e9;
+    color: #99543b;
+}
+
+.complaint-status.under-review {
+    background: #fbeaf1;
+    color: #a94f75;
+}
+
+.complaint-status.resolved {
+    background: #eaf5ed;
+    color: #36744b;
+}
+
+/* ACTION BUTTONS */
+
+.complaint-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 190px;
+}
+
+.complaint-actions button {
+    border: none;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.complaint-actions button:hover {
+    transform: translateY(-1px);
+    opacity: 0.85;
+}
+
+.view-complaint-btn {
+    background: #fbeaf1;
+    color: #8f4163;
+}
+
+.review-complaint-btn {
+    background: #fbeaf1;
+    color: #a94f75;
+}
+
+.resolve-complaint-btn {
+    background: #eaf5ed;
+    color: #36744b;
+}
+
+.reopen-complaint-btn {
+    background: #f3edf0;
+    color: #66535e;
+}
+
+.delete-complaint-btn {
+    background: #fbe7ed;
+    color: #a13f61;
+}
+
+/* EMPTY MESSAGE */
+
+.complaint-empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #907984;
+    font-size: 13px;
+}
+
+/* COMPLAINT GUIDELINES */
+
+.complaint-guidelines-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    margin-bottom: 25px;
+    background: #fff8fb;
+    border: 1px solid #edd3df;
+    border-radius: 15px;
+}
+
+.complaint-guidelines-icon {
+    min-width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #f4d6e3;
+    color: #492638;
+    font-size: 20px;
+}
+
+.complaint-guidelines-panel h3 {
+    margin: 0 0 7px;
+    color: #492638;
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+}
+
+.complaint-guidelines-panel p {
+    margin: 0;
+    color: #907984;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .complaint-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .complaint-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .complaint-management-panel {
+        padding: 15px;
+    }
+
+    .complaint-filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .complaint-filter-row select {
+        width: 100%;
+    }
+
+    .complaint-guidelines-panel {
+        padding: 15px;
+    }
+}
+/* =====================================================
+   STARTUPSAKHI — SIDEBAR SUPPORT CARD
+===================================================== */
+
+.sidebar-support {
+    position: relative;
+    margin: 25px 12px 18px;
+    padding: 20px 16px;
+    background: linear-gradient(145deg, #fff8fb, #fbeaf1);
+    border: 1px solid #edd3df;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(91, 43, 65, 0.06);
+    overflow: hidden;
+}
+
+.sidebar-support::before {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(207, 119, 154, 0.10);
+    top: -40px;
+    right: -30px;
+}
+
+.support-flower {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4d6e3;
+    color: #a94f75;
+    border-radius: 11px;
+    font-size: 19px;
+    margin-bottom: 13px;
+}
+
+.sidebar-support h3 {
+    position: relative;
+    color: #492638;
+    font-family: "Playfair Display", serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 7px;
+}
+
+.sidebar-support p {
+    position: relative;
+    color: #907984;
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0 0 14px;
+}
+
+.sidebar-support a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #a94f75;
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.sidebar-support a:hover {
+    color: #492638;
+    gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .sidebar-support {
+        margin: 20px 12px;
+    }
+}

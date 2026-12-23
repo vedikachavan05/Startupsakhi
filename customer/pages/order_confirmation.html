@@ -1,0 +1,299 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StartupSakhi — Order Confirmation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../../css/customer_pages.css">
+    <link rel="stylesheet" href="../../css/customer_header.css">
+
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="../../css/order_confirmation.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="site-header-inner">
+
+            <a href="index.html" class="site-logo">
+                <img src="../../assets/customer_home/logo/arcticons_lotus.png"
+                     alt="StartupSakhi Logo">
+            </a>
+
+            <button class="site-menu-toggle" id="menuToggle"
+                    aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="site-nav" id="siteNav">
+                <a href="index.html">Home</a>
+                <a href="categories.html">Categories</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="my_orders.html">My Orders</a>
+            </nav>
+
+            <div class="site-actions">
+                <a href="cart.html" class="cart-link" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+                <a href="login.html" class="user-link" aria-label="Account">
+                    <i class="far fa-user"></i>
+                </a>
+
+                <a href="login.html" class="site-login-btn">Login</a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- CONFIRMATION HERO -->
+    <section class="confirmation-hero">
+
+        <div class="confirmation-container">
+
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+
+            <span class="confirmation-eyebrow">THANK YOU FOR SHOPPING WITH US</span>
+
+            <h1>Your Order is Confirmed!</h1>
+
+            <p class="confirmation-subtitle">
+                Your order has been successfully placed.
+                We're excited to bring these beautiful creations to you!
+            </p>
+
+            <div class="order-number-box">
+                <span>ORDER NUMBER</span>
+                <strong id="confirmationOrderId">Loading...</strong>
+            </div>
+
+            <p class="confirmation-date" id="confirmationDate"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ORDER DETAILS -->
+    <section class="confirmation-section">
+
+        <div class="confirmation-container">
+
+            <div class="confirmation-grid">
+
+                <!-- LEFT CONTENT -->
+                <div class="confirmation-main">
+
+                    <!-- ORDER ITEMS -->
+                    <div class="confirmation-card">
+
+                        <div class="confirmation-card-heading">
+                            <div class="confirmation-heading-icon">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+
+                            <div>
+                                <h2>Order Details</h2>
+                                <p>Here's what you've ordered.</p>
+                            </div>
+                        </div>
+
+                        <div id="confirmedProducts" class="confirmed-products">
+                            <!-- Products loaded through JavaScript -->
+                        </div>
+
+                    </div>
+
+
+                    <!-- DELIVERY DETAILS -->
+                    <div class="confirmation-card">
+
+                        <div class="confirmation-card-heading">
+                            <div class="confirmation-heading-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+
+                            <div>
+                                <h2>Delivery Information</h2>
+                                <p>Your order will be delivered to.</p>
+                            </div>
+                        </div>
+
+                        <div class="delivery-details">
+
+                            <h3 id="deliveryCustomerName">Customer Name</h3>
+
+                            <p id="deliveryAddress"></p>
+
+                            <p id="deliveryPhone"></p>
+
+                            <p id="deliveryEmail"></p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT CONTENT -->
+                <aside class="confirmation-sidebar">
+
+                    <div class="confirmation-card">
+
+                        <h2 class="summary-title">Payment Summary</h2>
+
+                        <div class="confirmation-summary-row">
+                            <span>Subtotal</span>
+                            <strong id="confirmedSubtotal">₹0</strong>
+                        </div>
+
+                        <div class="confirmation-summary-row">
+                            <span>Delivery Fee</span>
+                            <strong id="confirmedDelivery">₹0</strong>
+                        </div>
+
+                        <div class="confirmation-summary-row">
+                            <span>Discount</span>
+                            <strong id="confirmedDiscount">₹0</strong>
+                        </div>
+
+                        <div class="confirmation-divider"></div>
+
+                        <div class="confirmation-total">
+                            <span>Total Paid / Payable</span>
+                            <strong id="confirmedTotal">₹0</strong>
+                        </div>
+
+                        <div class="payment-information">
+                            <i class="fas fa-wallet"></i>
+
+                            <div>
+                                <strong>Payment Method</strong>
+                                <p id="confirmedPaymentMethod">Cash on Delivery</p>
+                            </div>
+                        </div>
+
+                        <div class="payment-status">
+                            <span>Payment Status</span>
+                            <strong id="confirmedPaymentStatus">Pending</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- NEXT STEPS -->
+                    <div class="confirmation-card next-steps-card">
+
+                        <h3>What's Next?</h3>
+
+                        <div class="next-step">
+                            <i class="fas fa-box"></i>
+                            <p>Your order is being prepared.</p>
+                        </div>
+
+                        <div class="next-step">
+                            <i class="fas fa-truck"></i>
+                            <p>We'll update you when it ships.</p>
+                        </div>
+
+                        <div class="next-step">
+                            <i class="fas fa-heart"></i>
+                            <p>Thank you for supporting women entrepreneurs.</p>
+                        </div>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+            <div class="confirmation-actions">
+
+                <a href="order_tracking.html" class="track-order-btn">
+                    Track My Order
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+                <a href="index.html" class="continue-shopping-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+                    <h3>StartupSakhi</h3>
+                    <p>
+                        Supporting women entrepreneurs, one handmade
+                        creation at a time.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>SHOP</h4>
+                    <a href="categories.html">Categories</a>
+                    <a href="wishlist.html">Wishlist</a>
+                    <a href="my_orders.html">My Orders</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>ACCOUNT</h4>
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Create Account</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>SUPPORT</h4>
+                    <a href="#">Help Centre</a>
+                    <a href="#">Contact Us</a>
+                </div>
+
+            </div>
+
+            <p class="footer-note">
+                © 2026 StartupSakhi. All rights reserved.
+            </p>
+
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="../../js/customer_common.js"></script>
+    <script src="../../js/order_confirmation.js"></script>
+
+</body>
+</html>

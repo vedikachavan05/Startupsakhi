@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StartupSakhi — Admin Settings</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- COMMON WEBSITE CSS -->
+    <link rel="stylesheet" href="../../css/categoryselection.css">
+
+    <!-- ADMIN MASTER CSS -->
+    <link rel="stylesheet" href="../../css/admin_dashboard.css">
+
+    <!-- SETTINGS PAGE CSS -->
+    <link rel="stylesheet" href="../../css/admin_settings.css">
+</head>
+
+<body>
+
+    <!-- DECORATIVE FLOWERS -->
+    <img src="../../assets/category_selection_seller/decorator_items/flower1.png"
+         alt="" aria-hidden="true" class="side-decor side-decor-left">
+
+    <img src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+         alt="" aria-hidden="true" class="side-decor side-decor-right">
+
+
+    <!-- HEADER - SAME AS ADMIN DASHBOARD -->
+    <header class="top-header">
+        <div class="header-inner">
+
+            <a href="../../index.html" class="brand-logo">
+                <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+                     alt="StartupSakhi Logo" class="logo-img">
+                <span class="brand-name">StartupSakhi</span>
+            </a>
+
+            <div class="header-actions">
+
+                <button class="mobile-menu-btn"
+                        id="menuToggle"
+                        aria-label="Toggle navigation"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false"
+                        type="button">
+                    ☰
+                </button>
+
+                <button class="notification-btn"
+                        type="button"
+                        aria-label="Notifications">
+                    ♡
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile-menu">
+                    <div class="profile-avatar">A</div>
+
+                    <div class="profile-details">
+                        <span class="profile-name">Admin Name</span>
+                        <span class="profile-role">Administrator</span>
+                    </div>
+
+                    <span class="profile-arrow">⌄</span>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ADMIN LAYOUT -->
+    <main class="admin-layout">
+
+        <!-- SIDEBAR - SAME STRUCTURE -->
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="sidebar-heading">ADMIN WORKSPACE</div>
+
+            <nav class="admin-nav">
+
+                <a href="admin_dashboard.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="admin-nav-group" id="usersGroup">
+
+                    <button class="admin-nav-item admin-nav-parent"
+                            id="usersMenuToggle"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="usersSubmenu">
+
+                        <span class="admin-nav-icon">♙</span>
+                        <span>Manage Users</span>
+                        <span class="admin-submenu-arrow">⌄</span>
+
+                    </button>
+
+                    <div class="admin-submenu" id="usersSubmenu">
+
+                        <a href="manage_sellers.html" class="admin-submenu-item">
+                            Manage Sellers
+                        </a>
+
+                        <a href="manage_customers.html" class="admin-submenu-item">
+                            Manage Customers
+                        </a>
+
+                    </div>
+                </div>
+
+                <a href="manage_businesses.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌑</span>
+                    <span>Businesses</span>
+                </a>
+
+                <a href="manage_products.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">♧</span>
+                    <span>Products</span>
+                </a>
+
+                <a href="manage_orders.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▤</span>
+                    <span>Orders</span>
+                </a>
+
+                <a href="manage_categories.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▦</span>
+                    <span>Categories</span>
+                </a>
+
+                <a href="manage_reviews.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☆</span>
+                    <span>Reviews</span>
+                </a>
+
+                <a href="manage_complaints.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☏</span>
+                    <span>Complaints</span>
+                </a>
+
+                <div class="admin-sidebar-divider"></div>
+
+                <div class="sidebar-heading">PLATFORM</div>
+
+                <a href="adminanalytics.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="admin_settings.html"
+                   class="admin-nav-item active"
+                   aria-current="page">
+                    <span class="admin-nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+
+            <!-- SUPPORT CARD - SAME AS DASHBOARD -->
+            <div class="admin-sidebar-support">
+
+                <div class="admin-support-flower">✿</div>
+
+                <h3>Need assistance?</h3>
+
+                <p>
+                    We're here to help you manage your platform smoothly.
+                </p>
+
+                <a href="mailto:hello@startupsakhi.com">
+                    Contact Support →
+                </a>
+
+            </div>
+
+
+            <!-- LOGOUT -->
+            <a href="../../index.html" class="admin-logout">
+                <span>↪</span>
+                Log Out
+            </a>
+
+        </aside>
+
+
+        <!-- SETTINGS MAIN CONTENT -->
+        <section class="admin-content settings-page">
+
+            <!-- PAGE INTRODUCTION -->
+            <div class="settings-welcome">
+
+                <div>
+                    <p class="settings-eyebrow">PLATFORM MANAGEMENT</p>
+
+                    <h1>Admin <span>Settings</span></h1>
+
+                    <p class="settings-description">
+                        Manage your account, security and platform preferences
+                        from one place.
+                    </p>
+                </div>
+
+                <div class="settings-date">
+                    <span>✿</span>
+                    <div>
+                        <small>YOUR WORKSPACE</small>
+                        <p>StartupSakhi Admin</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- SETTINGS NAVIGATION -->
+            <div class="settings-layout">
+
+                <div class="settings-menu">
+
+                    <div class="settings-menu-heading">
+                        SETTINGS MENU
+                    </div>
+
+                    <button class="settings-tab active"
+                            type="button"
+                            data-tab="profile">
+                        <span>♙</span>
+                        Profile Settings
+                        <span class="settings-tab-arrow">›</span>
+                    </button>
+
+                    <button class="settings-tab"
+                            type="button"
+                            data-tab="security">
+                        <span>♧</span>
+                        Security
+                        <span class="settings-tab-arrow">›</span>
+                    </button>
+
+                    <button class="settings-tab"
+                            type="button"
+                            data-tab="notifications">
+                        <span>♡</span>
+                        Notifications
+                        <span class="settings-tab-arrow">›</span>
+                    </button>
+
+                    <button class="settings-tab"
+                            type="button"
+                            data-tab="platform">
+                        <span>⌑</span>
+                        Platform Settings
+                        <span class="settings-tab-arrow">›</span>
+                    </button>
+
+                    <button class="settings-tab"
+                            type="button"
+                            data-tab="preferences">
+                        <span>⚙</span>
+                        Preferences
+                        <span class="settings-tab-arrow">›</span>
+                    </button>
+
+                </div>
+
+
+                <!-- SETTINGS PANELS -->
+                <div class="settings-main">
+
+
+                    <!-- PROFILE SETTINGS -->
+                    <div class="settings-panel active" id="profile">
+
+                        <div class="settings-panel-heading">
+                            <div>
+                                <span class="settings-section-label">ACCOUNT</span>
+                                <h2>Profile Settings</h2>
+                                <p>Update your administrator information.</p>
+                            </div>
+
+                            <div class="settings-heading-icon">♙</div>
+                        </div>
+
+                        <form id="profileForm">
+
+                            <div class="settings-profile-preview">
+                                <div class="settings-avatar" id="settingsAvatar">A</div>
+
+                                <div>
+                                    <h3 id="profilePreviewName">Admin Name</h3>
+                                    <p>Platform Administrator</p>
+                                </div>
+                            </div>
+
+                            <div class="settings-form-grid">
+
+                                <div class="settings-field">
+                                    <label for="adminName">Full Name</label>
+                                    <input type="text"
+                                           id="adminName"
+                                           placeholder="Enter your name"
+                                           value="Admin Name"
+                                           required>
+                                </div>
+
+                                <div class="settings-field">
+                                    <label for="adminEmail">Email Address</label>
+                                    <input type="email"
+                                           id="adminEmail"
+                                           placeholder="Enter email address"
+                                           value="hello@startupsakhi.com"
+                                           required>
+                                </div>
+
+                                <div class="settings-field">
+                                    <label for="adminPhone">Phone Number</label>
+                                    <input type="tel"
+                                           id="adminPhone"
+                                           placeholder="Enter phone number">
+                                </div>
+
+                                <div class="settings-field">
+                                    <label for="adminRole">Account Role</label>
+                                    <input type="text"
+                                           id="adminRole"
+                                           value="Administrator"
+                                           readonly>
+                                </div>
+
+                            </div>
+
+                            <div class="settings-form-footer">
+                                <button type="submit" class="settings-save-btn">
+                                    Save Profile Changes →
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
+
+                    <!-- SECURITY SETTINGS -->
+                    <div class="settings-panel" id="security">
+
+                        <div class="settings-panel-heading">
+                            <div>
+                                <span class="settings-section-label">PROTECTION</span>
+                                <h2>Security Settings</h2>
+                                <p>Manage your account password.</p>
+                            </div>
+
+                            <div class="settings-heading-icon">♧</div>
+                        </div>
+
+                        <form id="passwordForm">
+
+                            <div class="settings-security-note">
+                                <span>✿</span>
+                                <p>
+                                    Use a strong, unique password to help protect
+                                    your administrator account.
+                                </p>
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="currentPassword">Current Password</label>
+                                <input type="password"
+                                       id="currentPassword"
+                                       placeholder="Enter current password"
+                                       required>
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="newPassword">New Password</label>
+                                <input type="password"
+                                       id="newPassword"
+                                       placeholder="Enter new password"
+                                       minlength="8"
+                                       required>
+                                <small>Use at least 8 characters.</small>
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="confirmPassword">Confirm New Password</label>
+                                <input type="password"
+                                       id="confirmPassword"
+                                       placeholder="Confirm new password"
+                                       minlength="8"
+                                       required>
+                            </div>
+
+                            <div class="settings-form-footer">
+                                <button type="submit" class="settings-save-btn">
+                                    Update Password →
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- NOTIFICATIONS -->
+                    <div class="settings-panel" id="notifications">
+
+                        <div class="settings-panel-heading">
+                            <div>
+                                <span class="settings-section-label">UPDATES</span>
+                                <h2>Notification Settings</h2>
+                                <p>Choose which updates you want to receive.</p>
+                            </div>
+
+                            <div class="settings-heading-icon">♡</div>
+                        </div>
+
+                        <div class="settings-option-list">
+
+                            <div class="settings-option">
+                                <div>
+                                    <h3>New Seller Applications</h3>
+                                    <p>Get notified when a seller registers.</p>
+                                </div>
+
+                                <label class="settings-switch">
+                                    <input type="checkbox" data-setting="sellerNotifications" checked>
+                                    <span class="settings-switch-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="settings-option">
+                                <div>
+                                    <h3>New Customer Registrations</h3>
+                                    <p>Receive updates about new customers.</p>
+                                </div>
+
+                                <label class="settings-switch">
+                                    <input type="checkbox" data-setting="customerNotifications" checked>
+                                    <span class="settings-switch-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="settings-option">
+                                <div>
+                                    <h3>New Orders</h3>
+                                    <p>Get updates when customers place orders.</p>
+                                </div>
+
+                                <label class="settings-switch">
+                                    <input type="checkbox" data-setting="orderNotifications" checked>
+                                    <span class="settings-switch-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="settings-option">
+                                <div>
+                                    <h3>Customer Complaints</h3>
+                                    <p>Receive alerts for new complaints.</p>
+                                </div>
+
+                                <label class="settings-switch">
+                                    <input type="checkbox" data-setting="complaintNotifications" checked>
+                                    <span class="settings-switch-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="settings-option">
+                                <div>
+                                    <h3>Platform Updates</h3>
+                                    <p>Receive important platform announcements.</p>
+                                </div>
+
+                                <label class="settings-switch">
+                                    <input type="checkbox" data-setting="platformNotifications" checked>
+                                    <span class="settings-switch-slider"></span>
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <div class="settings-form-footer">
+                            <button type="button"
+                                    class="settings-save-btn"
+                                    id="saveNotifications">
+                                Save Notification Preferences →
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                    <!-- PLATFORM SETTINGS -->
+                    <div class="settings-panel" id="platform">
+
+                        <div class="settings-panel-heading">
+                            <div>
+                                <span class="settings-section-label">MARKETPLACE</span>
+                                <h2>Platform Settings</h2>
+                                <p>Manage general marketplace information.</p>
+                            </div>
+
+                            <div class="settings-heading-icon">⌑</div>
+                        </div>
+
+                        <form id="platformForm">
+
+                            <div class="settings-field">
+                                <label for="platformName">Platform Name</label>
+                                <input type="text"
+                                       id="platformName"
+                                       value="StartupSakhi"
+                                       required>
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="supportEmail">Support Email</label>
+                                <input type="email"
+                                       id="supportEmail"
+                                       value="hello@startupsakhi.com"
+                                       required>
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="platformDescription">Platform Description</label>
+                                <textarea id="platformDescription"
+                                          rows="4">A little support for big dreams.</textarea>
+                            </div>
+
+                            <div class="settings-form-footer">
+                                <button type="submit" class="settings-save-btn">
+                                    Save Platform Settings →
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
+
+                    <!-- GENERAL PREFERENCES -->
+                    <div class="settings-panel" id="preferences">
+
+                        <div class="settings-panel-heading">
+                            <div>
+                                <span class="settings-section-label">PERSONALIZATION</span>
+                                <h2>General Preferences</h2>
+                                <p>Customize your admin workspace.</p>
+                            </div>
+
+                            <div class="settings-heading-icon">⚙</div>
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="languagePreference">Language</label>
+                            <select id="languagePreference">
+                                <option value="English">English</option>
+                                <option value="Hindi">Hindi</option>
+                                <option value="Marathi">Marathi</option>
+                            </select>
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="timezonePreference">Time Zone</label>
+                            <select id="timezonePreference">
+                                <option value="Asia/Kolkata">India Standard Time (IST)</option>
+                                <option value="UTC">UTC</option>
+                            </select>
+                        </div>
+
+                        <div class="settings-option preference-option">
+                            <div>
+                                <h3>Compact Dashboard View</h3>
+                                <p>Use a more compact display for admin content.</p>
+                            </div>
+
+                            <label class="settings-switch">
+                                <input type="checkbox" id="compactView">
+                                <span class="settings-switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="settings-form-footer">
+                            <button type="button"
+                                    class="settings-save-btn"
+                                    id="savePreferences">
+                                Save Preferences →
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTTOM HELP BANNER -->
+            <div class="settings-help-banner">
+
+                <div>
+                    <span>NEED A LITTLE HELP?</span>
+
+                    <h2>We're here to support your journey.</h2>
+
+                    <p>
+                        If you need assistance managing StartupSakhi,
+                        our support team is happy to help.
+                    </p>
+
+                    <a href="mailto:hello@startupsakhi.com">
+                        Contact Support →
+                    </a>
+                </div>
+
+                <div class="settings-help-flower">❀</div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER - SAME AS ADMIN DASHBOARD -->
+    <footer id="contact" class="site-footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <div class="footer-brand-row">
+                    <h2>StartupSakhi</h2>
+                </div>
+
+                <p>A little support for big dreams.</p>
+
+            </div>
+
+            <div class="footer-column">
+                <h3>EXPLORE</h3>
+                <a href="../../index.html#home">Home</a>
+                <a href="../../index.html#benefits">About</a>
+                <a href="../../index.html#works">How it works</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>CONNECT</h3>
+                <a href="../../index.html#join">Contact us</a>
+                <a href="mailto:hello@startupsakhi.com">
+                    hello@startupsakhi.com
+                </a>
+            </div>
+
+            <div class="footer-column">
+                <h3>FOLLOW ALONG</h3>
+                <a href="#contact">Instagram</a>
+                <a href="#contact">LinkedIn</a>
+                <a href="#contact">Pinterest</a>
+            </div>
+
+        </div>
+
+        <div class="footer-note">
+            © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+            Made for small businesses with big dreams
+        </div>
+
+    </footer>
+
+
+    <!-- SETTINGS JAVASCRIPT -->
+    <script src="../../js/admin_settings.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Complaints | StartupSakhi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/categoryselection.css">
+    <link rel="stylesheet" href="../../css/admin_dashboard.css">
+    <link rel="stylesheet" href="../../css/manage_complaints.css">
+</head>
+
+<body>
+
+    <!-- DECORATIVE FLOWERS -->
+    <img src="../../assets/category_selection_seller/decorator_items/flower1.png"
+         class="side-decor side-decor-left" alt="">
+
+    <img src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+         class="side-decor side-decor-right" alt="">
+
+    <!-- HEADER -->
+    <header class="top-header">
+        <div class="header-inner">
+
+            <a href="../../index.html" class="brand-logo">
+                <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+                     alt="StartupSakhi Logo" class="logo-img">
+                <span class="brand-name">StartupSakhi</span>
+            </a>
+
+            <div class="header-actions">
+
+                <button class="mobile-menu-btn" id="menuToggle"
+                        aria-label="Toggle navigation" type="button">☰</button>
+
+                <button class="notification-btn" aria-label="Notifications">
+                    ♧ <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile-menu">
+                    <div class="profile-avatar">A</div>
+
+                    <div class="profile-details">
+                        <span class="profile-name">Admin Name</span>
+                        <span class="profile-role">Administrator</span>
+                    </div>
+
+                    <span class="profile-arrow">⌄</span>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ADMIN LAYOUT -->
+    <main class="admin-layout">
+        
+        <!-- COMMON SIDEBAR -->
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="sidebar-heading">ADMIN WORKSPACE</div>
+
+            <nav class="admin-nav">
+
+                <a href="admin_dashboard.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="admin-nav-group open" id="usersGroup">
+
+                    <button class="admin-nav-item admin-nav-parent"
+                            id="usersMenuToggle" type="button"
+                            aria-expanded="true">
+
+                        <span class="admin-nav-icon">♙</span>
+                        <span>Manage Users</span>
+                        <span class="admin-submenu-arrow">⌄</span>
+
+                    </button>
+
+                    <div class="admin-submenu" id="usersSubmenu">
+
+                        <a href="manage_sellers.html"
+                           class="admin-submenu-item active">Manage Sellers</a>
+
+                        <a href="manage_customer.html"
+                           class="admin-submenu-item">Manage Customers</a>
+
+                    </div>
+                </div>
+
+                <a href="manage_businesses.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌑</span>
+                    <span>Businesses</span>
+                </a>
+
+                <a href="manage_products.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">♧</span>
+                    <span>Products</span>
+                </a>
+
+                <a href="manage_orders.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▤</span>
+                    <span>Orders</span>
+                </a>
+
+                <a href="manage_categories.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▦</span>
+                    <span>Categories</span>
+                </a>
+
+                <a href="manage_reviews.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☆</span>
+                    <span>Reviews</span>
+                </a>
+
+                <a href="manage_complaints.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☏</span>
+                    <span>Complaints</span>
+                </a>
+
+                <div class="admin-sidebar-divider"></div>
+
+                <div class="sidebar-heading">PLATFORM</div>
+
+                <a href="adminanalytics.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="admin_settings.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-support">
+                <div class="admin-support-flower">✿</div>
+                <h3>Need assistance?</h3>
+                <p>We're here to help you manage your platform smoothly.</p>
+                <a href="mailto:hello@startupsakhi.com">Contact Support →</a>
+            </div>
+
+             <!-- LOGOUT -->
+      <a href="../../index.html" class="admin-logout">
+        <span>↪</span>
+        Log Out
+      </a>
+        </aside>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="admin-content">
+
+            <div class="admin-welcome">
+                <div>
+                    <p class="admin-eyebrow">ADMINISTRATION</p>
+                    <h1>Manage <span>Complaints</span></h1>
+                    <p>
+                        Review customer and seller complaints, investigate
+                        reported issues and track their resolution.
+                    </p>
+                </div>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="complaint-stats-grid">
+
+                <div class="complaint-stat-card">
+                    <div class="complaint-stat-top">
+                        <h3>Total Complaints</h3>
+                        <span class="complaint-stat-icon">▤</span>
+                    </div>
+                    <h2 id="totalComplaints">8</h2>
+                </div>
+
+                <div class="complaint-stat-card">
+                    <div class="complaint-stat-top">
+                        <h3>Pending</h3>
+                        <span class="complaint-stat-icon">◷</span>
+                    </div>
+                    <h2 id="pendingComplaints">3</h2>
+                </div>
+
+                <div class="complaint-stat-card">
+                    <div class="complaint-stat-top">
+                        <h3>Under Review</h3>
+                        <span class="complaint-stat-icon">⌕</span>
+                    </div>
+                    <h2 id="underReviewComplaints">2</h2>
+                </div>
+
+                <div class="complaint-stat-card">
+                    <div class="complaint-stat-top">
+                        <h3>Resolved</h3>
+                        <span class="complaint-stat-icon">✓</span>
+                    </div>
+                    <h2 id="resolvedComplaints">3</h2>
+                </div>
+
+            </div>
+
+            <!-- COMPLAINT MANAGEMENT -->
+            <div class="admin-panel complaint-management-panel">
+
+                <div class="complaint-panel-heading">
+                    <div>
+                        <h2>Complaint Records</h2>
+                        <p>Manage and monitor reported issues.</p>
+                    </div>
+                </div>
+
+                <!-- SEARCH AND FILTER -->
+                <div class="complaint-filter-row">
+
+                    <div class="complaint-search-box">
+                        <input type="text"
+                               id="complaintSearch"
+                               placeholder="Search complaint ID, name or subject...">
+                    </div>
+
+                    <select id="complaintTypeFilter">
+                        <option value="all">All Complaint Types</option>
+                        <option value="Order Issue">Order Issue</option>
+                        <option value="Payment Issue">Payment Issue</option>
+                        <option value="Product Quality">Product Quality</option>
+                        <option value="Seller Behaviour">Seller Behaviour</option>
+                        <option value="Delivery Issue">Delivery Issue</option>
+                    </select>
+
+                    <select id="complaintStatusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Under Review">Under Review</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="complaint-table-wrapper">
+
+                    <table class="complaint-table">
+
+                        <thead>
+                            <tr>
+                                <th>COMPLAINT ID</th>
+                                <th>REPORTED BY</th>
+                                <th>SUBJECT</th>
+                                <th>TYPE</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="complaintTableBody">
+
+                            <tr>
+                                <td>#CP1001</td>
+                                <td>Riya Sharma</td>
+                                <td>Order not delivered</td>
+                                <td>Order Issue</td>
+                                <td>18 Dec 2026</td>
+                                <td><span class="complaint-status pending">Pending</span></td>
+                                <td class="complaint-actions"></td>
+                            </tr>
+
+                            <tr>
+                                <td>#CP1002</td>
+                                <td>Ananya Patil</td>
+                                <td>Payment deducted twice</td>
+                                <td>Payment Issue</td>
+                                <td>17 Dec 2026</td>
+                                <td><span class="complaint-status under-review">Under Review</span></td>
+                                <td class="complaint-actions"></td>
+                            </tr>
+
+                            <tr>
+                                <td>#CP1003</td>
+                                <td>Meera Joshi</td>
+                                <td>Damaged product received</td>
+                                <td>Product Quality</td>
+                                <td>16 Dec 2026</td>
+                                <td><span class="complaint-status resolved">Resolved</span></td>
+                                <td class="complaint-actions"></td>
+                            </tr>
+
+                            <tr>
+                                <td>#CP1004</td>
+                                <td>Priya Mehta</td>
+                                <td>Seller not responding</td>
+                                <td>Seller Behaviour</td>
+                                <td>15 Dec 2026</td>
+                                <td><span class="complaint-status pending">Pending</span></td>
+                                <td class="complaint-actions"></td>
+                            </tr>
+
+                            <tr>
+                                <td>#CP1005</td>
+                                <td>Sneha Kulkarni</td>
+                                <td>Wrong item delivered</td>
+                                <td>Delivery Issue</td>
+                                <td>14 Dec 2026</td>
+                                <td><span class="complaint-status under-review">Under Review</span></td>
+                                <td class="complaint-actions"></td>
+                            </tr>
+
+                            <tr>
+                                <td>#CP1006</td>
+                                <td>Kavya Deshmukh</td>
+                                <td>Refund not received</td>
+                                <td>Payment Issue</td>
+                                <td>13 Dec 2026</td>
+                                <td><span class="complaint-status resolved">Resolved</span></td>
+                                <td class="complaint-actions"></td>
+                            </tr>
+
+                            <tr>
+                                <td>#CP1007</td>
+                                <td>Neha Patil</td>
+                                <td>Product quality concern</td>
+                                <td>Product Quality</td>
+                                <td>12 Dec 2026</td>
+                                <td><span class="complaint-status pending">Pending</span></td>
+                                <td class="complaint-actions"></td>
+                            </tr>
+
+                            <tr>
+                                <td>#CP1008</td>
+                                <td>Aditi Shah</td>
+                                <td>Delivery delay</td>
+                                <td>Delivery Issue</td>
+                                <td>11 Dec 2026</td>
+                                <td><span class="complaint-status resolved">Resolved</span></td>
+                                <td class="complaint-actions"></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <p id="complaintEmptyMessage" class="complaint-empty-message"
+                       style="display:none;">
+                        No complaints found.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- GUIDELINES -->
+            <div class="complaint-guidelines-panel">
+
+                <div class="complaint-guidelines-icon">♡</div>
+
+                <div>
+                    <h3>Complaint Handling Guidelines</h3>
+                    <p>
+                        Review each complaint fairly, communicate with the
+                        concerned customer or seller, verify supporting
+                        information and update the complaint status only
+                        after appropriate action. Keep customer information
+                        confidential and maintain a record of resolutions.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="site-footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <div class="footer-brand-row">
+                    <h2>StartupSakhi</h2>
+                </div>
+                <p>A little support for big dreams.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>EXPLORE</h3>
+                <a href="../../index.html#home">Home</a>
+                <a href="../../index.html#benefits">About</a>
+                <a href="../../index.html#works">How it works</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>CONNECT</h3>
+                <a href="../../index.html#join">Contact us</a>
+                <a href="mailto:hello@startupsakhi.com">hello@startupsakhi.com</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>FOLLOW ALONG</h3>
+                <a href="#contact">Instagram</a>
+                <a href="#contact">LinkedIn</a>
+                <a href="#contact">Pinterest</a>
+            </div>
+
+        </div>
+
+        <div class="footer-note">
+            © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+            Made for small businesses with big dreams
+        </div>
+
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="../../js/admin_dashboard.js"></script>
+    <script src="../../js/manage_complaints.js"></script>
+
+</body>
+</html>

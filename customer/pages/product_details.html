@@ -1,0 +1,196 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | StartupSakhi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../css/customer_pages.css">
+    <link rel="stylesheet" href="../../css/customer_header.css">
+    <link rel="stylesheet" href="../../css/product_details.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="site-header-inner">
+        <a href="index.html" class="site-logo">
+            <img src="../../assets/customer_home/logo/arcticons_lotus.png" alt="StartupSakhi Logo">
+        </a>
+
+        <button class="site-menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="site-nav" id="siteNav">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="my_orders.html">My Orders</a>
+        </nav>
+
+        <div class="site-actions">
+            <a href="cart.html" class="cart-link" aria-label="Cart">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+            <a href="login.html" class="user-link" aria-label="Account">
+                <i class="far fa-user"></i>
+            </a>
+            <a href="login.html" class="site-login-btn">Login</a>
+        </div>
+    </div>
+</header>
+
+<section class="details-hero">
+    <div class="container">
+        <span>Discover something special</span>
+        <h1>Product Details</h1>
+        <p>Thoughtfully handmade by women entrepreneurs.</p>
+    </div>
+</section>
+
+<main class="container details-main">
+
+    <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="product.html">Products</a>
+        <span>/</span>
+        <span>Product Details</span>
+    </nav>
+
+    <section class="product-details-layout">
+
+        <div class="details-image-wrap">
+            <div class="details-image">
+                <img id="detailImage" src="" alt="Product image">
+            </div>
+            <span class="image-note">
+                <i class="fas fa-heart"></i>
+                Made with love by local artisans
+            </span>
+        </div>
+
+        <div class="details-info">
+
+            <span class="detail-category" id="detailCategory">Category</span>
+
+            <h2 id="detailName">Product Name</h2>
+
+            <div class="detail-rating">
+                <span><i class="fas fa-star"></i> <span id="detailRating">4.8</span></span>
+                <span class="rating-text">Customer favourite</span>
+            </div>
+
+            <p class="detail-seller">
+                Crafted by <strong id="detailSeller">Seller Name</strong>
+            </p>
+
+            <div class="detail-price" id="detailPrice">₹0</div>
+
+            <p class="detail-description" id="detailDescription"></p>
+
+            <div class="detail-divider"></div>
+
+            <div class="quantity-row">
+                <label for="quantity">Quantity</label>
+
+                <div class="quantity-control">
+                    <button type="button" id="decreaseQty" aria-label="Decrease quantity">−</button>
+                    <input type="number" id="quantity" value="1" min="1" max="10">
+                    <button type="button" id="increaseQty" aria-label="Increase quantity">+</button>
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                <button class="detail-cart-btn" id="addToCartBtn">
+                    <i class="fas fa-shopping-bag"></i>
+                    Add to Cart
+                </button>
+
+                <button class="detail-wishlist-btn" id="addToWishlistBtn" aria-label="Add to wishlist">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+
+            <button class="detail-buy-btn" id="buyNowBtn">
+                Buy Now
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <div class="detail-benefits">
+                <div>
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span>Supporting women entrepreneurs</span>
+                </div>
+                <div>
+                    <i class="fas fa-box"></i>
+                    <span>Carefully packed with love</span>
+                </div>
+                <div>
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure checkout</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="related-section">
+        <div class="related-heading">
+            <span>YOU MAY ALSO LIKE</span>
+            <h2>Explore More Creations</h2>
+        </div>
+
+        <div class="related-grid" id="relatedProducts"></div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>StartupSakhi</h3>
+                <p>Supporting women entrepreneurs, one handmade creation at a time.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>SHOP</h4>
+                <a href="categories.html">Categories</a>
+                <a href="product.html">Products</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="my_orders.html">My Orders</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>ACCOUNT</h4>
+                <a href="login.html">Login</a>
+                <a href="register.html">Create Account</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>SUPPORT</h4>
+                <a href="#">Help Centre</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+
+        <p class="footer-note">© 2026 StartupSakhi. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="../../js/customer_common.js"></script>
+<script src="../../js/product_details.js"></script>
+
+</body>
+</html>

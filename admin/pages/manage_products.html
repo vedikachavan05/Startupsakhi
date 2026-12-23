@@ -1,0 +1,874 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Products | StartupSakhi</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- STYLESHEETS -->
+    <link rel="stylesheet" href="../../css/categoryselection.css">
+    <link rel="stylesheet" href="../../css/admin_dashboard.css">
+    <link rel="stylesheet" href="../../css/manage_products.css">
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="top-header">
+
+    <div class="header-inner">
+
+        <a href="admin_dashboard.html" class="brand-logo">
+
+            <img
+                src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+                class="logo-img"
+                alt="StartupSakhi Logo"
+            >
+
+            <span class="brand-name">StartupSakhi</span>
+
+        </a>
+
+
+        <div class="header-actions">
+
+            <button
+                class="mobile-menu-btn"
+                id="menuToggle"
+                aria-label="Toggle menu"
+                aria-controls="adminSidebar"
+                aria-expanded="false"
+                type="button"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+
+            <button
+                class="notification-btn"
+                aria-label="Notifications"
+                type="button"
+            >
+                <i class="fa-regular fa-bell"></i>
+                <span class="notification-dot"></span>
+            </button>
+
+
+            <div class="profile-menu">
+
+                <div class="profile-avatar">A</div>
+
+                <div class="profile-details">
+                    <span class="profile-name">Admin</span>
+                    <span class="profile-role">Administrator</span>
+                </div>
+
+                <i class="fa-solid fa-chevron-down profile-arrow"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     ADMIN LAYOUT
+===================================================== -->
+
+<div class="admin-layout">
+
+
+        <!-- COMMON SIDEBAR -->
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="sidebar-heading">ADMIN WORKSPACE</div>
+
+            <nav class="admin-nav">
+
+                <a href="admin_dashboard.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="admin-nav-group open" id="usersGroup">
+
+                    <button class="admin-nav-item admin-nav-parent"
+                            id="usersMenuToggle" type="button"
+                            aria-expanded="true">
+
+                        <span class="admin-nav-icon">♙</span>
+                        <span>Manage Users</span>
+                        <span class="admin-submenu-arrow">⌄</span>
+
+                    </button>
+
+                    <div class="admin-submenu" id="usersSubmenu">
+
+                        <a href="manage_sellers.html"
+                           class="admin-submenu-item active">Manage Sellers</a>
+
+                        <a href="manage_customer.html"
+                           class="admin-submenu-item">Manage Customers</a>
+
+                    </div>
+                </div>
+
+                <a href="manage_businesses.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌑</span>
+                    <span>Businesses</span>
+                </a>
+
+                <a href="manage_products.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">♧</span>
+                    <span>Products</span>
+                </a>
+
+                <a href="manage_orders.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▤</span>
+                    <span>Orders</span>
+                </a>
+
+                <a href="manage_categories.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▦</span>
+                    <span>Categories</span>
+                </a>
+
+                <a href="manage_reviews.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☆</span>
+                    <span>Reviews</span>
+                </a>
+
+                <a href="manage_complaints.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☏</span>
+                    <span>Complaints</span>
+                </a>
+
+                <div class="admin-sidebar-divider"></div>
+
+                <div class="sidebar-heading">PLATFORM</div>
+
+                <a href="adminanalytics.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="admin_settings.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-support">
+                <div class="admin-support-flower">✿</div>
+                <h3>Need assistance?</h3>
+                <p>We're here to help you manage your platform smoothly.</p>
+                <a href="mailto:hello@startupsakhi.com">Contact Support →</a>
+            </div>
+
+             <!-- LOGOUT -->
+      <a href="../../index.html" class="admin-logout">
+        <span>↪</span>
+        Log Out
+      </a>
+        </aside>
+
+
+
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="admin-content">
+
+        <section class="products-page">
+
+
+            <!-- PAGE HEADING -->
+
+            <div class="products-heading">
+
+                <div>
+
+                    <p class="products-eyebrow">
+                        PRODUCT MANAGEMENT
+                    </p>
+
+                    <h1>Manage Products</h1>
+
+                    <p>
+                        Review, approve and manage products listed by sellers.
+                    </p>
+
+                </div>
+
+
+                <div class="products-date">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <span>Product Overview</span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- STATISTICS -->
+
+            <div class="products-stats">
+
+
+                <!-- TOTAL PRODUCTS -->
+
+                <div class="product-stat-card">
+
+                    <div class="product-stat-icon">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Products</p>
+                        <h2 id="totalProducts">4</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- PENDING PRODUCTS -->
+
+                <div class="product-stat-card">
+
+                    <div class="product-stat-icon">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <p>Pending Approval</p>
+                        <h2 id="pendingProducts">2</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- APPROVED PRODUCTS -->
+
+                <div class="product-stat-card">
+
+                    <div class="product-stat-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <p>Approved Products</p>
+                        <h2 id="approvedProducts">2</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- REJECTED PRODUCTS -->
+
+                <div class="product-stat-card">
+
+                    <div class="product-stat-icon">
+                        <i class="fa-solid fa-ban"></i>
+                    </div>
+
+                    <div>
+                        <p>Rejected Products</p>
+                        <h2 id="rejectedProducts">0</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PRODUCT LIST
+            ================================================== -->
+
+            <section class="products-panel">
+
+
+                <!-- PANEL HEADING -->
+
+                <div class="products-panel-header">
+
+                    <div>
+
+                        <h2>Product Listings</h2>
+
+                        <p>
+                            Check product details and manage seller submissions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SEARCH AND FILTER -->
+
+                <div class="products-toolbar">
+
+
+                    <div class="products-search">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="search"
+                            id="productSearch"
+                            placeholder="Search product, seller or category..."
+                            aria-label="Search products"
+                        >
+
+                    </div>
+
+
+                    <select
+                        id="productStatusFilter"
+                        aria-label="Filter products by status"
+                    >
+
+                        <option value="all">All Products</option>
+
+                        <option value="pending">Pending Approval</option>
+
+                        <option value="approved">Approved</option>
+
+                        <option value="rejected">Rejected</option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- PRODUCT TABLE -->
+
+                <div class="products-table-wrapper">
+
+                    <table class="products-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Product</th>
+
+                                <th>Seller</th>
+
+                                <th>Category</th>
+
+                                <th>Price</th>
+
+                                <th>Stock</th>
+
+                                <th>Status</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="productTableBody">
+
+
+                            <!-- PRODUCT 1 -->
+
+                            <tr
+                                data-status="pending"
+                                data-name="Handmade Soy Candle"
+                                data-seller="Meera Sharma"
+                                data-category="Home Decor"
+                                data-price="450"
+                                data-stock="35"
+                                data-description="Hand-poured handmade soy wax candle with a natural fragrance."
+                                data-date="20 December 2026"
+                            >
+
+                                <td>
+
+                                    <div class="product-name-cell">
+
+                                        <div class="product-placeholder">
+                                            <i class="fa-solid fa-candle-holder"></i>
+                                        </div>
+
+                                        <div>
+
+                                            <strong>Handmade Soy Candle</strong>
+
+                                            <span>Product ID: SS-P001</span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>Meera Sharma</td>
+
+                                <td>Home Decor</td>
+
+                                <td>₹450</td>
+
+                                <td>35</td>
+
+                                <td>
+                                    <span class="product-status pending">
+                                        Pending
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <div class="product-actions">
+
+                                        <button class="product-action-btn accept-btn" data-action="accept">
+                                            Accept
+                                        </button>
+
+                                        <button class="product-action-btn reject-btn" data-action="reject">
+                                            Reject
+                                        </button>
+
+                                        <button class="product-action-btn view-btn" data-action="view">
+                                            View
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+
+                            <!-- PRODUCT 2 -->
+
+                            <tr
+                                data-status="pending"
+                                data-name="Handmade Cotton Tote Bag"
+                                data-seller="Riya Patil"
+                                data-category="Fashion"
+                                data-price="599"
+                                data-stock="20"
+                                data-description="Reusable handmade cotton tote bag designed and stitched by a local woman entrepreneur."
+                                data-date="21 December 2026"
+                            >
+
+                                <td>
+
+                                    <div class="product-name-cell">
+
+                                        <div class="product-placeholder">
+                                            <i class="fa-solid fa-bag-shopping"></i>
+                                        </div>
+
+                                        <div>
+
+                                            <strong>Handmade Cotton Tote Bag</strong>
+
+                                            <span>Product ID: SS-P002</span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>Riya Patil</td>
+
+                                <td>Fashion</td>
+
+                                <td>₹599</td>
+
+                                <td>20</td>
+
+                                <td>
+                                    <span class="product-status pending">
+                                        Pending
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <div class="product-actions">
+
+                                        <button class="product-action-btn accept-btn" data-action="accept">
+                                            Accept
+                                        </button>
+
+                                        <button class="product-action-btn reject-btn" data-action="reject">
+                                            Reject
+                                        </button>
+
+                                        <button class="product-action-btn view-btn" data-action="view">
+                                            View
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+
+                            <!-- PRODUCT 3 -->
+
+                            <tr
+                                data-status="approved"
+                                data-name="Organic Homemade Pickle"
+                                data-seller="Anjali Deshmukh"
+                                data-category="Food & Bakery"
+                                data-price="250"
+                                data-stock="60"
+                                data-description="Traditional homemade pickle prepared using carefully selected ingredients."
+                                data-date="15 December 2026"
+                            >
+
+                                <td>
+
+                                    <div class="product-name-cell">
+
+                                        <div class="product-placeholder">
+                                            <i class="fa-solid fa-jar"></i>
+                                        </div>
+
+                                        <div>
+
+                                            <strong>Organic Homemade Pickle</strong>
+
+                                            <span>Product ID: SS-P003</span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>Anjali Deshmukh</td>
+
+                                <td>Food & Bakery</td>
+
+                                <td>₹250</td>
+
+                                <td>60</td>
+
+                                <td>
+                                    <span class="product-status approved">
+                                        Approved
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <div class="product-actions">
+
+                                        <button class="product-action-btn view-btn" data-action="view">
+                                            View
+                                        </button>
+
+                                        <button class="product-action-btn remove-btn" data-action="remove">
+                                            Remove
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+
+                            <!-- PRODUCT 4 -->
+
+                            <tr
+                                data-status="approved"
+                                data-name="Handmade Embroidered Dupatta"
+                                data-seller="Sneha Kulkarni"
+                                data-category="Clothing"
+                                data-price="899"
+                                data-stock="15"
+                                data-description="Traditional handmade embroidered dupatta created by a women-led small business."
+                                data-date="12 December 2026"
+                            >
+
+                                <td>
+
+                                    <div class="product-name-cell">
+
+                                        <div class="product-placeholder">
+                                            <i class="fa-solid fa-shirt"></i>
+                                        </div>
+
+                                        <div>
+
+                                            <strong>Handmade Embroidered Dupatta</strong>
+
+                                            <span>Product ID: SS-P004</span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>Sneha Kulkarni</td>
+
+                                <td>Clothing</td>
+
+                                <td>₹899</td>
+
+                                <td>15</td>
+
+                                <td>
+                                    <span class="product-status approved">
+                                        Approved
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <div class="product-actions">
+
+                                        <button class="product-action-btn view-btn" data-action="view">
+                                            View
+                                        </button>
+
+                                        <button class="product-action-btn remove-btn" data-action="remove">
+                                            Remove
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- EMPTY MESSAGE -->
+
+                <p
+                    id="productEmptyMessage"
+                    class="product-empty-message"
+                    hidden
+                >
+                    No products found.
+                </p>
+
+
+            </section>
+
+
+
+            <!-- ADMIN NOTE -->
+
+            <div class="products-note">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <p>
+
+                    <strong>Admin Note:</strong>
+
+                    Review product descriptions, pricing, category and seller information
+                    before approving a product. Only approved products should be displayed
+                    to customers.
+
+                </p>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="site-footer">
+
+
+    <div class="footer-grid">
+
+
+        <!-- FOOTER BRAND -->
+        <!-- FOOTER - COMMON ACROSS ADMIN PAGES -->
+<footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+
+            <div class="footer-brand-row">
+                <h2>StartupSakhi</h2>
+            </div>
+
+            <p>A little support for big dreams.</p>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>EXPLORE</h3>
+
+            <a href="../../index.html#home">Home</a>
+            <a href="../../index.html#benefits">About</a>
+            <a href="../../index.html#works">How it works</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>CONNECT</h3>
+
+            <a href="../../index.html#join">Contact us</a>
+
+            <a href="mailto:hello@startupsakhi.com">
+                hello@startupsakhi.com
+            </a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>FOLLOW ALONG</h3>
+
+            <a href="#contact">Instagram</a>
+            <a href="#contact">LinkedIn</a>
+            <a href="#contact">Pinterest</a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-note">
+        © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+        Made for small businesses with big dreams
+    </div>
+
+</footer>
+
+
+        <!-- ADMIN PANEL -->
+
+        <div class="footer-column">
+
+            <h4>Admin Panel</h4>
+
+            <a href="admin_dashboard.html">Dashboard</a>
+
+            <a href="manage_sellers.html">Manage Sellers</a>
+
+            <a href="manage_customers.html">Manage Customers</a>
+
+            <a href="manage_businesses.html">Businesses</a>
+
+        </div>
+
+
+
+        <!-- MANAGEMENT -->
+
+        <div class="footer-column">
+
+            <h4>Management</h4>
+
+            <a href="manage_products.html">Products</a>
+
+            <a href="manage_orders.html">Orders</a>
+
+            <a href="categories.html">Categories</a>
+
+            <a href="reviews.html">Reviews</a>
+
+        </div>
+
+
+
+        <!-- SUPPORT -->
+
+        <div class="footer-column">
+
+            <h4>Support</h4>
+
+            <a href="complaints.html">Complaints</a>
+
+            <a href="adminanalytics.html">Analytics</a>
+
+            <a href="admin_settings.html">Settings</a>
+
+            <a href="../../index.html">Main Website</a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- COPYRIGHT -->
+
+    <div class="footer-note">
+
+        <p>
+            © 2026 StartupSakhi. All rights reserved.
+        </p>
+
+    </div>
+
+
+</footer>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="../../js/admin_dashboard.js"></script>
+<script src="../../js/manage_products.js"></script>
+
+
+</body>
+</html>

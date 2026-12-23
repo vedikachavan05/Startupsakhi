@@ -1,0 +1,176 @@
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #f3e6ed;
+}
+
+.site-header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 10px 6%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.site-logo img {
+  height: 70px;
+  width: auto;
+  display: block;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin: 0 auto;
+}
+
+.site-nav a {
+  position: relative;
+  padding: 8px 0;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #49283a;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #d4789f;
+  transition: width 0.25s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: #d4789f;
+}
+
+.site-nav a:hover::after,
+.site-nav a.active::after {
+  width: 100%;
+}
+
+.site-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.cart-link,
+.user-link {
+  position: relative;
+  font-size: 20px;
+  color: #49283a;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.cart-link:hover,
+.user-link:hover {
+  color: #d4789f;
+}
+
+.cart-count {
+  position: absolute;
+  top: -9px;
+  right: -11px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d4789f;
+  color: #ffffff;
+  border-radius: 50%;
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.site-login-btn {
+  padding: 11px 30px;
+  border: 1px solid #d4789f;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #d4789f;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.site-login-btn:hover {
+  background: #d4789f;
+  color: #ffffff;
+}
+
+.site-menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  color: #49283a;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+
+  .site-header-inner {
+    flex-wrap: wrap;
+    padding: 8px 5%;
+    gap: 10px;
+  }
+
+  .site-logo img {
+    height: 52px;
+  }
+
+  .site-logo        { order: 1; }
+  .site-actions     { order: 2; margin-left: auto; gap: 16px; }
+  .site-menu-toggle { order: 3; display: block; }
+
+  .site-login-btn {
+    padding: 8px 18px;
+    font-size: 14px;
+  }
+
+  .site-nav {
+    order: 4;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+    margin: 0;
+    padding-bottom: 10px;
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .site-nav a {
+    width: 100%;
+    padding: 10px 0;
+  }
+}

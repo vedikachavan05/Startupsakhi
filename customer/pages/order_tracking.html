@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Your Order | StartupSakhi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../../css/customer_pages.css">
+  <link rel="stylesheet" href="../../css/customer_header.css">
+  <link rel="stylesheet" href="../../css/order_tracking.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="site-logo">
+        <img src="../../assets/customer_home/logo/arcticons_lotus.png" alt="StartupSakhi Logo">
+      </a>
+
+      <button class="site-menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <nav class="site-nav" id="siteNav">
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="my_orders.html">My Orders</a>
+      </nav>
+
+      <div class="site-actions">
+        <a href="cart.html" class="cart-link" aria-label="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a href="login.html" class="user-link" aria-label="Account">
+          <i class="far fa-user"></i>
+        </a>
+        <a href="login.html" class="site-login-btn">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="tracking-page">
+
+    <section class="tracking-hero">
+      <span class="tracking-eyebrow">YOUR ORDER JOURNEY</span>
+      <h1>Track Your Order</h1>
+      <p>Every handmade creation deserves a special journey. Follow your order's progress here.</p>
+    </section>
+
+    <section class="tracking-container" id="trackingContent">
+
+      <div class="tracking-heading">
+        <div>
+          <h2>Order Details</h2>
+          <p>Here is the latest information about your purchase.</p>
+        </div>
+        <span class="tracking-status" id="currentOrderStatus">Order Placed</span>
+      </div>
+
+      <div class="tracking-order-meta">
+        <div>
+          <span>Order ID</span>
+          <strong id="trackingOrderId">--</strong>
+        </div>
+        <div>
+          <span>Order Date</span>
+          <strong id="trackingOrderDate">--</strong>
+        </div>
+      </div>
+
+      <!-- ORDER TIMELINE -->
+      <div class="tracking-card">
+        <h3>Order Status</h3>
+        <p class="tracking-subtitle">Track each step of your order's journey.</p>
+
+        <div class="tracking-timeline" id="trackingTimeline">
+
+          <div class="timeline-step" data-status="Order Placed">
+            <div class="timeline-icon">
+              <i class="fas fa-clipboard-check"></i>
+            </div>
+            <div class="timeline-content">
+              <h4>Order Placed</h4>
+              <p>Your order has been successfully placed.</p>
+            </div>
+          </div>
+
+          <div class="timeline-step" data-status="Order Confirmed">
+            <div class="timeline-icon">
+              <i class="fas fa-check"></i>
+            </div>
+            <div class="timeline-content">
+              <h4>Order Confirmed</h4>
+              <p>Your order has been confirmed by the seller.</p>
+            </div>
+          </div>
+
+          <div class="timeline-step" data-status="Preparing Your Order">
+            <div class="timeline-icon">
+              <i class="fas fa-box-open"></i>
+            </div>
+            <div class="timeline-content">
+              <h4>Preparing Your Order</h4>
+              <p>Your products are being prepared for dispatch.</p>
+            </div>
+          </div>
+
+          <div class="timeline-step" data-status="Shipped">
+            <div class="timeline-icon">
+              <i class="fas fa-truck"></i>
+            </div>
+            <div class="timeline-content">
+              <h4>Shipped</h4>
+              <p>Your package has been handed over for delivery.</p>
+            </div>
+          </div>
+
+          <div class="timeline-step" data-status="Out for Delivery">
+            <div class="timeline-icon">
+              <i class="fas fa-shipping-fast"></i>
+            </div>
+            <div class="timeline-content">
+              <h4>Out for Delivery</h4>
+              <p>Your package is on its way to your address.</p>
+            </div>
+          </div>
+
+          <div class="timeline-step" data-status="Delivered">
+            <div class="timeline-icon">
+              <i class="fas fa-house-user"></i>
+            </div>
+            <div class="timeline-content">
+              <h4>Delivered</h4>
+              <p>Your order has been delivered successfully.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="tracking-card">
+        <h3>Items in Your Order</h3>
+        <div id="trackingProducts" class="tracking-products"></div>
+      </div>
+
+      <!-- DELIVERY DETAILS -->
+      <div class="tracking-card">
+        <h3>Delivery Information</h3>
+
+        <div class="tracking-delivery-info">
+          <div>
+            <span><i class="fas fa-user"></i> Customer</span>
+            <strong id="trackingCustomer">--</strong>
+          </div>
+
+          <div>
+            <span><i class="fas fa-phone"></i> Phone Number</span>
+            <strong id="trackingPhone">--</strong>
+          </div>
+
+          <div class="full-width">
+            <span><i class="fas fa-location-dot"></i> Delivery Address</span>
+            <strong id="trackingAddress">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="tracking-actions">
+        <a href="my_orders.html" class="tracking-btn secondary-btn">
+          <i class="fas fa-arrow-left"></i> My Orders
+        </a>
+        <a href="index.html" class="tracking-btn primary-btn">
+          Continue Shopping
+        </a>
+      </div>
+
+    </section>
+
+    <!-- EMPTY STATE -->
+    <section class="tracking-empty" id="trackingEmpty" style="display:none;">
+      <div class="empty-icon">
+        <i class="fas fa-box-open"></i>
+      </div>
+      <h2>No Order Found</h2>
+      <p>We couldn't find an order to track. Place an order or visit your order history.</p>
+      <a href="my_orders.html" class="tracking-btn primary-btn">View My Orders</a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>StartupSakhi</h3>
+          <p>Supporting women entrepreneurs, one handmade creation at a time.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>SHOP</h4>
+          <a href="categories.html">Categories</a>
+          <a href="wishlist.html">Wishlist</a>
+          <a href="my_orders.html">My Orders</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>ACCOUNT</h4>
+          <a href="login.html">Login</a>
+          <a href="register.html">Create Account</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>SUPPORT</h4>
+          <a href="#">Help Centre</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+
+      <p class="footer-note">© 2026 StartupSakhi. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/customer_common.js"></script>
+  <script src="../../js/order_tracking.js"></script>
+
+</body>
+</html>

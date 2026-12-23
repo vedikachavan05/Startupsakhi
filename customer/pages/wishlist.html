@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Wishlist | StartupSakhi</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../../css/customer_pages.css">
+    <link rel="stylesheet" href="../../css/customer_header.css">
+
+    <!-- Wishlist CSS -->
+    <link rel="stylesheet" href="../../css/wishlist.css">
+</head>
+
+<body class="wishlist-page">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header">
+        <div class="site-header-inner">
+
+            <a href="index.html" class="site-logo">
+                <img src="../../assets/customer_home/logo/arcticons_lotus.png"
+                     alt="StartupSakhi Logo">
+            </a>
+
+            <button class="site-menu-toggle" id="menuToggle"
+                    aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="site-nav" id="siteNav">
+                <a href="index.html">Home</a>
+                <a href="categories.html">Categories</a>
+                <a href="wishlist.html" class="active">Wishlist</a>
+                <a href="my_orders.html">My Orders</a>
+            </nav>
+
+            <div class="site-actions">
+
+                <a href="cart.html" class="cart-link" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+                <a href="login.html" class="user-link" aria-label="Account">
+                    <i class="far fa-user"></i>
+                </a>
+
+                <a href="login.html" class="site-login-btn">Login</a>
+
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="wishlist-hero">
+        <div class="container wishlist-hero-inner">
+
+            <div>
+                <span class="wishlist-eyebrow">
+                    <i class="fas fa-heart"></i>
+                    YOUR PERSONAL COLLECTION
+                </span>
+
+                <h1>My Wishlist</h1>
+
+                <p>
+                    Keep the things you love close to your heart.
+                    Your favourite handmade finds, all in one place.
+                </p>
+            </div>
+
+            <div class="wishlist-hero-icon">
+                <i class="far fa-heart"></i>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= WISHLIST CONTENT ================= -->
+
+    <main class="container wishlist-main">
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span>My Wishlist</span>
+        </nav>
+
+
+        <!-- Wishlist Heading -->
+        <section class="wishlist-section">
+
+            <div class="wishlist-head">
+
+                <div>
+                    <span class="wishlist-section-tag">
+                        YOUR FAVOURITES
+                    </span>
+
+                    <h2 class="section-title">
+                        Your Saved Products
+                    </h2>
+
+                    <p id="wishlistCount">
+                        0 items saved for later
+                    </p>
+                </div>
+
+                <button class="clear-wishlist-btn"
+                        id="clearWishlist"
+                        type="button"
+                        hidden>
+                    <i class="far fa-trash-alt"></i>
+                    Clear Wishlist
+                </button>
+
+            </div>
+
+
+            <!-- Empty Wishlist -->
+            <div class="empty-state" id="emptyState">
+
+                <div class="empty-heart">
+                    <i class="far fa-heart"></i>
+                </div>
+
+                <h3>Your wishlist is waiting!</h3>
+
+                <p>
+                    You haven't saved any products yet.
+                    Explore our beautiful collection and tap the heart
+                    on products you love.
+                </p>
+
+                <a href="product.html" class="wishlist-explore-btn">
+                    Start Exploring
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- Saved Products -->
+            <div class="wishlist-grid" id="wishlistGrid" hidden>
+                <!-- Products will be loaded through wishlist.js -->
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+                    <h3>StartupSakhi</h3>
+                    <p>
+                        Supporting women entrepreneurs,
+                        one handmade creation at a time.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>SHOP</h4>
+                    <a href="categories.html">Categories</a>
+                    <a href="product.html">Products</a>
+                    <a href="wishlist.html">Wishlist</a>
+                    <a href="my_orders.html">My Orders</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>ACCOUNT</h4>
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Create Account</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>SUPPORT</h4>
+                    <a href="#">Help Centre</a>
+                    <a href="#">Contact Us</a>
+                </div>
+
+            </div>
+
+            <p class="footer-note">
+                © 2026 StartupSakhi. All rights reserved.
+            </p>
+
+        </div>
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="../../js/customer_common.js"></script>
+    <script src="../../js/wishlist.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Categories | StartupSakhi</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../css/customer_pages.css">
+    <link rel="stylesheet" href="../../css/customer_header.css">
+    <link rel="stylesheet" href="../../css/categories.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="site-header-inner">
+
+            <a href="index.html" class="site-logo">
+                <img src="../../assets/customer_home/logo/arcticons_lotus.png" alt="StartupSakhi Logo">
+            </a>
+
+            <button class="site-menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="site-nav" id="siteNav">
+                <a href="index.html">Home</a>
+                <a href="categories.html" class="active">Categories</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="my_orders.html">My Orders</a>
+            </nav>
+
+            <div class="site-actions">
+                <a href="cart.html" class="cart-link" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+                <a href="login.html" class="user-link" aria-label="Account">
+                    <i class="far fa-user"></i>
+                </a>
+
+                <a href="login.html" class="site-login-btn">Login</a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="categories-hero">
+        <div class="container">
+
+            <span class="hero-tag">WELCOME TO STARTUPSAKHI</span>
+
+            <h1>Explore Our Collection</h1>
+
+            <p>
+                Discover beautiful handmade creations and support women entrepreneurs.
+            </p>
+
+            <!-- PINK EXPLORE CATEGORIES BUTTON -->
+            <a href="#categoriesSection"
+               class="explore-btn"
+               style="
+                   display: inline-flex;
+                   align-items: center;
+                   justify-content: center;
+                   gap: 12px;
+                   padding: 15px 34px;
+                   background: #a45b75 !important;
+                   color: #ffffff !important;
+                   border: 2px solid #a45b75 !important;
+                   border-radius: 35px;
+                   font-family: 'Poppins', sans-serif;
+                   font-size: 14px;
+                   font-weight: 600;
+                   text-decoration: none !important;
+                   cursor: pointer;
+                   opacity: 1;
+                   visibility: visible;
+               ">
+
+                Explore Categories
+
+                <i class="fas fa-arrow-right" style="color: #ffffff;"></i>
+
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container categories-main">
+
+        <!-- CATEGORY SECTION -->
+        <section class="categories-section" id="categoriesSection">
+
+            <div class="section-heading">
+                <span>FIND SOMETHING SPECIAL</span>
+
+                <h2>Explore Our Categories</h2>
+
+                <p>
+                    From traditional jewellery to handmade home decor,
+                    discover something made with love.
+                </p>
+            </div>
+
+            <!-- Categories are dynamically loaded by categories.js -->
+            <div class="category-grid" id="categoryGrid"></div>
+
+        </section>
+
+
+        <!-- CATEGORY PRODUCTS SECTION -->
+        <section class="category-products-section" id="categoryProductsSection">
+
+            <div class="products-heading">
+                <div>
+                    <span>HANDPICKED FOR YOU</span>
+
+                    <h2 id="selectedCategoryTitle">All Products</h2>
+
+                    <p id="selectedCategoryCount">
+                        Explore our handmade collection.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Products are dynamically loaded by categories.js -->
+            <div class="products-grid" id="categoryProductsGrid"></div>
+
+            <div class="view-all-wrapper">
+                <button id="showAllCategories" class="view-all-btn">
+                    View All Products
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+                    <h2>StartupSakhi</h2>
+
+                    <p>
+                        Empowering women entrepreneurs by bringing
+                        their beautiful creations to the world.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+
+                    <a href="index.html">Home</a>
+                    <a href="categories.html">Categories</a>
+                    <a href="wishlist.html">Wishlist</a>
+                    <a href="cart.html">Cart</a>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Customer Support</h3>
+
+                    <a href="my_orders.html">My Orders</a>
+                    <a href="login.html">My Account</a>
+                    <a href="register.html">Register</a>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Get in Touch</h3>
+
+                    <p>We would love to hear from you!</p>
+
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
+                        <a href="#" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" aria-label="Pinterest">
+                            <i class="fab fa-pinterest-p"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-note">
+                <p>
+                    &copy; 2026 StartupSakhi. All Rights Reserved.
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="../../js/customer_common.js"></script>
+    <script src="../../js/categories.js"></script>
+
+</body>
+</html>

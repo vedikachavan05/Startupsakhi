@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StartupSakhi — Shopping Cart</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="../../css/customer_pages.css">
+  <link rel="stylesheet" href="../../css/customer_header.css">
+  <link rel="stylesheet" href="../../css/cart.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="site-header-inner">
+
+      <a href="index.html" class="site-logo">
+        <img src="../../assets/customer_home/logo/arcticons_lotus.png" alt="StartupSakhi Logo">
+      </a>
+
+      <button class="site-menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <nav class="site-nav" id="siteNav">
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="my_orders.html">My Orders</a>
+      </nav>
+
+      <div class="site-actions">
+        <a href="cart.html" class="cart-link" aria-label="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a href="login.html" class="user-link" aria-label="Account">
+          <i class="far fa-user"></i>
+        </a>
+        <a href="login.html" class="site-login-btn">Login</a>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container hero-row">
+      <div>
+        <span class="eyebrow">A little something for you</span>
+        <h1>My Shopping Cart</h1>
+        <p>Your favourite finds are just a step away.</p>
+      </div>
+      <i class="fas fa-bag-shopping hero-heart"></i>
+    </div>
+  </section>
+
+
+  <!-- CART -->
+  <main class="container cart-page">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span>/</span>Shopping Cart
+    </nav>
+
+    <div class="cart-head">
+      <div>
+        <h2 class="section-title">Your Cart</h2>
+        <p><span id="cartItemCount">0</span> items in your cart</p>
+      </div>
+
+      <button type="button" class="clear-cart" id="clearCartBtn">
+        <i class="far fa-trash-can"></i> Clear cart
+      </button>
+    </div>
+
+    <div class="cart-layout">
+
+      <div class="cart-main">
+
+        <div class="cart-list-head">
+          <span>Product</span>
+          <span>Price</span>
+          <span>Quantity</span>
+          <span>Total</span>
+        </div>
+
+        <!-- Filled by js/cart.js -->
+        <div id="cartItems"></div>
+
+        <!-- Shown by js/cart.js when the cart is empty -->
+        <div class="empty-state" id="emptyCart">
+          <i class="fas fa-bag-shopping"></i>
+          <h3>Your cart is empty</h3>
+          <p>Looks like you haven't added anything yet. Let's find something you'll love.</p>
+          <a href="categories.html" class="btn btn-pink">
+            Start Shopping <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <a href="categories.html" class="continue-link">
+          <i class="fas fa-arrow-left"></i> Continue shopping
+        </a>
+
+      </div>
+
+      <aside class="summary-card" id="orderSummary">
+        <h3>Order Summary</h3>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotal">₹0</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span id="deliveryCharge">₹0</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Discount</span>
+          <span id="discount">₹0</span>
+        </div>
+
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="grandTotal">₹0</span>
+        </div>
+
+        <a href="checkout.html" class="btn btn-pink checkout-btn" id="checkoutBtn">
+          Proceed to Checkout <i class="fas fa-arrow-right"></i>
+        </a>
+
+        <div class="trust-list">
+          <span><i class="fas fa-lock"></i>Secure checkout</span>
+          <span><i class="fas fa-hands"></i>Handmade by small businesses</span>
+          <span><i class="fas fa-rotate-left"></i>Easy returns</span>
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>StartupSakhi</h3>
+          <p>Supporting women entrepreneurs, one handmade creation at a time.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>SHOP</h4>
+          <a href="categories.html">Categories</a>
+          <a href="wishlist.html">Wishlist</a>
+          <a href="my_orders.html">My Orders</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>ACCOUNT</h4>
+          <a href="login.html">Login</a>
+          <a href="customer_register.html">Create Account</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>SUPPORT</h4>
+          <a href="#">Help Centre</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+
+      <p class="footer-note">© 2026 StartupSakhi. All rights reserved.</p>
+
+    </div>
+  </footer>
+
+  <script src="../../js/customer-common.js"></script>
+  <script src="../../js/cart.js"></script>
+</body>
+</html>

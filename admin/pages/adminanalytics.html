@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics | StartupSakhi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/categoryselection.css">
+    <link rel="stylesheet" href="../../css/admin_dashboard.css">
+    <link rel="stylesheet" href="../../css/adminanalytics.css">
+</head>
+
+<body>
+
+    <img src="../../assets/category_selection_seller/decorator_items/flower1.png"
+         class="side-decor side-decor-left" alt="">
+
+    <img src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+         class="side-decor side-decor-right" alt="">
+
+    <!-- HEADER -->
+    <header class="top-header">
+        <div class="header-inner">
+            <a href="../../index.html" class="brand-logo">
+                <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+                     alt="StartupSakhi Logo" class="logo-img">
+                <span class="brand-name">StartupSakhi</span>
+            </a>
+
+            <div class="header-actions">
+                <button class="mobile-menu-btn" id="menuToggle"
+                        aria-label="Toggle navigation" type="button">☰</button>
+
+                <button class="notification-btn" aria-label="Notifications">
+                    ♧ <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile-menu">
+                    <div class="profile-avatar">A</div>
+                    <div class="profile-details">
+                        <span class="profile-name">Admin Name</span>
+                        <span class="profile-role">Administrator</span>
+                    </div>
+                    <span class="profile-arrow">⌄</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ADMIN LAYOUT -->
+    <main class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="sidebar-heading">ADMIN WORKSPACE</div>
+
+            <nav class="admin-nav">
+
+                <a href="admin_dashboard.html" class="admin-nav-item">
+                    <span class="nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <button class="admin-nav-item admin-nav-parent"
+                        id="usersMenuToggle" aria-expanded="false" type="button">
+                    <span class="nav-icon">♙</span>
+                    <span>Manage Users</span>
+                    <span class="nav-arrow">⌄</span>
+                </button>
+
+                <div class="admin-submenu" id="usersSubmenu">
+                    <a href="manage_sellers.html" class="admin-sub-item">Manage Sellers</a>
+                    <a href="manage_customers.html" class="admin-sub-item">Manage Customers</a>
+                </div>
+
+                <a href="manage_businesses.html" class="admin-nav-item">
+                    <span class="nav-icon">▣</span>
+                    <span>Businesses</span>
+                </a>
+
+                <a href="manage_products.html" class="admin-nav-item">
+                    <span class="nav-icon">◇</span>
+                    <span>Products</span>
+                </a>
+
+                <a href="manage_orders.html" class="admin-nav-item">
+                    <span class="nav-icon">▤</span>
+                    <span>Orders</span>
+                </a>
+
+                <a href="manage_categories.html" class="admin-nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>Categories</span>
+                </a>
+
+                <a href="manage_reviews.html" class="admin-nav-item">
+                    <span class="nav-icon">☆</span>
+                    <span>Reviews</span>
+                </a>
+
+                <a href="manage_complaints.html" class="admin-nav-item">
+                    <span class="nav-icon">⚑</span>
+                    <span>Complaints</span>
+                </a>
+
+                <div class="nav-divider"></div>
+
+                <div class="sidebar-heading">PLATFORM</div>
+
+                <a href="analytics.html" class="admin-nav-item active">
+                    <span class="nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="admin_settings.html" class="admin-nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+            
+      <!-- SIDEBAR SUPPORT -->
+      <div class="admin-sidebar-support">
+
+        <div class="admin-support-flower">✿</div>
+
+        <h3>Need assistance?</h3>
+
+        <p>
+          We're here to help you manage your platform smoothly.
+        </p>
+
+        <a href="mailto:hello@startupsakhi.com">
+          Contact Support →
+        </a>
+
+      </div>
+           <!-- LOGOUT -->
+      <a href="../../index.html" class="admin-logout">
+        <span>↪</span>
+        Log Out
+      </a>
+        </aside>
+
+        <!-- ANALYTICS CONTENT -->
+        <section class="admin-content">
+
+            <div class="analytics-page">
+
+                <div class="analytics-heading">
+                    <div>
+                        <p class="analytics-eyebrow">PLATFORM INSIGHTS</p>
+                        <h1>Analytics & Reports</h1>
+                        <p>Track platform growth, business performance and customer activity.</p>
+                    </div>
+
+                    <button class="analytics-export-btn" id="exportReportBtn">
+                        ↓ Export Report
+                    </button>
+                </div>
+
+                <!-- DATE FILTER -->
+                <div class="analytics-filter-panel">
+                    <div>
+                        <label for="analyticsPeriod">Report Period</label>
+                        <select id="analyticsPeriod">
+                            <option value="all">All Time</option>
+                            <option value="month">This Month</option>
+                            <option value="week">This Week</option>
+                        </select>
+                    </div>
+
+                    <p id="analyticsUpdated">Showing platform overview</p>
+                </div>
+
+                <!-- OVERVIEW CARDS -->
+                <div class="analytics-stats-grid">
+
+                    <div class="analytics-stat-card">
+                        <div class="analytics-stat-top">
+                            <span>Total Revenue</span>
+                            <span class="analytics-stat-icon">₹</span>
+                        </div>
+                        <h2 id="totalRevenue">₹0</h2>
+                        <p>Revenue from recorded orders</p>
+                    </div>
+
+                    <div class="analytics-stat-card">
+                        <div class="analytics-stat-top">
+                            <span>Total Orders</span>
+                            <span class="analytics-stat-icon">▤</span>
+                        </div>
+                        <h2 id="totalOrders">0</h2>
+                        <p>Orders received on the platform</p>
+                    </div>
+
+                    <div class="analytics-stat-card">
+                        <div class="analytics-stat-top">
+                            <span>Total Customers</span>
+                            <span class="analytics-stat-icon">♙</span>
+                        </div>
+                        <h2 id="totalCustomers">0</h2>
+                        <p>Registered customers</p>
+                    </div>
+
+                    <div class="analytics-stat-card">
+                        <div class="analytics-stat-top">
+                            <span>Total Businesses</span>
+                            <span class="analytics-stat-icon">▣</span>
+                        </div>
+                        <h2 id="totalBusinesses">0</h2>
+                        <p>Registered businesses</p>
+                    </div>
+
+                </div>
+
+                <!-- CHARTS -->
+                <div class="analytics-charts-grid">
+
+                    <div class="analytics-panel revenue-panel">
+                        <div class="analytics-panel-heading">
+                            <div>
+                                <h2>Revenue Overview</h2>
+                                <p>Monthly revenue performance</p>
+                            </div>
+                            <span class="panel-label">Revenue</span>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="analytics-panel orders-panel">
+                        <div class="analytics-panel-heading">
+                            <div>
+                                <h2>Order Statistics</h2>
+                                <p>Distribution of order statuses</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="ordersChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- LOWER SECTION -->
+                <div class="analytics-bottom-grid">
+
+                    <div class="analytics-panel">
+                        <div class="analytics-panel-heading">
+                            <div>
+                                <h2>Business Performance</h2>
+                                <p>Top businesses by recorded revenue</p>
+                            </div>
+                        </div>
+
+                        <div class="analytics-table-wrapper">
+                            <table class="analytics-table">
+                                <thead>
+                                    <tr>
+                                        <th>Business</th>
+                                        <th>Orders</th>
+                                        <th>Revenue</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="businessPerformanceBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="analytics-panel">
+                        <div class="analytics-panel-heading">
+                            <div>
+                                <h2>Platform Summary</h2>
+                                <p>Current platform activity</p>
+                            </div>
+                        </div>
+
+                        <div class="analytics-summary-list">
+
+                            <div class="analytics-summary-item">
+                                <span>Approved Products</span>
+                                <strong id="approvedProducts">0</strong>
+                            </div>
+
+                            <div class="analytics-summary-item">
+                                <span>Pending Products</span>
+                                <strong id="pendingProducts">0</strong>
+                            </div>
+
+                            <div class="analytics-summary-item">
+                                <span>Approved Businesses</span>
+                                <strong id="approvedBusinesses">0</strong>
+                            </div>
+
+                            <div class="analytics-summary-item">
+                                <span>Pending Businesses</span>
+                                <strong id="pendingBusinesses">0</strong>
+                            </div>
+
+                            <div class="analytics-summary-item">
+                                <span>Resolved Complaints</span>
+                                <strong id="resolvedComplaints">0</strong>
+                            </div>
+
+                            <div class="analytics-summary-item">
+                                <span>Pending Complaints</span>
+                                <strong id="pendingComplaints">0</strong>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <p class="analytics-note">
+                    Note: Analytics currently uses sample data for demonstration.
+                    Connect your database to display actual platform statistics.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="site-footer">
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <div class="footer-brand-row">
+                    <h2>StartupSakhi</h2>
+                </div>
+                <p>A little support for big dreams.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>EXPLORE</h3>
+                <a href="../../index.html#home">Home</a>
+                <a href="../../index.html#benefits">About</a>
+                <a href="../../index.html#works">How it works</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>CONNECT</h3>
+                <a href="../../index.html#join">Contact us</a>
+                <a href="mailto:hello@startupsakhi.com">hello@startupsakhi.com</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>FOLLOW ALONG</h3>
+                <a href="#contact">Instagram</a>
+                <a href="#contact">LinkedIn</a>
+                <a href="#contact">Pinterest</a>
+            </div>
+
+        </div>
+
+        <div class="footer-note">
+            © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+            Made for small businesses with big dreams
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../../js/admin_dashboard.js"></script>
+    <script src="../../js/adminanalytics.js"></script>
+
+</body>
+</html>

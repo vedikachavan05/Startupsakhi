@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Businesses | StartupSakhi Admin</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- COMMON CSS -->
+    <link rel="stylesheet" href="../../css/categoryselection.css">
+    <link rel="stylesheet" href="../../css/admin_dashboard.css">
+
+    <!-- PAGE CSS -->
+    <link rel="stylesheet" href="../../css/manage_businesses.css">
+</head>
+
+<body>
+
+<!-- =====================================================
+     ADMIN HEADER
+===================================================== -->
+
+<header class="top-header">
+
+    <div class="header-inner">
+
+        <a href="admin_dashboard.html" class="brand-logo">
+            <img
+                src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+                alt="StartupSakhi Logo"
+                class="logo-img"
+            >
+
+            <span class="brand-name">StartupSakhi</span>
+        </a>
+
+        <div class="header-actions">
+
+            <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <button class="notification-btn" aria-label="Notifications">
+                <span class="notification-dot"></span>
+                <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <div class="profile-menu">
+
+                <div class="profile-avatar">A</div>
+
+                <div class="profile-details">
+                    <span class="profile-name">Admin</span>
+                    <span class="profile-role">Administrator</span>
+                </div>
+
+                <span class="profile-arrow">⌄</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     ADMIN LAYOUT
+===================================================== -->
+
+<div class="admin-layout">
+
+
+        <!-- COMMON SIDEBAR -->
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="sidebar-heading">ADMIN WORKSPACE</div>
+
+            <nav class="admin-nav">
+
+                <a href="admin_dashboard.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="admin-nav-group open" id="usersGroup">
+
+                    <button class="admin-nav-item admin-nav-parent"
+                            id="usersMenuToggle" type="button"
+                            aria-expanded="true">
+
+                        <span class="admin-nav-icon">♙</span>
+                        <span>Manage Users</span>
+                        <span class="admin-submenu-arrow">⌄</span>
+
+                    </button>
+
+                    <div class="admin-submenu" id="usersSubmenu">
+
+                        <a href="manage_sellers.html"
+                           class="admin-submenu-item active">Manage Sellers</a>
+
+                        <a href="manage_customer.html"
+                           class="admin-submenu-item">Manage Customers</a>
+
+                    </div>
+                </div>
+
+                <a href="manage_businesses.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌑</span>
+                    <span>Businesses</span>
+                </a>
+
+                <a href="manage_products.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">♧</span>
+                    <span>Products</span>
+                </a>
+
+                <a href="manage_orders.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▤</span>
+                    <span>Orders</span>
+                </a>
+
+                <a href="manage_categories.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▦</span>
+                    <span>Categories</span>
+                </a>
+
+                <a href="manage_reviews.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☆</span>
+                    <span>Reviews</span>
+                </a>
+
+                <a href="manage_complaints.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☏</span>
+                    <span>Complaints</span>
+                </a>
+
+                <div class="admin-sidebar-divider"></div>
+
+                <div class="sidebar-heading">PLATFORM</div>
+
+                <a href="adminanalytics.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="admin_settings.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-support">
+                <div class="admin-support-flower">✿</div>
+                <h3>Need assistance?</h3>
+                <p>We're here to help you manage your platform smoothly.</p>
+                <a href="mailto:hello@startupsakhi.com">Contact Support →</a>
+            </div>
+
+             <!-- LOGOUT -->
+      <a href="../../index.html" class="admin-logout">
+        <span>↪</span>
+        Log Out
+      </a>
+        </aside>
+
+
+    <!-- =====================================================
+         MAIN BUSINESS CONTENT
+    ====================================================== -->
+
+    <main class="admin-content">
+
+        <section class="business-page">
+
+
+            <!-- PAGE HEADING -->
+
+            <div class="business-heading">
+
+                <div>
+
+                    <p class="business-eyebrow">
+                        ADMINISTRATION
+                    </p>
+
+                    <h1>Manage Businesses</h1>
+
+                    <p>
+                        Review businesses, compliance, earnings and registrations.
+                    </p>
+
+                </div>
+
+                <span class="business-date">
+                    Business Management
+                </span>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <div class="business-stats">
+
+
+                <div class="business-stat-card">
+
+                    <span>Total Businesses</span>
+
+                    <h2 id="totalBusinesses">4</h2>
+
+                    <small>Registered on platform</small>
+
+                </div>
+
+
+                <div class="business-stat-card">
+
+                    <span>Pending Approvals</span>
+
+                    <h2 id="pendingBusinesses">2</h2>
+
+                    <small>Awaiting admin review</small>
+
+                </div>
+
+
+                <div class="business-stat-card">
+
+                    <span>Approved Businesses</span>
+
+                    <h2 id="approvedBusinesses">2</h2>
+
+                    <small>Approved businesses</small>
+
+                </div>
+
+
+                <div class="business-stat-card">
+
+                    <span>Total Platform Earnings</span>
+
+                    <h2 id="totalBusinessEarnings">₹2,40,000</h2>
+
+                    <small>Combined demo earnings</small>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 REGISTERED BUSINESSES
+            ================================================== -->
+
+            <section class="business-panel">
+
+
+                <div class="business-panel-header">
+
+                    <div>
+
+                        <h2>Registered Businesses</h2>
+
+                        <p>
+                            Review applications and monitor business compliance.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SEARCH AND FILTER -->
+
+                <div class="business-toolbar">
+
+
+                    <div class="business-search">
+
+                        <input
+                            type="search"
+                            id="businessSearch"
+                            placeholder="Search business or owner..."
+                        >
+
+                    </div>
+
+
+                    <select id="businessStatusFilter">
+
+                        <option value="all">
+                            All Businesses
+                        </option>
+
+                        <option value="pending">
+                            Pending
+                        </option>
+
+                        <option value="approved">
+                            Approved
+                        </option>
+
+                        <option value="rejected">
+                            Rejected
+                        </option>
+
+                    </select>
+
+
+                </div>
+
+
+
+                <!-- BUSINESS TABLE -->
+
+                <div class="business-table-wrapper">
+
+                    <table class="business-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Business</th>
+                                <th>Owner</th>
+                                <th>Category</th>
+                                <th>FSSAI</th>
+                                <th>GST</th>
+                                <th>Annual Turnover</th>
+                                <th>Earnings</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="businessTableBody">
+
+
+                            <!-- BUSINESS 1 -->
+
+                            <tr
+                                data-status="pending"
+                                data-name="Sakhi Foods"
+                                data-owner="Meera Sharma"
+                                data-category="Food"
+                                data-location="Pune"
+                                data-food="true"
+                                data-fssai="Registered"
+                                data-gst="Registered"
+                                data-turnover="1200000"
+                                data-earnings="45000"
+                                data-monthly-earnings="8000"
+                                data-orders="120"
+                                data-fssai-number="FSSAI-DEMO-001"
+                                data-gst-number="GST-DEMO-001"
+                                data-email="meera@example.com"
+                                data-phone="9876543210"
+                                data-threshold="FSSAI registration: up to ₹1.5 crore"
+                                data-threshold-status="Below threshold"
+                            >
+
+                                <td>
+                                    <strong class="business-name">
+                                        Sakhi Foods
+                                    </strong>
+                                </td>
+
+                                <td>Meera Sharma</td>
+
+                                <td>Food</td>
+
+                                <td>
+                                    <span class="compliance-status registered">
+                                        Registered
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="compliance-status registered">
+                                        Registered
+                                    </span>
+                                </td>
+
+                                <td>₹12,00,000</td>
+
+                                <td>
+                                    <span class="business-earnings">
+                                        ₹45,000
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="business-status pending">
+                                        Pending
+                                    </span>
+                                </td>
+
+                                <td class="business-actions"></td>
+
+                            </tr>
+
+
+
+                            <!-- BUSINESS 2 -->
+
+                            <tr
+                                data-status="pending"
+                                data-name="Crafts by Riya"
+                                data-owner="Riya Patil"
+                                data-category="Handicrafts"
+                                data-location="Mumbai"
+                                data-food="false"
+                                data-fssai="Not Applicable"
+                                data-gst="Not Registered"
+                                data-turnover="800000"
+                                data-earnings="28000"
+                                data-monthly-earnings="5000"
+                                data-orders="85"
+                                data-fssai-number="Not Applicable"
+                                data-gst-number="Not Registered"
+                                data-email="riya@example.com"
+                                data-phone="9876543211"
+                                data-threshold="GST goods: generally ₹40 lakh"
+                                data-threshold-status="Below threshold"
+                            >
+
+                                <td>
+                                    <strong class="business-name">
+                                        Crafts by Riya
+                                    </strong>
+                                </td>
+
+                                <td>Riya Patil</td>
+
+                                <td>Handicrafts</td>
+
+                                <td>
+                                    <span class="compliance-status not-applicable">
+                                        N/A
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="compliance-status not-registered">
+                                        Not Registered
+                                    </span>
+                                </td>
+
+                                <td>₹8,00,000</td>
+
+                                <td>
+                                    <span class="business-earnings">
+                                        ₹28,000
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="business-status pending">
+                                        Pending
+                                    </span>
+                                </td>
+
+                                <td class="business-actions"></td>
+
+                            </tr>
+
+
+
+                            <!-- BUSINESS 3 -->
+
+                            <tr
+                                data-status="approved"
+                                data-name="Organic Basket"
+                                data-owner="Anjali Deshmukh"
+                                data-category="Food"
+                                data-location="Pune"
+                                data-food="true"
+                                data-fssai="Licensed"
+                                data-gst="Registered"
+                                data-turnover="18000000"
+                                data-earnings="95000"
+                                data-monthly-earnings="18000"
+                                data-orders="340"
+                                data-fssai-number="FSSAI-DEMO-003"
+                                data-gst-number="GST-DEMO-003"
+                                data-email="anjali@example.com"
+                                data-phone="9876543212"
+                                data-threshold="FSSAI state licence: above ₹1.5 crore to ₹50 crore"
+                                data-threshold-status="Within state licence range"
+                            >
+
+                                <td>
+                                    <strong class="business-name">
+                                        Organic Basket
+                                    </strong>
+                                </td>
+
+                                <td>Anjali Deshmukh</td>
+
+                                <td>Food</td>
+
+                                <td>
+                                    <span class="compliance-status registered">
+                                        Licensed
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="compliance-status registered">
+                                        Registered
+                                    </span>
+                                </td>
+
+                                <td>₹1,80,00,000</td>
+
+                                <td>
+                                    <span class="business-earnings">
+                                        ₹95,000
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="business-status approved">
+                                        Approved
+                                    </span>
+                                </td>
+
+                                <td class="business-actions"></td>
+
+                            </tr>
+
+
+
+                            <!-- BUSINESS 4 -->
+
+                            <tr
+                                data-status="approved"
+                                data-name="Thread Tales"
+                                data-owner="Sneha Kulkarni"
+                                data-category="Clothing"
+                                data-location="Nagpur"
+                                data-food="false"
+                                data-fssai="Not Applicable"
+                                data-gst="Registered"
+                                data-turnover="4200000"
+                                data-earnings="72000"
+                                data-monthly-earnings="12000"
+                                data-orders="260"
+                                data-fssai-number="Not Applicable"
+                                data-gst-number="GST-DEMO-004"
+                                data-email="sneha@example.com"
+                                data-phone="9876543213"
+                                data-threshold="GST goods: generally ₹40 lakh"
+                                data-threshold-status="Threshold crossed"
+                            >
+
+                                <td>
+                                    <strong class="business-name">
+                                        Thread Tales
+                                    </strong>
+                                </td>
+
+                                <td>Sneha Kulkarni</td>
+
+                                <td>Clothing</td>
+
+                                <td>
+                                    <span class="compliance-status not-applicable">
+                                        N/A
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="compliance-status registered">
+                                        Registered
+                                    </span>
+                                </td>
+
+                                <td>₹42,00,000</td>
+
+                                <td>
+                                    <span class="business-earnings">
+                                        ₹72,000
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="business-status approved">
+                                        Approved
+                                    </span>
+                                </td>
+
+                                <td class="business-actions"></td>
+
+                            </tr>
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <p
+                    id="businessEmptyMessage"
+                    class="business-empty-message"
+                    hidden
+                >
+                    No businesses found.
+                </p>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 GOVERNMENT POLICY REFERENCE
+            ================================================== -->
+
+            <section class="business-panel policy-panel">
+
+
+                <div class="business-panel-heading">
+
+                    <div>
+
+                        <h2>Government Compliance Reference</h2>
+
+                        <p>
+                            Indicative turnover thresholds for monitoring.
+                            Verify applicable exemptions and rules.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="policy-grid">
+
+
+                    <div class="policy-card">
+
+                        <h3>FSSAI Registration</h3>
+
+                        <p>Food businesses only</p>
+
+                        <strong>Up to ₹1.5 crore</strong>
+
+                    </div>
+
+
+                    <div class="policy-card">
+
+                        <h3>FSSAI State Licence</h3>
+
+                        <p>Food businesses only</p>
+
+                        <strong>
+                            Above ₹1.5 crore to ₹50 crore
+                        </strong>
+
+                    </div>
+
+
+                    <div class="policy-card">
+
+                        <h3>FSSAI Central Licence</h3>
+
+                        <p>Food businesses only</p>
+
+                        <strong>Above ₹50 crore</strong>
+
+                    </div>
+
+
+                    <div class="policy-card">
+
+                        <h3>GST – Goods</h3>
+
+                        <p>General Maharashtra threshold</p>
+
+                        <strong>₹40 lakh</strong>
+
+                    </div>
+
+
+                    <div class="policy-card">
+
+                        <h3>GST – Services</h3>
+
+                        <p>General Maharashtra threshold</p>
+
+                        <strong>₹20 lakh</strong>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- INFORMATION NOTE -->
+
+            <div class="business-note">
+
+                <h3>Important Compliance Note</h3>
+
+                <p>
+                    Platform earnings are different from annual business
+                    turnover. FSSAI applies to food businesses. GST
+                    registration requirements depend on the nature of
+                    supplies and applicable exemptions. These indicators
+                    are for administrative monitoring and do not replace
+                    official legal verification.
+                </p>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     FOOTER-->
+  <footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+
+        <div class="footer-brand-row">
+          <h2>StartupSakhi</h2>
+        </div>
+
+        <p>A little support for big dreams.</p>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>EXPLORE</h3>
+
+        <a href="../../index.html#home">Home</a>
+        <a href="../../index.html#benefits">About</a>
+        <a href="../../index.html#works">How it works</a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>CONNECT</h3>
+
+        <a href="../../index.html#join">Contact us</a>
+
+        <a href="mailto:hello@startupsakhi.com">
+          hello@startupsakhi.com
+        </a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>FOLLOW ALONG</h3>
+
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-note">
+      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+      Made for small businesses with big dreams
+    </div>
+
+  </footer>
+
+
+<!-- =====================================================
+     SCRIPTS
+===================================================== -->
+
+<script src="../../js/admin_dashboard.js"></script>
+<script src="../../js/manage_businesses.js"></script>
+
+</body>
+
+</html>

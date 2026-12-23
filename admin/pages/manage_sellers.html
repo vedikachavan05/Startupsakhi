@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Sellers | StartupSakhi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/categoryselection.css">
+    <link rel="stylesheet" href="../../css/admin_dashboard.css">
+    <link rel="stylesheet" href="../../css/manage_sellers.css">
+</head>
+
+<body>
+
+    <!-- DECORATIVE FLOWERS -->
+    <img src="../../assets/category_selection_seller/decorator_items/flower1.png"
+         alt="" aria-hidden="true" class="side-decor side-decor-left">
+
+    <img src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+         alt="" aria-hidden="true" class="side-decor side-decor-right">
+
+
+    <!-- COMMON HEADER -->
+    <header class="top-header">
+        <div class="header-inner">
+
+            <a href="../../seller/pages/index.html" class="brand-logo">
+                <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+                     alt="StartupSakhi Logo" class="logo-img">
+                <span class="brand-name">StartupSakhi</span>
+            </a>
+
+            <div class="header-actions">
+
+                <button class="mobile-menu-btn" id="menuToggle"
+                        aria-label="Toggle navigation" type="button">☰</button>
+
+                <button class="notification-btn" aria-label="Notifications">
+                    ♧
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile-menu">
+                    <div class="profile-avatar">A</div>
+                    <div class="profile-details">
+                        <span class="profile-name">Admin Name</span>
+                        <span class="profile-role">Administrator</span>
+                    </div>
+                    <span class="profile-arrow">⌄</span>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ADMIN LAYOUT -->
+    <main class="admin-layout">
+
+        <!-- COMMON SIDEBAR -->
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="sidebar-heading">ADMIN WORKSPACE</div>
+
+            <nav class="admin-nav">
+
+                <a href="admin_dashboard.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="admin-nav-group open" id="usersGroup">
+
+                    <button class="admin-nav-item admin-nav-parent"
+                            id="usersMenuToggle" type="button"
+                            aria-expanded="true">
+
+                        <span class="admin-nav-icon">♙</span>
+                        <span>Manage Users</span>
+                        <span class="admin-submenu-arrow">⌄</span>
+
+                    </button>
+
+                    <div class="admin-submenu" id="usersSubmenu">
+
+                        <a href="manage_sellers.html"
+                           class="admin-submenu-item active">Manage Sellers</a>
+
+                        <a href="manage_customer.html"
+                           class="admin-submenu-item">Manage Customers</a>
+
+                    </div>
+                </div>
+
+                <a href="manage_businesses.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌑</span>
+                    <span>Businesses</span>
+                </a>
+
+                <a href="manage_products.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">♧</span>
+                    <span>Products</span>
+                </a>
+
+                <a href="manage_orders.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▤</span>
+                    <span>Orders</span>
+                </a>
+
+                <a href="manage_categories.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▦</span>
+                    <span>Categories</span>
+                </a>
+
+                <a href="manage_reviews.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☆</span>
+                    <span>Reviews</span>
+                </a>
+
+                <a href="manage_complaints.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☏</span>
+                    <span>Complaints</span>
+                </a>
+
+                <div class="admin-sidebar-divider"></div>
+
+                <div class="sidebar-heading">PLATFORM</div>
+
+                <a href="adminanalytics.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="admin_settings.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-support">
+                <div class="admin-support-flower">✿</div>
+                <h3>Need assistance?</h3>
+                <p>We're here to help you manage your platform smoothly.</p>
+                <a href="mailto:hello@startupsakhi.com">Contact Support →</a>
+            </div>
+
+             <!-- LOGOUT -->
+      <a href="../../index.html" class="admin-logout">
+        <span>↪</span>
+        Log Out
+      </a>
+        </aside>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="admin-content seller-page">
+
+            <div class="seller-heading">
+                <div>
+                    <p class="seller-eyebrow">USER MANAGEMENT</p>
+                    <h1>Manage <span>Sellers</span></h1>
+                    <p class="seller-description">
+                        Review seller applications and manage women-led businesses
+                        joining the StartupSakhi community.
+                    </p>
+                </div>
+
+                <div class="seller-date">
+                    <span>✿</span>
+                    <div>
+                        <small>SELLER MANAGEMENT</small>
+                        <p>Applications & Accounts</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="seller-stats">
+
+                <div class="seller-stat-card">
+                    <div class="seller-stat-icon">♙</div>
+                    <div>
+                        <p>TOTAL SELLERS</p>
+                        <h3 id="totalSellers">04</h3>
+                    </div>
+                </div>
+
+                <div class="seller-stat-card">
+                    <div class="seller-stat-icon">◷</div>
+                    <div>
+                        <p>PENDING APPROVALS</p>
+                        <h3 id="pendingSellers">03</h3>
+                    </div>
+                </div>
+
+                <div class="seller-stat-card">
+                    <div class="seller-stat-icon">✓</div>
+                    <div>
+                        <p>APPROVED SELLERS</p>
+                        <h3 id="approvedSellers">01</h3>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- APPLICATIONS PANEL -->
+            <div class="admin-panel seller-panel">
+
+                <div class="seller-panel-heading">
+                    <div>
+                        <h2>Seller Applications</h2>
+                        <p>Review applications and take the appropriate action.</p>
+                    </div>
+                    <span class="seller-application-count" id="applicationCount">
+                        03 Pending
+                    </span>
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+                <div class="seller-toolbar">
+
+                    <div class="seller-search">
+                        <span>⌕</span>
+                        <input type="search" id="sellerSearch"
+                               placeholder="Search seller or business name...">
+                    </div>
+
+                    <select id="sellerStatusFilter" aria-label="Filter sellers by status">
+                        <option value="all">All Sellers</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+
+                </div>
+
+
+                <!-- SELLER TABLE -->
+                <div class="admin-table-wrapper">
+
+                    <table class="seller-table">
+
+                        <thead>
+                            <tr>
+                                <th>SELLER</th>
+                                <th>BUSINESS NAME</th>
+                                <th>EMAIL</th>
+                                <th>DATE APPLIED</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="sellerTableBody">
+
+                            <tr data-status="pending">
+                                <td>
+                                    <div class="seller-person">
+                                        <div class="seller-avatar">M</div>
+                                        <span>Meera Sharma</span>
+                                    </div>
+                                </td>
+                                <td>Crafts by Meera</td>
+                                <td>meera@example.com</td>
+                                <td>18 Dec 2026</td>
+                                <td><span class="seller-status pending">Pending</span></td>
+                                <td>
+                                    <div class="seller-actions">
+                                        <button class="seller-btn accept-btn" data-action="accept">Accept</button>
+                                        <button class="seller-btn reject-btn" data-action="reject">Reject</button>
+                                        <button class="seller-btn details-btn" data-action="details">View Details</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="seller-detail-row" hidden>
+                                <td colspan="6">
+                                    <div class="seller-detail-content">
+                                        <strong>Application details</strong>
+                                        <p>Business: Handmade crafts and decorative products.</p>
+                                        <p>Location: Pune, Maharashtra</p>
+                                        <p>Contact: meera@example.com</p>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr data-status="pending">
+                                <td>
+                                    <div class="seller-person">
+                                        <div class="seller-avatar">P</div>
+                                        <span>Priya Deshmukh</span>
+                                    </div>
+                                </td>
+                                <td>Handmade Wonders</td>
+                                <td>priya@example.com</td>
+                                <td>17 Dec 2026</td>
+                                <td><span class="seller-status pending">Pending</span></td>
+                                <td>
+                                    <div class="seller-actions">
+                                        <button class="seller-btn accept-btn" data-action="accept">Accept</button>
+                                        <button class="seller-btn reject-btn" data-action="reject">Reject</button>
+                                        <button class="seller-btn details-btn" data-action="details">View Details</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="seller-detail-row" hidden>
+                                <td colspan="6">
+                                    <div class="seller-detail-content">
+                                        <strong>Application details</strong>
+                                        <p>Business: Handmade gifts and home decor.</p>
+                                        <p>Location: Mumbai, Maharashtra</p>
+                                        <p>Contact: priya@example.com</p>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr data-status="pending">
+                                <td>
+                                    <div class="seller-person">
+                                        <div class="seller-avatar">A</div>
+                                        <span>Anjali Patil</span>
+                                    </div>
+                                </td>
+                                <td>Artisan Studio</td>
+                                <td>anjali@example.com</td>
+                                <td>16 Dec 2026</td>
+                                <td><span class="seller-status pending">Pending</span></td>
+                                <td>
+                                    <div class="seller-actions">
+                                        <button class="seller-btn accept-btn" data-action="accept">Accept</button>
+                                        <button class="seller-btn reject-btn" data-action="reject">Reject</button>
+                                        <button class="seller-btn details-btn" data-action="details">View Details</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="seller-detail-row" hidden>
+                                <td colspan="6">
+                                    <div class="seller-detail-content">
+                                        <strong>Application details</strong>
+                                        <p>Business: Handmade art and craft products.</p>
+                                        <p>Location: Nashik, Maharashtra</p>
+                                        <p>Contact: anjali@example.com</p>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr data-status="approved">
+                                <td>
+                                    <div class="seller-person">
+                                        <div class="seller-avatar">S</div>
+                                        <span>Sneha Kulkarni</span>
+                                    </div>
+                                </td>
+                                <td>Creative Corner</td>
+                                <td>sneha@example.com</td>
+                                <td>12 Dec 2026</td>
+                                <td><span class="seller-status approved">Approved</span></td>
+                                <td>
+                                    <div class="seller-actions">
+                                        <button class="seller-btn details-btn" data-action="details">View Details</button>
+                                        <button class="seller-btn remove-btn" data-action="remove">Remove</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="seller-detail-row" hidden>
+                                <td colspan="6">
+                                    <div class="seller-detail-content">
+                                        <strong>Seller details</strong>
+                                        <p>Business: Creative handmade products.</p>
+                                        <p>Location: Pune, Maharashtra</p>
+                                        <p>Contact: sneha@example.com</p>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <p class="seller-empty-message" id="sellerEmptyMessage" hidden>
+                        No sellers found matching your search.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="seller-note">
+                <span>✿</span>
+                Please verify seller information before approving an application.
+            </div>
+
+        </section>
+
+    </main>
+  
+<!-- =====================================================
+     FOOTER-->
+  <footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+
+        <div class="footer-brand-row">
+          <h2>StartupSakhi</h2>
+        </div>
+
+        <p>A little support for big dreams.</p>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>EXPLORE</h3>
+
+        <a href="../../index.html#home">Home</a>
+        <a href="../../index.html#benefits">About</a>
+        <a href="../../index.html#works">How it works</a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>CONNECT</h3>
+
+        <a href="../../index.html#join">Contact us</a>
+
+        <a href="mailto:hello@startupsakhi.com">
+          hello@startupsakhi.com
+        </a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>FOLLOW ALONG</h3>
+
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-note">
+      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+      Made for small businesses with big dreams
+    </div>
+
+  </footer>
+
+    <script src="../../js/admin_dashboard.js"></script>
+    <script src="../../js/manage_sellers.js"></script>
+
+</body>
+</html>

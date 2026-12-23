@@ -1,0 +1,665 @@
+
+/* =====================================================
+   STARTUPSAKHI — HOMEPAGE
+   Soft feminine Indian artisan aesthetic
+===================================================== */
+
+:root {
+    --home-pink: #d4789f;
+    --home-light-pink: #fff0f3;
+    --home-blush: #fce4ec;
+    --home-plum: #49283b;
+    --home-muted: #927d88;
+    --home-cream: #fff9f7;
+}
+
+/* GENERAL */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* =====================================================
+   HERO SECTION
+===================================================== */
+
+.home-hero {
+    background: linear-gradient(
+        120deg,
+        #fff0f0 0%,
+        #fff0f5 55%,
+        #fce8ef 100%
+    );
+
+    padding: 80px 0;
+    overflow: hidden;
+}
+
+.home-hero-grid {
+    width: min(1200px, 90%);
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+
+    align-items: center;
+    gap: 55px;
+}
+
+/* HERO CONTENT */
+
+.hero-copy {
+    max-width: 620px;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--home-plum);
+    font-size: 14px;
+    font-weight: 500;
+
+    margin-bottom: 25px;
+}
+
+.hero-tag i {
+    color: var(--home-pink);
+}
+
+.hero-copy h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 62px);
+    font-weight: 700;
+    line-height: 1.17;
+
+    color: var(--home-plum);
+    margin-bottom: 22px;
+}
+
+.hero-copy > p {
+    color: var(--home-muted);
+    font-size: 15px;
+    line-height: 1.95;
+
+    max-width: 530px;
+    margin-bottom: 32px;
+}
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 16px 27px;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: all 0.3s ease;
+}
+
+.btn-pink {
+    background: var(--home-pink);
+    color: white;
+    border: 1px solid var(--home-pink);
+}
+
+.btn-pink:hover {
+    background: var(--home-plum);
+    border-color: var(--home-plum);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: white;
+    color: var(--home-plum);
+    border: 1px solid #ecd4df;
+}
+
+.btn-outline:hover {
+    color: var(--home-pink);
+    border-color: var(--home-pink);
+    transform: translateY(-3px);
+}
+
+/* HERO POINTS */
+
+.hero-points {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.hero-points span {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 13px;
+    color: var(--home-plum);
+}
+
+.hero-points i {
+    color: var(--home-pink);
+}
+
+/* =====================================================
+   HOMEPAGE COLLAGE
+===================================================== */
+
+.hero-visual {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    margin: auto;
+    padding-bottom: 15px;
+}
+
+.hero-image-frame {
+    width: 100%;
+    overflow: hidden;
+
+    border-radius: 28px;
+    background: #f9e1e9;
+
+    box-shadow: 0 20px 50px rgba(73, 40, 59, 0.10);
+}
+
+.homepage-collage {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+
+    transition: transform 0.5s ease;
+}
+
+.hero-image-frame:hover .homepage-collage {
+    transform: scale(1.025);
+}
+
+/* FLOATING LABEL */
+
+.hero-floating-note {
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 18px;
+    background: white;
+    border-radius: 15px;
+
+    box-shadow: 0 10px 30px rgba(73, 40, 59, 0.12);
+}
+
+.floating-heart {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: var(--home-light-pink);
+    color: var(--home-pink);
+}
+
+.hero-floating-note strong {
+    display: block;
+    color: var(--home-plum);
+    font-size: 13px;
+}
+
+.hero-floating-note span:not(.floating-heart) {
+    display: block;
+    color: var(--home-muted);
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+/* =====================================================
+   COMMON SECTIONS
+===================================================== */
+
+.section {
+    padding: 75px 0;
+}
+
+.section-head {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.eyebrow {
+    display: block;
+    color: var(--home-pink);
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    margin-bottom: 13px;
+}
+
+.section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--home-plum);
+    margin-bottom: 12px;
+}
+
+.section-head p {
+    color: var(--home-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =====================================================
+   CATEGORY SECTION
+===================================================== */
+
+.category-section {
+    background: #fffafb;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.category-card {
+    position: relative;
+
+    background: white;
+    padding: 32px 25px;
+
+    text-align: center;
+
+    border: 1px solid #f5e8ed;
+    border-radius: 20px;
+
+    box-shadow: 0 7px 25px rgba(73, 40, 59, 0.04);
+
+    transition: all 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow: 0 15px 35px rgba(73, 40, 59, 0.09);
+
+    border-color: #e9c5d4;
+}
+
+.category-icon {
+    width: 66px;
+    height: 66px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 19px;
+
+    border-radius: 50%;
+    background: var(--home-light-pink);
+
+    color: var(--home-pink);
+    font-size: 23px;
+
+    transition: all 0.3s ease;
+}
+
+.category-card:hover .category-icon {
+    background: var(--home-pink);
+    color: white;
+}
+
+.category-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--home-plum);
+    margin-bottom: 10px;
+}
+
+.category-card p {
+    color: var(--home-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 42px;
+}
+
+.category-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--home-pink);
+    font-size: 12px;
+    font-weight: 600;
+
+    margin-top: 17px;
+}
+
+.category-card:hover .category-link {
+    color: var(--home-plum);
+}
+
+/* VIEW ALL CATEGORIES */
+
+.all-categories-link {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.all-categories-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--home-pink);
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+.all-categories-link a:hover {
+    color: var(--home-plum);
+    gap: 15px;
+}
+
+/* =====================================================
+   WHY STARTUPSAKHI
+===================================================== */
+
+.why-section {
+    background: #fff5f8;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: white;
+    padding: 35px 25px;
+
+    text-align: center;
+
+    border-radius: 18px;
+    border: 1px solid #f5e8ed;
+
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(73, 40, 59, 0.07);
+}
+
+.feature-card > i {
+    font-size: 28px;
+    color: var(--home-pink);
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--home-plum);
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--home-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =====================================================
+   CALL TO ACTION
+===================================================== */
+
+.cta-band {
+    background: linear-gradient(
+        120deg,
+        #fce4ec,
+        #f7e7ef
+    );
+
+    border-radius: 24px;
+    padding: 55px 25px;
+    text-align: center;
+}
+
+.cta-band h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--home-plum);
+    font-size: 32px;
+    margin-bottom: 13px;
+}
+
+.cta-band p {
+    color: var(--home-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.cta-band .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 27px;
+    border-radius: 10px;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.site-footer {
+    background: var(--home-plum);
+    color: white;
+
+    padding: 55px 0 22px;
+    margin-top: 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+
+    padding-bottom: 35px;
+}
+
+.footer-brand h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.footer-brand p {
+    color: #e9dce4;
+    font-size: 12px;
+    line-height: 1.9;
+    max-width: 260px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-col h4 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.footer-col a {
+    color: #e9dce4;
+    font-size: 12px;
+    transition: color 0.3s ease;
+}
+
+.footer-col a:hover {
+    color: #f5b7d0;
+}
+
+.footer-note {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 20px;
+
+    text-align: center;
+    color: #e9dce4;
+    font-size: 11px;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .home-hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 30px;
+    }
+
+    .hero-copy h1 {
+        font-size: 43px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .home-hero {
+        padding: 55px 0 65px;
+    }
+
+    .home-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero-copy {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .hero-copy h1 {
+        font-size: 42px;
+    }
+
+    .hero-copy > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons,
+    .hero-points {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        max-width: 520px;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+
+    .section-head h2 {
+        font-size: 29px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero-copy h1 {
+        font-size: 35px;
+    }
+
+    .hero-copy > p {
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-points {
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-head h2 {
+        font-size: 26px;
+    }
+
+    .cta-band h2 {
+        font-size: 25px;
+    }
+
+    .hero-floating-note {
+        left: 3%;
+        padding: 10px 12px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+}

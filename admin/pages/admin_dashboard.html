@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>StartupSakhi — Admin Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Common Website Styling -->
+  <link rel="stylesheet" href="../../css/categoryselection.css">
+
+  <!-- Admin Dashboard Styling -->
+  <link rel="stylesheet" href="../../css/admin_dashboard.css">
+</head>
+
+<body>
+
+  <!-- DECORATIVE FLOWERS -->
+  <img
+    src="../../assets/category_selection_seller/decorator_items/flower1.png"
+    alt=""
+    aria-hidden="true"
+    class="side-decor side-decor-left"
+  >
+
+  <img
+    src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+    alt=""
+    aria-hidden="true"
+    class="side-decor side-decor-right"
+  >
+
+  <!-- HEADER - COMMON ACROSS ADMIN PAGES -->
+  <header class="top-header">
+    <div class="header-inner">
+
+      <a href="../../index.html" class="brand-logo">
+        <img
+          src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+          alt="StartupSakhi Logo"
+          class="logo-img"
+        >
+        <span class="brand-name">StartupSakhi</span>
+      </a>
+
+      <div class="header-actions">
+
+        <button
+          class="mobile-menu-btn"
+          id="menuToggle"
+          aria-label="Toggle navigation"
+          aria-controls="adminSidebar"
+          aria-expanded="false"
+          type="button">
+          ☰
+        </button>
+
+        <button
+          class="notification-btn"
+          type="button"
+          aria-label="Notifications">
+          ♡
+          <span class="notification-dot"></span>
+        </button>
+
+        <div class="profile-menu">
+          <div class="profile-avatar">A</div>
+
+          <div class="profile-details">
+            <span class="profile-name">Admin Name</span>
+            <span class="profile-role">Administrator</span>
+          </div>
+
+          <span class="profile-arrow">⌄</span>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ADMIN DASHBOARD LAYOUT -->
+  <main class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+      <div class="sidebar-heading">
+        ADMIN WORKSPACE
+      </div>
+
+      <nav class="admin-nav">
+
+        <!-- DASHBOARD -->
+        <a
+          href="admin_dashboard.html"
+          class="admin-nav-item active"
+          aria-current="page">
+
+          <span class="admin-nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+
+        <!-- MANAGE USERS -->
+        <div class="admin-nav-group" id="usersGroup">
+
+          <button
+            class="admin-nav-item admin-nav-parent"
+            id="usersMenuToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="usersSubmenu">
+
+            <span class="admin-nav-icon">♙</span>
+            <span>Manage Users</span>
+            <span class="admin-submenu-arrow">⌄</span>
+
+          </button>
+
+          <div class="admin-submenu" id="usersSubmenu">
+
+            <a href="manage_sellers.html" class="admin-submenu-item">
+              Manage Sellers
+            </a>
+
+            <a href="manage_customers.html" class="admin-submenu-item">
+              Manage Customers
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- OTHER MANAGEMENT -->
+        <a href="manage_businesses.html" class="admin-nav-item">
+          <span class="admin-nav-icon">⌑</span>
+          <span>Businesses</span>
+        </a>
+
+        <a href="manage_products.html" class="admin-nav-item">
+          <span class="admin-nav-icon">♧</span>
+          <span>Products</span>
+        </a>
+
+        <a href="manage_orders.html" class="admin-nav-item">
+          <span class="admin-nav-icon">▤</span>
+          <span>Orders</span>
+        </a>
+
+        <a href="manage_categories.html" class="admin-nav-item">
+          <span class="admin-nav-icon">▦</span>
+          <span>Categories</span>
+        </a>
+
+        <a href="manage_reviews.html" class="admin-nav-item">
+          <span class="admin-nav-icon">☆</span>
+          <span>Reviews</span>
+        </a>
+
+        <a href="manage_complaints.html" class="admin-nav-item">
+          <span class="admin-nav-icon">☏</span>
+          <span>Complaints</span>
+        </a>
+
+
+        <div class="admin-sidebar-divider"></div>
+
+        <div class="sidebar-heading">
+          PLATFORM
+        </div>
+
+        <a href="adminanalytics.html" class="admin-nav-item">
+          <span class="admin-nav-icon">▥</span>
+          <span>Analytics</span>
+        </a>
+
+        <a href="admin_settings.html" class="admin-nav-item">
+          <span class="admin-nav-icon">⚙</span>
+          <span>Settings</span>
+        </a>
+
+      </nav>
+
+
+      <!-- SIDEBAR SUPPORT -->
+      <div class="admin-sidebar-support">
+
+        <div class="admin-support-flower">✿</div>
+
+        <h3>Need assistance?</h3>
+
+        <p>
+          We're here to help you manage your platform smoothly.
+        </p>
+
+        <a href="mailto:hello@startupsakhi.com">
+          Contact Support →
+        </a>
+
+      </div>
+
+
+      <!-- LOGOUT -->
+      <a href="../../index.html" class="admin-logout">
+        <span>↪</span>
+        Log Out
+      </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <section class="admin-content">
+
+
+      <!-- WELCOME SECTION -->
+      <div class="admin-welcome">
+
+        <div>
+          <p class="admin-eyebrow">ADMINISTRATION</p>
+
+          <h1>
+            Welcome back, <span>Admin!</span>
+          </h1>
+
+          <p class="admin-welcome-description">
+            Here's what's happening across StartupSakhi today.
+            Manage your platform and keep everything running smoothly.
+          </p>
+        </div>
+
+        <div class="admin-date">
+
+          <span>✿</span>
+
+          <div>
+            <small>TODAY</small>
+            <p id="currentDate">Loading date...</p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- PLATFORM OVERVIEW -->
+      <div class="admin-section-heading">
+
+        <div>
+          <h2>Platform Overview</h2>
+          <p>A quick overview of your platform's performance.</p>
+        </div>
+
+      </div>
+
+
+      <!-- STATISTICS CARDS -->
+      <div class="admin-stats-grid">
+
+        <!-- TOTAL USERS -->
+        <div class="admin-stat-card">
+
+          <div class="admin-stat-top">
+            <div class="admin-stat-icon">♙</div>
+            <span>TOTAL USERS</span>
+          </div>
+
+          <h3>1,250</h3>
+          <p>Registered users</p>
+
+          <span class="admin-stat-decoration">✿</span>
+
+        </div>
+
+
+        <!-- TOTAL SELLERS -->
+        <div class="admin-stat-card">
+
+          <div class="admin-stat-top">
+            <div class="admin-stat-icon">⌑</div>
+            <span>TOTAL SELLERS</span>
+          </div>
+
+          <h3>185</h3>
+          <p>Registered sellers</p>
+
+          <span class="admin-stat-decoration">✿</span>
+
+        </div>
+
+
+        <!-- TOTAL ORDERS -->
+        <div class="admin-stat-card">
+
+          <div class="admin-stat-top">
+            <div class="admin-stat-icon">▤</div>
+            <span>TOTAL ORDERS</span>
+          </div>
+
+          <h3>840</h3>
+          <p>Orders placed</p>
+
+          <span class="admin-stat-decoration">✿</span>
+
+        </div>
+
+
+        <!-- TOTAL REVENUE -->
+        <div class="admin-stat-card">
+
+          <div class="admin-stat-top">
+            <div class="admin-stat-icon">₹</div>
+            <span>TOTAL REVENUE</span>
+          </div>
+
+          <h3>₹2,45,000</h3>
+          <p>Platform revenue</p>
+
+          <span class="admin-stat-decoration">✿</span>
+
+        </div>
+
+      </div>
+
+
+      <!-- MIDDLE SECTION -->
+      <div class="admin-dashboard-middle">
+
+
+        <!-- PLATFORM ANALYTICS -->
+        <div class="admin-panel admin-chart-panel">
+
+          <div class="admin-panel-heading">
+
+            <div>
+              <h2>Platform Performance</h2>
+              <p>Track users and orders over time.</p>
+            </div>
+
+            <select id="performancePeriod" aria-label="Select performance period">
+              <option value="week">This Week</option>
+              <option value="month">This Month</option>
+            </select>
+
+          </div>
+
+
+          <div class="admin-chart-legend">
+
+            <span>
+              <i class="legend-users"></i>
+              Users
+            </span>
+
+            <span>
+              <i class="legend-orders"></i>
+              Orders
+            </span>
+
+          </div>
+
+
+          <!-- CHART -->
+          <div class="admin-chart" id="adminChart">
+
+            <div class="chart-y-labels">
+              <span>100</span>
+              <span>80</span>
+              <span>60</span>
+              <span>40</span>
+              <span>20</span>
+              <span>0</span>
+            </div>
+
+            <div class="admin-chart-content">
+
+              <div class="admin-chart-lines">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+
+              <div class="admin-chart-bars">
+
+                <div class="chart-bar-group">
+                  <div class="chart-bars">
+                    <div class="chart-bar users-bar" style="height:45%"></div>
+                    <div class="chart-bar orders-bar" style="height:30%"></div>
+                  </div>
+                  <span>Mon</span>
+                </div>
+
+                <div class="chart-bar-group">
+                  <div class="chart-bars">
+                    <div class="chart-bar users-bar" style="height:65%"></div>
+                    <div class="chart-bar orders-bar" style="height:45%"></div>
+                  </div>
+                  <span>Tue</span>
+                </div>
+
+                <div class="chart-bar-group">
+                  <div class="chart-bars">
+                    <div class="chart-bar users-bar" style="height:55%"></div>
+                    <div class="chart-bar orders-bar" style="height:35%"></div>
+                  </div>
+                  <span>Wed</span>
+                </div>
+
+                <div class="chart-bar-group">
+                  <div class="chart-bars">
+                    <div class="chart-bar users-bar" style="height:80%"></div>
+                    <div class="chart-bar orders-bar" style="height:55%"></div>
+                  </div>
+                  <span>Thu</span>
+                </div>
+
+                <div class="chart-bar-group">
+                  <div class="chart-bars">
+                    <div class="chart-bar users-bar" style="height:60%"></div>
+                    <div class="chart-bar orders-bar" style="height:40%"></div>
+                  </div>
+                  <span>Fri</span>
+                </div>
+
+                <div class="chart-bar-group">
+                  <div class="chart-bars">
+                    <div class="chart-bar users-bar" style="height:90%"></div>
+                    <div class="chart-bar orders-bar" style="height:65%"></div>
+                  </div>
+                  <span>Sat</span>
+                </div>
+
+                <div class="chart-bar-group">
+                  <div class="chart-bars">
+                    <div class="chart-bar users-bar" style="height:75%"></div>
+                    <div class="chart-bar orders-bar" style="height:50%"></div>
+                  </div>
+                  <span>Sun</span>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- PENDING APPROVALS -->
+        <div class="admin-panel pending-panel">
+
+          <div class="admin-panel-heading">
+
+            <div>
+              <h2>Pending Approvals</h2>
+              <p>Accounts waiting for review.</p>
+            </div>
+
+            <span class="pending-count">05</span>
+
+          </div>
+
+
+          <div class="pending-summary">
+
+            <div class="pending-summary-icon">♙</div>
+
+            <div>
+              <h3>05 Accounts</h3>
+              <p>Need your attention</p>
+            </div>
+
+          </div>
+
+
+          <div class="pending-divider"></div>
+
+          <div class="pending-detail">
+            <span>Pending Sellers</span>
+            <strong>03</strong>
+          </div>
+
+          <div class="pending-detail">
+            <span>Pending Customers</span>
+            <strong>02</strong>
+          </div>
+
+
+          <a href="manage_sellers.html" class="pending-review-btn">
+            Review Applications →
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- RECENT ORDERS -->
+      <div class="admin-panel admin-orders-panel">
+
+        <div class="admin-panel-heading">
+
+          <div>
+            <h2>Recent Orders</h2>
+            <p>Monitor the latest orders across the platform.</p>
+          </div>
+
+          <a href="manage_orders.html" class="admin-view-all">
+            View All →
+          </a>
+
+        </div>
+
+
+        <div class="admin-table-wrapper">
+
+          <table class="admin-orders-table">
+
+            <thead>
+              <tr>
+                <th>ORDER ID</th>
+                <th>CUSTOMER</th>
+                <th>SELLER</th>
+                <th>DATE</th>
+                <th>AMOUNT</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+
+
+            <tbody>
+
+              <tr>
+                <td>#SS1001</td>
+                <td>Ananya Sharma</td>
+                <td>Crafts by Meera</td>
+                <td>15 Dec 2026</td>
+                <td>₹850</td>
+                <td>
+                  <span class="admin-status pending">Pending</span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>#SS1002</td>
+                <td>Priya Mehta</td>
+                <td>Handmade Wonders</td>
+                <td>14 Dec 2026</td>
+                <td>₹1,200</td>
+                <td>
+                  <span class="admin-status processing">Processing</span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>#SS1003</td>
+                <td>Riya Patel</td>
+                <td>Artisan Studio</td>
+                <td>14 Dec 2026</td>
+                <td>₹650</td>
+                <td>
+                  <span class="admin-status delivered">Delivered</span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>#SS1004</td>
+                <td>Meera Joshi</td>
+                <td>Creative Corner</td>
+                <td>13 Dec 2026</td>
+                <td>₹950</td>
+                <td>
+                  <span class="admin-status shipped">Shipped</span>
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+
+      <!-- BOTTOM MOTIVATIONAL BANNER -->
+      <div class="admin-motivation-banner">
+
+        <div>
+          <span>GROWING TOGETHER</span>
+
+          <h2>
+            Every small business deserves a big opportunity.
+          </h2>
+
+          <p>
+            Thank you for helping women entrepreneurs turn their dreams
+            into successful businesses.
+          </p>
+        </div>
+
+        <div class="admin-motivation-flower">❀</div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER - COMMON ACROSS ADMIN PAGES -->
+  <footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+
+        <div class="footer-brand-row">
+          <h2>StartupSakhi</h2>
+        </div>
+
+        <p>A little support for big dreams.</p>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>EXPLORE</h3>
+
+        <a href="../../index.html#home">Home</a>
+        <a href="../../index.html#benefits">About</a>
+        <a href="../../index.html#works">How it works</a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>CONNECT</h3>
+
+        <a href="../../index.html#join">Contact us</a>
+
+        <a href="mailto:hello@startupsakhi.com">
+          hello@startupsakhi.com
+        </a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>FOLLOW ALONG</h3>
+
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-note">
+      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+      Made for small businesses with big dreams
+    </div>
+
+  </footer>
+
+
+  <!-- ADMIN DASHBOARD JS -->
+  <script src="../../js/admin_dashboard.js"></script>
+
+</body>
+</html>

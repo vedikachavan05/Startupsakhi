@@ -1,0 +1,513 @@
+
+/* =====================================================
+   STARTUPSAKHI — MANAGE BUSINESSES
+===================================================== */
+
+.business-page {
+    width: 100%;
+    padding: 28px 30px 45px;
+    color: #49323c;
+}
+
+.business-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.business-eyebrow {
+    color: #a94f75;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.business-heading h1 {
+    color: #492638;
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.business-heading p {
+    color: #907984;
+    font-size: 13px;
+}
+
+.business-date {
+    color: #907984;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* STATISTICS */
+
+.business-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.business-stat-card {
+    background: #fff;
+    border: 1px solid #edd3df;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 22px rgba(91, 43, 65, 0.07);
+}
+
+.business-stat-card span {
+    display: block;
+    color: #907984;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.business-stat-card h2 {
+    color: #492638;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.business-stat-card small {
+    display: block;
+    color: #a94f75;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+/* MAIN PANEL */
+
+.business-panel {
+    background: #fff;
+    border: 1px solid #edd3df;
+    border-radius: 16px;
+    padding: 23px;
+    box-shadow: 0 5px 22px rgba(91, 43, 65, 0.07);
+    margin-bottom: 25px;
+}
+
+.business-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.business-panel-header h2 {
+    color: #492638;
+    font-family: "Playfair Display", serif;
+    font-size: 21px;
+}
+
+/* SEARCH AND FILTER */
+
+.business-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.business-search {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+}
+
+.business-search input,
+.business-toolbar select {
+    width: 100%;
+    height: 43px;
+    padding: 0 14px;
+    border: 1px solid #edd3df;
+    border-radius: 9px;
+    background: #fff8fb;
+    color: #49323c;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    outline: none;
+}
+
+.business-search input:focus,
+.business-toolbar select:focus {
+    border-color: #cf779a;
+}
+
+.business-toolbar select {
+    width: 180px;
+    cursor: pointer;
+}
+
+/* TABLE */
+
+.business-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.business-table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+.business-table th {
+    background: #fff8fb;
+    color: #907984;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    padding: 15px 13px;
+    border-bottom: 1px solid #edd3df;
+    white-space: nowrap;
+}
+
+.business-table td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #f5e7ee;
+    color: #49323c;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.business-table tbody tr:hover {
+    background: #fffafd;
+}
+
+.business-name {
+    color: #492638;
+    font-weight: 700;
+}
+
+.business-owner,
+.business-muted {
+    color: #907984;
+    font-size: 11px;
+}
+
+/* STATUS LABELS */
+
+.business-status,
+.compliance-status,
+.threshold-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.business-status.pending {
+    background: #fff1d8;
+    color: #92651d;
+}
+
+.business-status.approved {
+    background: #e7f5eb;
+    color: #36764b;
+}
+
+.business-status.rejected {
+    background: #fde9ed;
+    color: #ae405a;
+}
+
+.compliance-status.registered {
+    background: #e7f5eb;
+    color: #36764b;
+}
+
+.compliance-status.not-registered,
+.compliance-status.pending {
+    background: #fff1d8;
+    color: #92651d;
+}
+
+.compliance-status.not-applicable {
+    background: #f1edf2;
+    color: #756875;
+}
+
+.threshold-status.below {
+    background: #e7f5eb;
+    color: #36764b;
+}
+
+.threshold-status.crossed {
+    background: #fde9ed;
+    color: #ae405a;
+}
+
+.threshold-status.review {
+    background: #fff1d8;
+    color: #92651d;
+}
+
+/* EARNINGS */
+
+.business-earnings {
+    color: #492638;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.business-earnings small {
+    display: block;
+    color: #907984;
+    font-size: 10px;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+/* ACTION BUTTONS */
+
+.business-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-width: 190px;
+}
+
+.business-actions button {
+    border: none;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-family: "Poppins", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.business-actions button:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+.business-accept {
+    background: #e7f5eb;
+    color: #36764b;
+}
+
+.business-reject {
+    background: #fde9ed;
+    color: #ae405a;
+}
+
+.business-view {
+    background: #fbeaf1;
+    color: #a94f75;
+}
+
+.business-remove {
+    background: #492638;
+    color: #fff;
+}
+
+/* DETAILS ROW */
+
+.business-detail-row td {
+    background: #fff8fb;
+    padding: 20px !important;
+}
+
+.business-detail-content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.business-detail-item {
+    padding: 13px;
+    background: #fff;
+    border: 1px solid #edd3df;
+    border-radius: 9px;
+}
+
+.business-detail-item span {
+    display: block;
+    color: #907984;
+    font-size: 10px;
+    margin-bottom: 6px;
+}
+
+.business-detail-item strong {
+    color: #492638;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.business-detail-heading {
+    grid-column: 1 / -1;
+    color: #a94f75;
+    font-size: 13px;
+    font-weight: 700;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #edd3df;
+}
+
+/* EMPTY MESSAGE */
+
+.business-empty-message {
+    display: none;
+    text-align: center;
+    color: #907984;
+    padding: 30px 15px;
+    font-size: 13px;
+}
+
+/* INFORMATION NOTE */
+
+.business-note {
+    background: #fff8fb;
+    border: 1px solid #edd3df;
+    border-left: 4px solid #cf779a;
+    border-radius: 9px;
+    padding: 16px 18px;
+    margin-top: 20px;
+}
+
+.business-note h3 {
+    color: #492638;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.business-note p {
+    color: #907984;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .business-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .business-page {
+        padding: 20px 14px 35px;
+    }
+
+    .business-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .business-heading h1 {
+        font-size: 25px;
+    }
+
+    .business-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .business-stat-card {
+        padding: 15px;
+    }
+
+    .business-stat-card h2 {
+        font-size: 21px;
+    }
+
+    .business-panel {
+        padding: 15px;
+    }
+
+    .business-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .business-toolbar select {
+        width: 100%;
+    }
+
+    .business-detail-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 380px) {
+    .business-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* GOVERNMENT POLICY SECTION */
+
+.business-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.business-panel-heading h2 {
+    color: #492638;
+    font-family: "Playfair Display", serif;
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.business-panel-heading p {
+    color: #907984;
+    font-size: 11px;
+}
+
+.policy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.policy-card {
+    padding: 18px;
+    border: 1px solid #edd3df;
+    border-radius: 12px;
+    background: #fff8fb;
+}
+
+.policy-card h3 {
+    color: #492638;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.policy-card p {
+    color: #907984;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.policy-card strong {
+    color: #a94f75;
+    font-size: 13px;
+}
+
+.compliance-status {
+    font-size: 10px;
+}
+
+@media (max-width: 700px) {
+    .policy-grid {
+        grid-template-columns: 1fr;
+    }
+}

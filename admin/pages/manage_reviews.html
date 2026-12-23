@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>StartupSakhi — Manage Reviews</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Common Website Styling -->
+  <link rel="stylesheet" href="../../css/categoryselection.css">
+
+  <!-- Admin Dashboard Styling -->
+  <link rel="stylesheet" href="../../css/admin_dashboard.css">
+
+  <!-- Manage Reviews Styling -->
+  <link rel="stylesheet" href="../../css/manage_reviews.css">
+</head>
+
+<body>
+
+  <!-- DECORATIVE FLOWERS -->
+  <img
+    src="../../assets/category_selection_seller/decorator_items/flower1.png"
+    alt=""
+    aria-hidden="true"
+    class="side-decor side-decor-left"
+  >
+
+  <img
+    src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+    alt=""
+    aria-hidden="true"
+    class="side-decor side-decor-right"
+  >
+
+
+  <!-- HEADER - COMMON ACROSS ADMIN PAGES -->
+  <header class="top-header">
+    <div class="header-inner">
+
+      <a href="../../index.html" class="brand-logo">
+        <img
+          src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+          alt="StartupSakhi Logo"
+          class="logo-img"
+        >
+        <span class="brand-name">StartupSakhi</span>
+      </a>
+
+      <div class="header-actions">
+
+        <button
+          class="mobile-menu-btn"
+          id="menuToggle"
+          aria-label="Toggle navigation"
+          type="button">
+          ☰
+        </button>
+
+        <button class="notification-btn" aria-label="Notifications">
+          ♧
+          <span class="notification-dot"></span>
+        </button>
+
+        <div class="profile-menu">
+          <div class="profile-avatar">A</div>
+
+          <div class="profile-details">
+            <span class="profile-name">Admin Name</span>
+            <span class="profile-role">Administrator</span>
+          </div>
+
+          <span class="profile-arrow">⌄</span>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ADMIN DASHBOARD LAYOUT -->
+  <main class="admin-layout">
+
+    
+        <!-- COMMON SIDEBAR -->
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="sidebar-heading">ADMIN WORKSPACE</div>
+
+            <nav class="admin-nav">
+
+                <a href="admin_dashboard.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="admin-nav-group open" id="usersGroup">
+
+                    <button class="admin-nav-item admin-nav-parent"
+                            id="usersMenuToggle" type="button"
+                            aria-expanded="true">
+
+                        <span class="admin-nav-icon">♙</span>
+                        <span>Manage Users</span>
+                        <span class="admin-submenu-arrow">⌄</span>
+
+                    </button>
+
+                    <div class="admin-submenu" id="usersSubmenu">
+
+                        <a href="manage_sellers.html"
+                           class="admin-submenu-item active">Manage Sellers</a>
+
+                        <a href="manage_customer.html"
+                           class="admin-submenu-item">Manage Customers</a>
+
+                    </div>
+                </div>
+
+                <a href="manage_businesses.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⌑</span>
+                    <span>Businesses</span>
+                </a>
+
+                <a href="manage_products.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">♧</span>
+                    <span>Products</span>
+                </a>
+
+                <a href="manage_orders.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▤</span>
+                    <span>Orders</span>
+                </a>
+
+                <a href="manage_categories.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▦</span>
+                    <span>Categories</span>
+                </a>
+
+                <a href="manage_reviews.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☆</span>
+                    <span>Reviews</span>
+                </a>
+
+                <a href="manage_complaints.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">☏</span>
+                    <span>Complaints</span>
+                </a>
+
+                <div class="admin-sidebar-divider"></div>
+
+                <div class="sidebar-heading">PLATFORM</div>
+
+                <a href="adminanalytics.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="admin_settings.html" class="admin-nav-item">
+                    <span class="admin-nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-support">
+                <div class="admin-support-flower">✿</div>
+                <h3>Need assistance?</h3>
+                <p>We're here to help you manage your platform smoothly.</p>
+                <a href="mailto:hello@startupsakhi.com">Contact Support →</a>
+            </div>
+
+             <!-- LOGOUT -->
+      <a href="../../index.html" class="admin-logout">
+        <span>↪</span>
+        Log Out
+      </a>
+        </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <section class="admin-content">
+
+
+      <!-- WELCOME SECTION -->
+      <div class="admin-welcome">
+
+        <div>
+          <p class="admin-eyebrow">ADMINISTRATION</p>
+
+          <h1>
+            Manage <span>Reviews</span>
+          </h1>
+
+          <p class="admin-welcome-description">
+            Monitor customer feedback, review ratings and maintain
+            a trustworthy marketplace experience.
+          </p>
+        </div>
+
+      </div>
+
+
+      <!-- REVIEW STATISTICS -->
+      <div class="review-stats-grid">
+
+        <div class="review-stat-card">
+
+          <div class="review-stat-top">
+            <span>Total Reviews</span>
+            <span class="review-stat-icon">☆</span>
+          </div>
+
+          <h2 id="totalReviews">8</h2>
+          <p>Customer feedback received</p>
+
+        </div>
+
+
+        <div class="review-stat-card">
+
+          <div class="review-stat-top">
+            <span>Average Rating</span>
+            <span class="review-stat-icon">★</span>
+          </div>
+
+          <h2 id="averageRating">4.5</h2>
+          <p>Overall customer satisfaction</p>
+
+        </div>
+
+
+        <div class="review-stat-card">
+
+          <div class="review-stat-top">
+            <span>Positive Reviews</span>
+            <span class="review-stat-icon">♡</span>
+          </div>
+
+          <h2 id="positiveReviews">6</h2>
+          <p>Ratings of 4 stars and above</p>
+
+        </div>
+
+
+        <div class="review-stat-card">
+
+          <div class="review-stat-top">
+            <span>Flagged Reviews</span>
+            <span class="review-stat-icon">⚑</span>
+          </div>
+
+          <h2 id="flaggedReviews">1</h2>
+          <p>Reviews requiring attention</p>
+
+        </div>
+
+      </div>
+
+
+      <!-- REVIEWS PANEL -->
+      <div class="admin-panel review-management-panel">
+
+        <div class="admin-panel-heading">
+
+          <div>
+            <h2>Customer Reviews</h2>
+            <p>View and moderate customer feedback.</p>
+          </div>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+        <div class="review-filter-row">
+
+          <div class="review-search-box">
+
+            <span>⌕</span>
+
+            <input
+              type="text"
+              id="reviewSearch"
+              placeholder="Search customer, product or review..."
+            >
+
+          </div>
+
+
+          <select id="reviewRatingFilter">
+            <option value="all">All Ratings</option>
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+          </select>
+
+
+          <select id="reviewStatusFilter">
+            <option value="all">All Status</option>
+            <option value="visible">Visible</option>
+            <option value="hidden">Hidden</option>
+            <option value="flagged">Flagged</option>
+          </select>
+
+        </div>
+
+
+        <!-- REVIEWS TABLE -->
+        <div class="admin-table-wrapper">
+
+          <table class="review-table">
+
+            <thead>
+              <tr>
+                <th>REVIEW ID</th>
+                <th>CUSTOMER</th>
+                <th>PRODUCT</th>
+                <th>RATING</th>
+                <th>REVIEW</th>
+                <th>DATE</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+
+
+            <tbody id="reviewTableBody">
+
+              <!-- REVIEW 1 -->
+              <tr>
+                <td>#RV1001</td>
+                <td>Ananya Sharma</td>
+                <td>Handmade Necklace</td>
+                <td data-rating="5">★★★★★</td>
+                <td>Beautiful design and excellent quality!</td>
+                <td>18 Dec 2026</td>
+                <td>
+                  <span class="review-status visible">Visible</span>
+                </td>
+                <td class="review-actions"></td>
+              </tr>
+
+
+              <!-- REVIEW 2 -->
+              <tr>
+                <td>#RV1002</td>
+                <td>Priya Mehta</td>
+                <td>Traditional Kurti</td>
+                <td data-rating="4">★★★★☆</td>
+                <td>Good fabric and comfortable to wear.</td>
+                <td>17 Dec 2026</td>
+                <td>
+                  <span class="review-status visible">Visible</span>
+                </td>
+                <td class="review-actions"></td>
+              </tr>
+
+
+              <!-- REVIEW 3 -->
+              <tr>
+                <td>#RV1003</td>
+                <td>Riya Patel</td>
+                <td>Decorative Candle</td>
+                <td data-rating="5">★★★★★</td>
+                <td>Lovely product. Loved the packaging!</td>
+                <td>16 Dec 2026</td>
+                <td>
+                  <span class="review-status visible">Visible</span>
+                </td>
+                <td class="review-actions"></td>
+              </tr>
+
+
+              <!-- REVIEW 4 -->
+              <tr>
+                <td>#RV1004</td>
+                <td>Meera Joshi</td>
+                <td>Homemade Cookies</td>
+                <td data-rating="3">★★★☆☆</td>
+                <td>Taste was good but delivery was delayed.</td>
+                <td>16 Dec 2026</td>
+                <td>
+                  <span class="review-status visible">Visible</span>
+                </td>
+                <td class="review-actions"></td>
+              </tr>
+
+
+              <!-- REVIEW 5 -->
+              <tr>
+                <td>#RV1005</td>
+                <td>Sneha Kulkarni</td>
+                <td>Handmade Earrings</td>
+                <td data-rating="5">★★★★★</td>
+                <td>Very pretty and affordable. Will order again!</td>
+                <td>15 Dec 2026</td>
+                <td>
+                  <span class="review-status visible">Visible</span>
+                </td>
+                <td class="review-actions"></td>
+              </tr>
+
+
+              <!-- REVIEW 6 -->
+              <tr>
+                <td>#RV1006</td>
+                <td>Kavya Deshmukh</td>
+                <td>Embroidered Dupatta</td>
+                <td data-rating="4">★★★★☆</td>
+                <td>Beautiful embroidery and nice quality.</td>
+                <td>14 Dec 2026</td>
+                <td>
+                  <span class="review-status visible">Visible</span>
+                </td>
+                <td class="review-actions"></td>
+              </tr>
+
+
+              <!-- REVIEW 7 -->
+              <tr>
+                <td>#RV1007</td>
+                <td>Neha Patil</td>
+                <td>Decorative Wall Art</td>
+                <td data-rating="2">★★☆☆☆</td>
+                <td>Product was different from the pictures.</td>
+                <td>13 Dec 2026</td>
+                <td>
+                  <span class="review-status flagged">Flagged</span>
+                </td>
+                <td class="review-actions"></td>
+              </tr>
+
+
+              <!-- REVIEW 8 -->
+              <tr>
+                <td>#RV1008</td>
+                <td>Aditi Shah</td>
+                <td>Gift Hamper</td>
+                <td data-rating="3">★★★☆☆</td>
+                <td>Decent product. Packaging could be better.</td>
+                <td>12 Dec 2026</td>
+                <td>
+                  <span class="review-status hidden">Hidden</span>
+                </td>
+                <td class="review-actions"></td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+
+          <p id="reviewEmptyMessage" class="review-empty-message" hidden>
+            No reviews found.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- REVIEW GUIDELINES -->
+      <div class="review-guidelines-panel">
+
+        <div class="review-guidelines-icon">✿</div>
+
+        <div>
+          <h3>Keep StartupSakhi a trusted community</h3>
+
+          <p>
+            Encourage honest customer feedback. Hide or flag reviews
+            that contain spam, abusive language or inappropriate content.
+            Always maintain fairness and transparency.
+          </p>
+        </div>
+
+      </div>
+
+
+    </section>
+
+  </main>
+
+
+<!-- =====================================================
+     FOOTER-->
+  <footer id="contact" class="site-footer">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+
+        <div class="footer-brand-row">
+          <h2>StartupSakhi</h2>
+        </div>
+
+        <p>A little support for big dreams.</p>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>EXPLORE</h3>
+
+        <a href="../../index.html#home">Home</a>
+        <a href="../../index.html#benefits">About</a>
+        <a href="../../index.html#works">How it works</a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>CONNECT</h3>
+
+        <a href="../../index.html#join">Contact us</a>
+
+        <a href="mailto:hello@startupsakhi.com">
+          hello@startupsakhi.com
+        </a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3>FOLLOW ALONG</h3>
+
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-note">
+      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+      Made for small businesses with big dreams
+    </div>
+
+  </footer>
+
+  <!-- ADMIN DASHBOARD JS -->
+  <script src="../../js/admin_dashboard.js"></script>
+
+  <!-- MANAGE REVIEWS JS -->
+  <script src="../../js/manage_reviews.js"></script>
+
+</body>
+</html>

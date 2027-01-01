@@ -25,126 +25,182 @@
 </head>
 
 <body>
+<!-- HEADER -->
+<header class="site-header">
+    <div class="site-header-inner">
 
-    <!-- HEADER -->
-    <header class="site-header">
-        <div class="site-header-inner">
+        <a href="index.html" class="site-logo">
+            <img src="../../assets/seller_landing/logo/arcticons_lotus.png"
+                 alt="StartupSakhi Logo">
+            <span>StartupSakhi</span>
+        </a>
 
-            <a href="index.html" class="site-logo">
-                <img src="../../assets/customer_home/logo/arcticons_lotus.png"
-                     alt="StartupSakhi Logo">
+        <button class="site-menu-toggle" id="menuToggle"
+                aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+       <nav class="site-nav" id="siteNav">
+    <a href="index.html" class="active">Home</a>
+    <a href="categories.html">Categories</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="my_orders.html">My Orders</a>
+
+    <a href="../../seller/pages/index.html" class="main-site-link">
+        Switch
+    </a>
+</nav>
+        <div class="site-actions">
+            <a href="cart.html" class="cart-link" aria-label="Cart">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
             </a>
 
-            <button class="site-menu-toggle" id="menuToggle"
-                    aria-label="Toggle menu">
-                <i class="fas fa-bars"></i>
-            </button>
+            <a href="customer_account.html" class="user-link" aria-label="Account">
+                <i class="far fa-user"></i>
+            </a>
 
-            <nav class="site-nav" id="siteNav">
-                <a href="index.html" class="active">Home</a>
-                <a href="categories.html">Categories</a>
-                <a href="wishlist.html">Wishlist</a>
-                <a href="my_orders.html">My Orders</a>
-            </nav>
-
-            <div class="site-actions">
-
-                <a href="cart.html" class="cart-link" aria-label="Cart">
-                    <i class="fas fa-shopping-bag"></i>
-                    <span class="cart-count" id="cartCount">0</span>
-                </a>
-
-                <a href="login.html" class="user-link" aria-label="Account">
-                    <i class="far fa-user"></i>
-                </a>
-
-                <a href="login.html" class="site-login-btn">Login</a>
-
-            </div>
+            <a href="/accounts/logout/" class="logout-link">
+    <i class="fas fa-sign-out-alt"></i>
+    Logout
+</a>
+            
         </div>
-    </header>
 
+    </div>
+</header>
+   
+  
+<!-- CUSTOMER HERO SECTION -->
+<section class="customer-hero">
 
-    <!-- HERO SECTION -->
-    <section class="home-hero">
+    <div class="customer-hero-inner">
 
-        <div class="container home-hero-grid">
+        <!-- LEFT: HERO CONTENT -->
+        <div class="customer-hero-content">
 
-            <!-- LEFT CONTENT -->
-            <div class="hero-copy">
+            <span class="customer-hero-tag">
+                <i class="fas fa-heart"></i>
+                A marketplace with a purpose
+            </span>
 
-                <span class="hero-tag">
-                    <i class="fas fa-store"></i>
-                    Shop Small. Support Big Dreams.
+            <h1>
+                Shop Small.<br>
+                Support <span>Big Dreams.</span>
+            </h1>
+
+            <p class="customer-hero-description">
+                Discover beautiful products made by India's local
+                women and small business entrepreneurs. Every purchase supports a
+                small business, a creative dream and a Sakhi's journey.
+            </p>
+
+            <div class="customer-hero-buttons">
+                <a href="#categories" class="customer-primary-btn">
+                    Explore Products
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+                <a href="#why-startupsakhi" class="customer-secondary-btn">
+                    Our Story
+                </a>
+            </div>
+
+            <div class="customer-hero-points">
+                <span>
+                    <i class="fas fa-hand-holding-heart"></i>
+                    Support Local Businesses
                 </span>
 
-                <h1>
-                    Discover Something
-                    Beautifully Different.
-                </h1>
+                <span>
+                    <i class="fas fa-seedling"></i>
+                    Made with Love
+                </span>
+            </div>
 
-                <p>
-                    Explore unique handmade creations, beautiful Indian
-                    textiles, delicate jewellery and delicious homemade
-                    treats from small businesses across India.
-                </p>
+        </div>
 
-                <div class="hero-buttons">
+        <!-- RIGHT: ARTISAN STORY COLLAGE -->
+        <div class="customer-hero-visual">
 
-                    <a href="categories.html" class="btn btn-pink">
-                        Explore Products
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
+            <img
+                src="../../assets/seller_landing/decorator_items/flower1.png"
+                class="customer-flower customer-flower-one"
+                alt=""
+                aria-hidden="true"
+            >
 
-                    <a href="#shop-categories" class="btn btn-outline">
-                        Browse Categories
-                    </a>
+            <img
+                src="../../assets/seller_landing/decorator_items/flower3.png"
+                class="customer-flower customer-flower-two"
+                alt=""
+                aria-hidden="true"
+            >
 
+            <div class="customer-collage">
+
+                <!-- MAIN IMAGE -->
+                <div class="customer-photo customer-photo-main">
+                    <img
+                        src="../../assets/customer_home/images/jewellary.jpg"
+                        alt="Indian woman entrepreneur with flowers"
+                    >
+                    <span class="customer-photo-caption">
+                        The woman behind the dream
+                    </span>
                 </div>
 
-                <div class="hero-points">
+                <!-- POTTERY -->
+<div class="customer-photo customer-photo-pottery">
+    <img
+        src="../../assets/customer_home/images/toycraft.jpg"
+        alt="Handcrafted pottery made by a local artisan"
+    >
 
-                    <span>
-                        <i class="fas fa-heart"></i>
-                        Support Small Businesses
-                    </span>
+    <span class="customer-photo-caption">
+        Handmade with care
+    </span>
+</div>
 
-                    <span>
-                        <i class="fas fa-hands"></i>
-                        Unique Handmade Finds
-                    </span>
+<!-- JEWELLERY -->
+<div class="customer-photo customer-photo-jewellery">
+    <img
+        src="../../assets/customer_home/images/textile.jpg"
+        alt="Handmade jewellery by an Indian entrepreneur"
+    >
 
+    <span class="customer-photo-caption">
+        Little details, made with love
+    </span>
+</div>
+
+                <!-- SMALL IMAGE 3 -->
+                <div class="customer-photo customer-photo-baking">
+                    <img
+                        src="../../assets/customer_home/images/bakin.jpeg"
+                        alt="Homemade baked goods from a small business"
+                    >
                 </div>
 
             </div>
 
+            <div class="customer-collage-note">
+                <span class="customer-note-heart">
+                    <i class="fas fa-heart"></i>
+                </span>
 
-            <!-- RIGHT SIDE COLLAGE -->
-            <div class="hero-visual">
-
-                <div class="hero-image-frame">
-
-                    <img
-                        src="../../assets/customer_home/images/Handcrafted Treasures Made with Love.png"
-                        alt="Dainty jewellery, Indian fabrics, handmade crafts, cakes and beauty products"
-                        class="homepage-collage"
-                    >
-
+                <div>
+                    <strong>Made by a Sakhi</strong>
+                    <small>Supported by you.</small>
                 </div>
-
-                
-                    
-                      
-      
-                    
-
-                
-
-            
+            </div>
 
         </div>
 
-    </section>
+    </div>
+
+</section>
+
 
 
     <!-- SHOP BY CATEGORY -->
@@ -309,6 +365,20 @@
 
     <!-- WHY STARTUPSAKHI -->
     <section class="section why-section">
+        <!-- Decorative flowers -->
+<img
+    src="../../assets/seller_landing/decorator_items/flower1.png"
+    class="why-decorator why-decorator-left"
+    alt=""
+    aria-hidden="true"
+>
+
+<img
+    src="../../assets/seller_landing/decorator_items/flower3.png"
+    class="why-decorator why-decorator-right"
+    alt=""
+    aria-hidden="true"
+>
 
         <div class="container">
 
@@ -324,43 +394,56 @@
 
             </div>
 
-            <div class="feature-grid">
+         <div class="feature-grid">
 
-                <div class="feature-card">
-                    <i class="fas fa-heart"></i>
+    <!-- SUPPORT WOMEN ENTREPRENEURS -->
+    <div class="feature-card">
+        <img
+            src="../../assets/customer_home/images/heart.jpg"
+            alt="Woman entrepreneur working on her small business"
+            class="feature-image"
+        >
 
-                    <h3>Support Women Entrepreneurs</h3>
+        <i class="fas fa-heart"></i>
 
-                    <p>
-                        Every purchase helps a small business grow.
-                    </p>
-                </div>
+        <h3>Support Small Businesses</h3>
 
-
-                <div class="feature-card">
-                    <i class="fas fa-hand-sparkles"></i>
-
-                    <h3>Truly Handmade</h3>
-
-                    <p>
-                        Discover unique products crafted with love.
-                    </p>
-                </div>
+        <p>Every purchase helps a small business grow.</p>
+    </div>
 
 
-                <div class="feature-card">
-                    <i class="fas fa-shield-heart"></i>
+    <!-- TRULY HANDMADE -->
+    <div class="feature-card">
+        <img
+            src="../../assets/customer_home/images/handmade.jpg"
+            alt="Local artisan creating handmade pottery"
+            class="feature-image"
+        >
 
-                    <h3>Shop With Confidence</h3>
+        <i class="fas fa-hand-sparkles"></i>
 
-                    <p>
-                        Discover independent sellers and their stories.
-                    </p>
-                </div>
+        <h3>Truly Handmade</h3>
 
-            </div>
+        <p>Discover unique products crafted with love.</p>
+    </div>
 
-        </div>
+
+    <!-- SHOP WITH CONFIDENCE -->
+    <div class="feature-card">
+        <img
+            src="../../assets/customer_home/images/shop.jpg"
+            alt="Beautiful handmade jewellery by a local entrepreneur"
+            class="feature-image"
+        >
+
+        <i class="fas fa-shield-heart"></i>
+
+        <h3>Shop With Confidence</h3>
+
+        <p>Discover independent sellers and their stories.</p>
+    </div>
+
+</div>
 
     </section>
 
@@ -392,65 +475,59 @@
 
     </section>
 
+  <!-- FOOTER -->
+  
+<!-- CUSTOMER FOOTER -->
+ <!--
+<footer class="site-footer">
+    <div class="container">
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
+        <div class="footer-grid">
 
-        <div class="container">
-
-            <div class="footer-grid">
-
-                <div class="footer-brand">
-
-                    <h3>StartupSakhi</h3>
-
-                    <p>
-                        Supporting women entrepreneurs,
-                        one handmade creation at a time.
-                    </p>
-
-                </div>
-
-
-                <div class="footer-col">
-
-                    <h4>SHOP</h4>
-
-                    <a href="categories.html">Categories</a>
-                    <a href="wishlist.html">Wishlist</a>
-                    <a href="my_orders.html">My Orders</a>
-
-                </div>
-
-
-                <div class="footer-col">
-
-                    <h4>ACCOUNT</h4>
-
-                    <a href="login.html">Login</a>
-                    <a href="register.html">Create Account</a>
-
-                </div>
-
-
-                <div class="footer-col">
-
-                    <h4>SUPPORT</h4>
-
-                    <a href="#">Help Centre</a>
-                    <a href="#">Contact Us</a>
-
-                </div>
-
+            
+            <div class="footer-brand">
+                <h2>StartupSakhi</h2>
+                <p>A little support for big dreams.</p>
             </div>
 
-            <p class="footer-note">
-                © 2026 StartupSakhi. All rights reserved.
-            </p>
+            
+            <div class="footer-col">
+                <h4>EXPLORE</h4>
+                <a href="index.html">Home</a>
+                <a href="categories.html">Shop Categories</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="my_orders.html">My Orders</a>
+            </div>
+
+            
+            <div class="footer-col">
+                <h4>ACCOUNT</h4>
+                <a href="login.html">Login</a>
+                <a href="register.html">Create Account</a>
+                <a href="cart.html">My Cart</a>
+            </div>
+
+            
+            <div class="footer-col">
+                <h4>CONNECT</h4>
+                <a href="#">Help Centre</a>
+                <a href="#">Contact Us</a>
+                <a href="mailto:hello@startupsakhi.com">
+                    hello@startupsakhi.com
+                </a>
+            </div>
 
         </div>
 
-    </footer>
+        
+        <p class="footer-note">
+            © 2026 StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+            Made for small businesses with big dreams
+        </p>
+
+    </div>
+</footer>
+-->
 
 
     <!-- EXISTING CUSTOMER JAVASCRIPT -->

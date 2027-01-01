@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StartupSakhi — My Account</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../css/customer_pages.css">
+    <link rel="stylesheet" href="../../css/customer_header.css">
+    <link rel="stylesheet" href="../../css/customer_account.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="site-header-inner">
+
+        <a href="index.html" class="site-logo">
+            <img src="../../assets/seller_landing/logo/arcticons_lotus.png"
+                 alt="StartupSakhi Logo">
+            <span>StartupSakhi</span>
+        </a>
+
+        <button class="site-menu-toggle" id="menuToggle"
+                aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="site-nav" id="siteNav">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="my_orders.html">My Orders</a>
+        </nav>
+
+        <div class="site-actions">
+            <a href="cart.html" class="cart-link" aria-label="Cart">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+
+            <a href="account.html" class="user-link" aria-label="Account">
+                <i class="far fa-user"></i>
+            </a>
+
+            <!-- <a href="login.html" class="site-login-btn">Login</a> -->
+        </div>
+
+    </div>
+</header>
+
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="container hero-row">
+
+        <div>
+            <span class="eyebrow">YOUR ACCOUNT</span>
+            <h1>My Account</h1>
+            <p>Manage your personal information and account details.</p>
+        </div>
+
+        <i class="far fa-user-circle hero-heart"></i>
+
+    </div>
+</section>
+
+
+<!-- ACCOUNT SECTION -->
+<main class="account-section">
+
+    <div class="container">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            My Account
+        </nav>
+
+
+        <!-- ACCOUNT PROFILE -->
+        <div class="account-layout">
+
+            <div class="account-main">
+
+                <!-- PERSONAL INFORMATION -->
+                <section class="account-card">
+
+                    <div class="account-card-heading">
+                        <div class="account-section-icon">
+                            <i class="far fa-user"></i>
+                        </div>
+
+                        <div>
+                            <h2>Personal Information</h2>
+                            <p>Update your personal details below.</p>
+                        </div>
+                    </div>
+
+                    <form id="accountForm">
+
+                        <div class="account-form-grid">
+
+                            <div class="account-field">
+                                <label for="accountName">Full Name</label>
+                                <input type="text" id="accountName"
+                                       placeholder="Enter your full name"
+                                       required>
+                            </div>
+
+                            <div class="account-field">
+                                <label for="accountEmail">Email Address</label>
+                                <input type="email" id="accountEmail"
+                                       placeholder="Enter your email"
+                                       required>
+                            </div>
+
+                            <div class="account-field">
+                                <label for="accountPhone">Mobile Number</label>
+                                <input type="tel" id="accountPhone"
+                                       placeholder="10-digit mobile number"
+                                       pattern="[6-9][0-9]{9}"
+                                       maxlength="10"
+                                       required>
+                            </div>
+
+                            <div class="account-field">
+                                <label for="accountGender">Gender</label>
+                                <select id="accountGender">
+                                    <option value="">Select gender</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Other">Other</option>
+                                    <option value="Prefer not to say">Prefer not to say</option>
+                                </select>
+                            </div>
+
+                            <div class="account-field">
+                                <label for="accountDob">Date of Birth</label>
+                                <input type="date" id="accountDob">
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- ADDRESS INFORMATION -->
+                <section class="account-card">
+
+                    <div class="account-card-heading">
+                        <div class="account-section-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+
+                        <div>
+                            <h2>Address Information</h2>
+                            <p>Keep your delivery address up to date.</p>
+                        </div>
+                    </div>
+
+                    <div class="account-form-grid">
+
+                        <div class="account-field full-width">
+                            <label for="accountAddress">House / Flat Number</label>
+                            <input type="text" id="accountAddress"
+                                   placeholder="Enter house or flat number">
+                        </div>
+
+                        <div class="account-field full-width">
+                            <label for="accountStreet">Street / Area</label>
+                            <input type="text" id="accountStreet"
+                                   placeholder="Enter street or area">
+                        </div>
+
+                        <div class="account-field">
+                            <label for="accountCity">City</label>
+                            <input type="text" id="accountCity"
+                                   placeholder="Enter city">
+                        </div>
+
+                        <div class="account-field">
+                            <label for="accountState">State</label>
+                            <input type="text" id="accountState"
+                                   placeholder="Enter state">
+                        </div>
+
+                        <div class="account-field">
+                            <label for="accountPincode">PIN Code</label>
+                            <input type="text" id="accountPincode"
+                                   placeholder="6-digit PIN code"
+                                   pattern="[0-9]{6}"
+                                   maxlength="6">
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ACCOUNT SECURITY -->
+                <section class="account-card">
+
+                    <div class="account-card-heading">
+                        <div class="account-section-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+
+                        <div>
+                            <h2>Account Security</h2>
+                            <p>Change your password to keep your account secure.</p>
+                        </div>
+                    </div>
+
+                    <div class="account-form-grid">
+
+                        <div class="account-field full-width">
+                            <label for="currentPassword">Current Password</label>
+
+                            <div class="account-password">
+                                <input type="password" id="currentPassword"
+                                       placeholder="Enter current password">
+                                <button type="button" class="account-eye"
+                                        data-target="currentPassword"
+                                        aria-label="Show password">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="account-field">
+                            <label for="newPassword">New Password</label>
+
+                            <div class="account-password">
+                                <input type="password" id="newPassword"
+                                       placeholder="Enter new password"
+                                       minlength="8">
+                                <button type="button" class="account-eye"
+                                        data-target="newPassword"
+                                        aria-label="Show password">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="account-field">
+                            <label for="confirmNewPassword">Confirm New Password</label>
+
+                            <div class="account-password">
+                                <input type="password" id="confirmNewPassword"
+                                       placeholder="Confirm new password"
+                                       minlength="8">
+                                <button type="button" class="account-eye"
+                                        data-target="confirmNewPassword"
+                                        aria-label="Show password">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <p class="account-security-note">
+                        <i class="fas fa-info-circle"></i>
+                        Leave password fields blank if you don't want to change your password.
+                    </p>
+
+                </section>
+
+
+                <!-- SAVE BUTTON -->
+                <div class="account-actions">
+
+                    <button type="reset" form="accountForm"
+                            class="account-cancel-btn">
+                        Cancel
+                    </button>
+
+                    <button type="button" id="saveAccount"
+                            class="account-save-btn">
+                        <i class="fas fa-check"></i>
+                        Save Changes
+                    </button>
+
+                </div>
+
+                <p id="accountMessage" class="account-message"
+                   role="status"></p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+  <!-- FOOTER -->
+  
+<!-- CUSTOMER FOOTER -->
+ <!--
+<footer class="site-footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            
+            <div class="footer-brand">
+                <h2>StartupSakhi</h2>
+                <p>A little support for big dreams.</p>
+            </div>
+
+            
+            <div class="footer-col">
+                <h4>EXPLORE</h4>
+                <a href="index.html">Home</a>
+                <a href="categories.html">Shop Categories</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="my_orders.html">My Orders</a>
+            </div>
+
+            
+            <div class="footer-col">
+                <h4>ACCOUNT</h4>
+                <a href="login.html">Login</a>
+                <a href="register.html">Create Account</a>
+                <a href="cart.html">My Cart</a>
+            </div>
+
+            
+            <div class="footer-col">
+                <h4>CONNECT</h4>
+                <a href="#">Help Centre</a>
+                <a href="#">Contact Us</a>
+                <a href="mailto:hello@startupsakhi.com">
+                    hello@startupsakhi.com
+                </a>
+            </div>
+
+        </div>
+
+        
+        <p class="footer-note">
+            © 2026 StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+            Made for small businesses with big dreams
+        </p>
+
+    </div>
+</footer>
+-->
+
+
+<script src="../../js/customer_common.js"></script>
+<script src="../../js/account.js"></script>
+
+</body>
+</html>

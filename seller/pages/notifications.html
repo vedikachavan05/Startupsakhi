@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>StartupSakhi — Notifications</title>
+
+  <!-- Same Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Existing common styling -->
+  <link rel="stylesheet" href="../../css/categoryselection.css">
+
+  <!-- Dashboard styling -->
+  <link rel="stylesheet" href="../../css/seller_dashboard.css">
+
+  <!-- Notifications styling -->
+  <link rel="stylesheet" href="../../css/notifications.css">
+</head>
+
+<body>
+
+  <!-- DECORATIVE FLOWERS -->
+  <img src="../../assets/category_selection_seller/decorator_items/flower1.png"
+       alt="" aria-hidden="true" class="side-decor side-decor-left">
+
+  <img src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+       alt="" aria-hidden="true" class="side-decor side-decor-right">
+
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="header-inner">
+
+      <a href="sellerdashboard.html" class="brand-logo">
+        <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+             alt="StartupSakhi Logo" class="logo-img">
+        <span class="brand-name">StartupSakhi</span>
+      </a>
+
+      <div class="header-actions">
+
+        <button class="mobile-menu-btn" id="menuToggle"
+                aria-label="Toggle navigation">
+          ☰
+        </button>
+
+        <!-- ACTIVE NOTIFICATION ICON -->
+        <a href="notifications.html"
+           class="notification-btn active"
+           aria-label="Notifications">
+          ♧
+          <span class="notification-dot"></span>
+        </a>
+
+        <!-- PROFILE -->
+        <a href="myprofile.html" class="profile-menu">
+          <div class="profile-avatar">S</div>
+
+          <div class="profile-details">
+            <span class="profile-name">Seller Name</span>
+            <span class="profile-role">Seller Account</span>
+          </div>
+
+          <span class="profile-arrow">⌄</span>
+        </a>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- DASHBOARD LAYOUT -->
+  <main class="dashboard-layout">
+
+    <!-- SIDEBAR — SAME AS DASHBOARD -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+
+      <div class="sidebar-heading">
+        <span>YOUR WORKSPACE</span>
+      </div>
+
+      <nav class="sidebar-nav">
+
+        <a href="sellerdashboard.html" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <div class="nav-group">
+
+          <button class="nav-item nav-parent" id="productsMenuToggle"
+                  type="button" aria-expanded="false">
+            <span class="nav-icon">♧</span>
+            <span>My Products</span>
+            <span class="submenu-arrow">⌄</span>
+          </button>
+
+          <div class="nav-submenu" id="productsSubmenu">
+
+            <a href="my_products.html" class="submenu-item">
+              View All Products
+            </a>
+
+            <a href="add_product.html" class="submenu-item">
+              Add Product
+            </a>
+
+            <a href="my_products.html?mode=edit" class="submenu-item">
+              Edit Products
+            </a>
+
+            <a href="my_products.html?mode=remove" class="submenu-item">
+              Remove Products
+            </a>
+
+          </div>
+        </div>
+
+        <a href="sellerorders.html" class="nav-item">
+          <span class="nav-icon">▤</span>
+          <span>Orders</span>
+          <span class="nav-count">3</span>
+        </a>
+
+        <a href="earnings.html" class="nav-item">
+          <span class="nav-icon">₹</span>
+          <span>Earnings</span>
+        </a>
+
+        <a href="analytics.html" class="nav-item">
+          <span class="nav-icon">▥</span>
+          <span>Analytics</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-heading">
+          <span>ACCOUNT</span>
+        </div>
+
+        <a href="mystore.html" class="nav-item">
+          <span class="nav-icon">⌑</span>
+          <span>My Store</span>
+        </a>
+
+        <a href="settings.html" class="nav-item">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-support">
+        <div class="support-flower">✿</div>
+        <h3>Need a little help?</h3>
+        <p>We're here to support your business journey.</p>
+        <a href="mailto:hello@startupsakhi.com">
+          Contact Support →
+        </a>
+      </div>
+
+      <a href="index.html" class="logout-link">
+        <span>↪</span> Log Out
+      </a>
+
+    </aside>
+
+
+    <!-- NOTIFICATIONS CONTENT -->
+    <section class="dashboard-content notifications-page">
+
+      <!-- PAGE INTRODUCTION -->
+      <div class="welcome-section">
+
+        <div>
+          <p class="dashboard-eyebrow">YOUR BUSINESS UPDATES</p>
+
+          <h1>Your <span>Notifications</span></h1>
+
+          <p class="welcome-description">
+            Stay updated with your orders, products and everything
+            happening in your business.
+          </p>
+        </div>
+
+        <div class="welcome-date notification-welcome-date">
+          <span>✿</span>
+          <div>
+            <small>YOUR UPDATES</small>
+            <p>Stay in the loop!</p>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- NOTIFICATION SUMMARY -->
+      <div class="notification-summary">
+
+        <div class="notification-summary-icon">♧</div>
+
+        <div class="notification-summary-text">
+          <h2>You have <span id="unreadCount">4</span> unread updates</h2>
+          <p>Here are the latest happenings in your seller account.</p>
+        </div>
+
+        <button type="button" id="markAllRead"
+                class="mark-all-btn">
+          ✓ Mark All as Read
+        </button>
+
+      </div>
+
+
+      <!-- NOTIFICATION FILTERS -->
+      <div class="dashboard-panel notification-panel">
+
+        <div class="notification-heading">
+
+          <div>
+            <h2>Recent Activity</h2>
+            <p>All your important updates in one place.</p>
+          </div>
+
+          <button type="button" id="clearAllNotifications"
+                  class="clear-all-btn">
+            Clear All
+          </button>
+
+        </div>
+
+
+        <!-- FILTER TABS -->
+        <div class="notification-tabs" role="group"
+             aria-label="Filter notifications">
+
+          <button type="button" class="notification-tab active"
+                  data-filter="all">
+            All
+            <span id="allCount">6</span>
+          </button>
+
+          <button type="button" class="notification-tab"
+                  data-filter="orders">
+            Orders
+          </button>
+
+          <button type="button" class="notification-tab"
+                  data-filter="products">
+            Products
+          </button>
+
+          <button type="button" class="notification-tab"
+                  data-filter="account">
+            Account
+          </button>
+
+        </div>
+
+
+        <!-- TODAY -->
+        <div class="notification-group">
+
+          <h3 class="notification-date-heading">TODAY</h3>
+
+          <!-- NEW ORDER -->
+          <article class="notification-item unread"
+                   data-category="orders">
+
+            <div class="notification-type-icon order-notification">
+              ▤
+            </div>
+
+            <div class="notification-details">
+
+              <div class="notification-title-row">
+                <h3>New Order Received!</h3>
+                <span class="unread-indicator"></span>
+              </div>
+
+              <p>
+                You have received a new order for
+                <strong>Handmade Clay Pot</strong>.
+                Get it ready for your customer!
+              </p>
+
+              <span class="notification-time">2 hours ago</span>
+
+            </div>
+
+            <button type="button" class="notification-read-btn"
+                    aria-label="Mark notification as read"
+                    title="Mark as read">
+              ✓
+            </button>
+
+          </article>
+
+
+          <!-- PRODUCT UPDATE -->
+          <article class="notification-item unread"
+                   data-category="products">
+
+            <div class="notification-type-icon product-notification">
+              ♧
+            </div>
+
+            <div class="notification-details">
+
+              <div class="notification-title-row">
+                <h3>Product Successfully Listed</h3>
+                <span class="unread-indicator"></span>
+              </div>
+
+              <p>
+                Your product <strong>Artisan Candle Set</strong>
+                has been successfully added to your store.
+              </p>
+
+              <span class="notification-time">5 hours ago</span>
+
+            </div>
+
+            <button type="button" class="notification-read-btn"
+                    aria-label="Mark notification as read"
+                    title="Mark as read">
+              ✓
+            </button>
+
+          </article>
+
+
+          <!-- PAYMENT UPDATE -->
+          <article class="notification-item unread"
+                   data-category="orders">
+
+            <div class="notification-type-icon payment-notification">
+              ₹
+            </div>
+
+            <div class="notification-details">
+
+              <div class="notification-title-row">
+                <h3>Payment Update</h3>
+                <span class="unread-indicator"></span>
+              </div>
+
+              <p>
+                Payment of <strong>₹1,200</strong> for order
+                <strong>#SS1002</strong> has been received.
+              </p>
+
+              <span class="notification-time">Yesterday</span>
+
+            </div>
+
+            <button type="button" class="notification-read-btn"
+                    aria-label="Mark notification as read"
+                    title="Mark as read">
+              ✓
+            </button>
+
+          </article>
+
+        </div>
+
+
+        <!-- EARLIER -->
+        <div class="notification-group">
+
+          <h3 class="notification-date-heading">EARLIER</h3>
+
+          <!-- ACCOUNT UPDATE -->
+          <article class="notification-item unread"
+                   data-category="account">
+
+            <div class="notification-type-icon account-notification">
+              ♙
+            </div>
+
+            <div class="notification-details">
+
+              <div class="notification-title-row">
+                <h3>Welcome to StartupSakhi!</h3>
+                <span class="unread-indicator"></span>
+              </div>
+
+              <p>
+                Your seller account is ready.
+                We're happy to be a part of your business journey.
+              </p>
+
+              <span class="notification-time">2 days ago</span>
+
+            </div>
+
+            <button type="button" class="notification-read-btn"
+                    aria-label="Mark notification as read"
+                    title="Mark as read">
+              ✓
+            </button>
+
+          </article>
+
+
+          <!-- ORDER UPDATE -->
+          <article class="notification-item"
+                   data-category="orders">
+
+            <div class="notification-type-icon order-notification">
+              ✓
+            </div>
+
+            <div class="notification-details">
+
+              <div class="notification-title-row">
+                <h3>Order Successfully Delivered</h3>
+              </div>
+
+              <p>
+                Order <strong>#SS1003</strong> has been
+                marked as delivered.
+              </p>
+
+              <span class="notification-time">3 days ago</span>
+
+            </div>
+
+            <button type="button" class="notification-read-btn"
+                    aria-label="Mark notification as read"
+                    title="Mark as read">
+              ✓
+            </button>
+
+          </article>
+
+
+          <!-- BUSINESS REMINDER -->
+          <article class="notification-item"
+                   data-category="account">
+
+            <div class="notification-type-icon reminder-notification">
+              ✿
+            </div>
+
+            <div class="notification-details">
+
+              <div class="notification-title-row">
+                <h3>A Little Business Reminder</h3>
+              </div>
+
+              <p>
+                Remember to keep your store information
+                and product details updated.
+              </p>
+
+              <span class="notification-time">5 days ago</span>
+
+            </div>
+
+            <button type="button" class="notification-read-btn"
+                    aria-label="Mark notification as read"
+                    title="Mark as read">
+              ✓
+            </button>
+
+          </article>
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+        <div class="notification-empty" id="notificationEmpty"
+             hidden>
+
+          <div class="empty-notification-icon">♡</div>
+
+          <h3>No notifications here</h3>
+
+          <p>
+            You're all caught up! New updates will appear here.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- BOTTOM REMINDER -->
+      <div class="motivation-banner notification-reminder">
+
+        <div>
+          <span class="motivation-eyebrow">A LITTLE REMINDER</span>
+
+          <h2>Every update brings you one step forward.</h2>
+
+          <p>
+            Keep an eye on your notifications and never miss
+            an important moment in your business journey.
+          </p>
+        </div>
+
+        <div class="motivation-flower">❀</div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <!-- FOOTER: Existing dashboard footer -->
+   <!--
+  
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <h2>StartupSakhi</h2>
+        <p>A little support for big dreams.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>EXPLORE</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="index.html#works">How it works</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>CONNECT</h3>
+        <a href="contact.html">Contact us</a>
+        <a href="mailto:hello@startupsakhi.com">hello@startupsakhi.com</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>FOLLOW ALONG</h3>
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+      </div>
+
+    </div>
+
+    <div class="footer-note">
+      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;Made for small businesses with big dreams
+    </div>
+
+  </footer>
+-->
+
+  <script src="../../js/seller_dashboard.js"></script>
+  <script src="../../js/notifications.js"></script>
+
+</body>
+</html>

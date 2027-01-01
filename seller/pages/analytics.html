@@ -42,21 +42,23 @@
         <button class="mobile-menu-btn" id="menuToggle"
                 aria-label="Toggle navigation">☰</button>
 
-        <button class="notification-btn"
-                aria-label="Notifications">♧</button>
+         <a href="notifications.html"
+           class="notification-btn active"
+           aria-label="Notifications">
+          ♧
+          <span class="notification-dot"></span>
+        </a>
+     
+<a href="myprofile.html" class="profile-menu">
+    <div class="profile-avatar">S</div>
 
-        <div class="profile-menu">
-          <div class="profile-avatar">S</div>
+    <div class="profile-details">
+        <span class="profile-name">Seller Name</span>
+        <span class="profile-role">Seller Account</span>
+    </div>
 
-          <div class="profile-details">
-            <span class="profile-name">Seller Name</span>
-            <span class="profile-role">Seller Account</span>
-          </div>
-
-          <span class="profile-arrow">⌄</span>
-        </div>
-
-      </div>
+    <span class="profile-arrow">⌄</span>
+</a>
     </div>
   </header>
 
@@ -136,7 +138,7 @@
           <span>My Store</span>
         </a>
 
-        <a href="settings.html"nav-item">
+        <a href="settings.html" class="nav-item">
           <span class="nav-icon">⚙</span>
           <span>Settings</span>
         </a>
@@ -430,32 +432,28 @@
 
   </main>
 
-
-  <!-- FOOTER -->
-  <footer id="contact" class="site-footer">
+  <!-- FOOTER: Existing dashboard footer -->
+   <!--
+  <footer id="contact">
 
     <div class="footer-grid">
 
       <div class="footer-brand">
-        <div class="footer-brand-row">
-          <h2>StartupSakhi</h2>
-        </div>
+        <h2>StartupSakhi</h2>
         <p>A little support for big dreams.</p>
       </div>
 
       <div class="footer-column">
         <h3>EXPLORE</h3>
-        <a href="index.html#home">Home</a>
-        <a href="index.html#benefits">About</a>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
         <a href="index.html#works">How it works</a>
       </div>
 
       <div class="footer-column">
         <h3>CONNECT</h3>
-        <a href="index.html#join">Contact us</a>
-        <a href="mailto:hello@startupsakhi.com">
-          hello@startupsakhi.com
-        </a>
+        <a href="contact.html">Contact us</a>
+        <a href="mailto:hello@startupsakhi.com">hello@startupsakhi.com</a>
       </div>
 
       <div class="footer-column">
@@ -468,11 +466,14 @@
     </div>
 
     <div class="footer-note">
-      © StartupSakhi · Made for small businesses with big dreams
+      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;Made for small businesses with big dreams
     </div>
 
   </footer>
 
+</div>
+
+-->
 
   <!-- CHART.JS -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

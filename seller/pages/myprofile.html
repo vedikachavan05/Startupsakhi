@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>StartupSakhi — My Account</title>
+
+  <!-- Same Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Existing common styling -->
+  <link rel="stylesheet" href="../../css/categoryselection.css">
+
+  <!-- Dashboard styling -->
+  <link rel="stylesheet" href="../../css/seller_dashboard.css">
+
+  <!-- My Account styling -->
+  <link rel="stylesheet" href="../../css/my_profile.css">
+</head>
+
+<body>
+
+  <!-- DECORATIVE FLOWERS -->
+  <img src="../../assets/category_selection_seller/decorator_items/flower1.png"
+       alt="" aria-hidden="true" class="side-decor side-decor-left">
+
+  <img src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+       alt="" aria-hidden="true" class="side-decor side-decor-right">
+
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="header-inner">
+
+      <a href="sellerdashboard.html" class="brand-logo">
+        <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+             alt="StartupSakhi Logo" class="logo-img">
+        <span class="brand-name">StartupSakhi</span>
+      </a>
+
+      <div class="header-actions">
+
+        <button class="mobile-menu-btn" id="menuToggle"
+                aria-label="Toggle navigation">
+          ☰
+        </button>
+ <a href="notifications.html"
+           class="notification-btn active"
+           aria-label="Notifications">
+          ♧
+          <span class="notification-dot"></span>
+        </a>
+        <!-- CLICKABLE PROFILE -->
+        <a href="myprofile.html" class="profile-menu">
+          <div class="profile-avatar">S</div>
+          <div class="profile-details">
+            <span class="profile-name">Seller Name</span>
+            <span class="profile-role">Seller Account</span>
+          </div>
+          <span class="profile-arrow">⌄</span>
+        </a>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- DASHBOARD LAYOUT -->
+  <main class="dashboard-layout">
+
+    <!-- SIDEBAR — UNCHANGED -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+
+      <div class="sidebar-heading">
+        <span>YOUR WORKSPACE</span>
+      </div>
+
+      <nav class="sidebar-nav">
+
+        <a href="sellerdashboard.html" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <div class="nav-group">
+
+          <button class="nav-item nav-parent" id="productsMenuToggle"
+                  type="button" aria-expanded="false">
+            <span class="nav-icon">♧</span>
+            <span>My Products</span>
+            <span class="submenu-arrow">⌄</span>
+          </button>
+
+          <div class="nav-submenu" id="productsSubmenu">
+
+            <a href="my_products.html" class="submenu-item">
+              View All Products
+            </a>
+
+            <a href="add_product.html" class="submenu-item">
+              Add Product
+            </a>
+
+            <a href="my_products.html?mode=edit" class="submenu-item">
+              Edit Products
+            </a>
+
+            <a href="my_products.html?mode=remove" class="submenu-item">
+              Remove Products
+            </a>
+
+          </div>
+        </div>
+
+        <a href="sellerorders.html" class="nav-item">
+          <span class="nav-icon">▤</span>
+          <span>Orders</span>
+          <span class="nav-count">3</span>
+        </a>
+
+        <a href="earnings.html" class="nav-item">
+          <span class="nav-icon">₹</span>
+          <span>Earnings</span>
+        </a>
+
+        <a href="analytics.html" class="nav-item">
+          <span class="nav-icon">▥</span>
+          <span>Analytics</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-heading">
+          <span>ACCOUNT</span>
+        </div>
+
+        <a href="mystore.html" class="nav-item">
+          <span class="nav-icon">⌑</span>
+          <span>My Store</span>
+        </a>
+
+        <a href="settings.html" class="nav-item">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-support">
+        <div class="support-flower">✿</div>
+        <h3>Need a little help?</h3>
+        <p>We're here to support your business journey.</p>
+        <a href="mailto:hello@startupsakhi.com">
+          Contact Support →
+        </a>
+      </div>
+
+      <a href="index.html" class="logout-link">
+        <span>↪</span> Log Out
+      </a>
+
+    </aside>
+
+
+    <!-- MY ACCOUNT CONTENT -->
+    <section class="dashboard-content account-page">
+
+      <!-- PAGE INTRODUCTION -->
+      <div class="welcome-section">
+
+        <div>
+          <p class="dashboard-eyebrow">YOUR PERSONAL SPACE</p>
+
+          <h1>My <span>Account</span></h1>
+
+          <p class="welcome-description">
+            Manage your personal details and business information
+            all in one place.
+          </p>
+        </div>
+
+        <div class="welcome-date">
+          <span>✿</span>
+          <div>
+            <small>YOUR PROFILE</small>
+            <p>Seller Account</p>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- PROFILE SUMMARY -->
+      <div class="account-profile-card">
+
+        <div class="account-avatar">S</div>
+
+        <div class="account-profile-info">
+          <h2>Seller Name</h2>
+          <p>StartupSakhi Seller</p>
+          <span class="account-status">✿ Active Seller</span>
+        </div>
+
+        <div class="account-profile-note">
+          Your journey, your business, your identity.
+        </div>
+
+      </div>
+
+
+      <!-- PERSONAL INFORMATION -->
+      <div class="dashboard-panel account-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Personal Information</h2>
+            <p>Details about you and how we can reach you.</p>
+          </div>
+
+          <button type="button" class="account-edit-btn"
+                  data-edit-section="personal">
+            Edit Details
+          </button>
+        </div>
+
+        <form id="personalInfoForm">
+
+          <div class="account-form-grid">
+
+            <div class="account-field">
+              <label for="sellerName">Full Name</label>
+              <input type="text" id="sellerName"
+                     placeholder="Enter your full name" readonly>
+            </div>
+
+            <div class="account-field">
+              <label for="sellerEmail">Email Address</label>
+              <input type="email" id="sellerEmail"
+                     placeholder="Enter your email address" readonly>
+            </div>
+
+            <div class="account-field">
+              <label for="sellerPhone">Phone Number</label>
+              <input type="tel" id="sellerPhone"
+                     placeholder="Enter your phone number" readonly>
+            </div>
+
+            <div class="account-field">
+              <label for="sellerCity">City</label>
+              <input type="text" id="sellerCity"
+                     placeholder="Enter your city" readonly>
+            </div>
+
+            <div class="account-field account-full-width">
+              <label for="sellerAddress">Residential Address</label>
+              <textarea id="sellerAddress" rows="3"
+                        placeholder="Enter your address"
+                        readonly></textarea>
+            </div>
+
+          </div>
+
+          <div class="account-form-actions" id="personalActions" hidden>
+            <button type="button" class="account-cancel-btn"
+                    data-cancel-section="personal">
+              Cancel
+            </button>
+
+            <button type="submit" class="account-save-btn">
+              Save Changes
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+
+      <!-- BUSINESS INFORMATION -->
+      <div class="dashboard-panel account-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Business Information</h2>
+            <p>Tell us a little more about your business.</p>
+          </div>
+
+          <button type="button" class="account-edit-btn"
+                  data-edit-section="business">
+            Edit Details
+          </button>
+        </div>
+
+        <form id="businessInfoForm">
+
+          <div class="account-form-grid">
+
+            <div class="account-field">
+              <label for="businessName">Business Name</label>
+              <input type="text" id="businessName"
+                     placeholder="Enter your business name" readonly>
+            </div>
+
+            <div class="account-field">
+              <label for="businessCategory">Business Category</label>
+              <input type="text" id="businessCategory"
+                     placeholder="Enter your business category" readonly>
+            </div>
+
+            <div class="account-field">
+              <label for="businessEmail">Business Email</label>
+              <input type="email" id="businessEmail"
+                     placeholder="Enter business email" readonly>
+            </div>
+
+            <div class="account-field">
+              <label for="businessPhone">Business Phone</label>
+              <input type="tel" id="businessPhone"
+                     placeholder="Enter business phone" readonly>
+            </div>
+
+            <div class="account-field account-full-width">
+              <label for="businessAddress">Business Address</label>
+              <textarea id="businessAddress" rows="3"
+                        placeholder="Enter your business address"
+                        readonly></textarea>
+            </div>
+
+            <div class="account-field account-full-width">
+              <label for="businessDescription">About Your Business</label>
+              <textarea id="businessDescription" rows="4"
+                        placeholder="Write a short description about your business"
+                        readonly></textarea>
+            </div>
+
+          </div>
+
+          <div class="account-form-actions" id="businessActions" hidden>
+            <button type="button" class="account-cancel-btn"
+                    data-cancel-section="business">
+              Cancel
+            </button>
+
+            <button type="submit" class="account-save-btn">
+              Save Changes
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+
+      <!-- ACCOUNT SECURITY -->
+      <div class="dashboard-panel account-panel security-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Account Security</h2>
+            <p>Keep your account safe and secure.</p>
+          </div>
+        </div>
+
+        <div class="security-content">
+
+          <div class="security-icon">♙</div>
+
+          <div class="security-text">
+            <h3>Password & Login</h3>
+            <p>
+              Update your password regularly to help protect
+              your seller account.
+            </p>
+          </div>
+
+          <a href="settings.html" class="account-security-btn">
+            Manage Password →
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- REMINDER -->
+      <div class="motivation-banner account-reminder">
+
+        <div>
+          <span class="motivation-eyebrow">A LITTLE REMINDER</span>
+
+          <h2>Your business deserves to shine.</h2>
+
+          <p>
+            Keep your account information updated so your
+            StartupSakhi journey stays smooth.
+          </p>
+        </div>
+
+        <div class="motivation-flower">❀</div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER: Existing dashboard footer -->
+   <!--
+  
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <h2>StartupSakhi</h2>
+        <p>A little support for big dreams.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>EXPLORE</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="index.html#works">How it works</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>CONNECT</h3>
+        <a href="contact.html">Contact us</a>
+        <a href="mailto:hello@startupsakhi.com">hello@startupsakhi.com</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>FOLLOW ALONG</h3>
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">Pinterest</a>
+      </div>
+
+    </div>
+
+    <div class="footer-note">
+      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;Made for small businesses with big dreams
+    </div>
+
+  </footer>
+
+
+
+-->
+  <script src="../../js/seller_dashboard.js"></script>
+  <script src="../../js/myaccount.js"></script>
+
+</body>
+</html>

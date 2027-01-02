@@ -95,20 +95,20 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # ==========================================
 # DATABASE CONFIGURATION - MYSQL
 # ==========================================
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'startupsakhi_db',
-        'USER': 'startupsakhi_user',
-        'PASSWORD':'TechFemme10',
-        'HOST': 'localhost',
-        'PORT': '3306',
+        'NAME': os.getenv('DB_NAME', 'startupsakhi_db'),
+        'USER': os.getenv('DB_USER', 'startupsakhi_user'),
+        'PASSWORD': os.getenv('DB_PASSWORD', ''),
+        'HOST': os.getenv('DB_HOST', 'localhost'),
+        'PORT': os.getenv('DB_PORT', '3306'),
         'OPTIONS': {
             'charset': 'utf8mb4',
         },
     }
 }
-
 
 # ==========================================
 # PASSWORD VALIDATION

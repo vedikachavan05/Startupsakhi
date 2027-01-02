@@ -11,22 +11,22 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+
     env:
-    env:
-  DB_NAME: startupsakhi_db
-  DB_USER: startupsakhi_user
-  DB_PASSWORD: CI_test_12345
-  DB_HOST: 127.0.0.1
-  DB_PORT: 3306
+      DB_NAME: startupsakhi_db
+      DB_USER: startupsakhi_user
+      DB_PASSWORD: CI_test_12345
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
 
     services:
       mysql:
         image: mysql:8.0
         env:
-         MYSQL_DATABASE: startupsakhi_db
-        MYSQL_USER: startupsakhi_user
-        MYSQL_PASSWORD: CI_test_12345
-        MYSQL_ROOT_PASSWORD: rootpassword
+          MYSQL_DATABASE: startupsakhi_db
+          MYSQL_USER: startupsakhi_user
+          MYSQL_PASSWORD: CI_test_12345
+          MYSQL_ROOT_PASSWORD: rootpassword
         ports:
           - 3306:3306
         options: >-

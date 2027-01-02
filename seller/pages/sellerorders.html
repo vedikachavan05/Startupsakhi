@@ -30,45 +30,52 @@
        class="side-decor side-decor-right">
 
 
-  <!-- HEADER -->
-  <header class="top-header">
-    <div class="header-inner">
+<!-- HEADER -->
+<header class="top-header">
+  <div class="header-inner">
 
-      <a href="sellerdashboard.html" class="brand-logo">
-        <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
-             alt="StartupSakhi Logo" class="logo-img">
-        <span class="brand-name">StartupSakhi</span>
+    <a href="sellerdashboard.html" class="brand-logo">
+      <img
+        src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+        alt="StartupSakhi Logo"
+        class="logo-img"
+      >
+      <span class="brand-name">StartupSakhi</span>
+    </a>
+
+    <div class="header-actions">
+
+      <button class="mobile-menu-btn" id="menuToggle"
+        aria-label="Toggle navigation">
+        ☰
+      </button>
+
+      <a href="notifications.html"
+        class="notification-btn active"
+        aria-label="Notifications">
+        ♧
+        <span class="notification-dot"></span>
       </a>
 
-      <div class="header-actions">
-
-        <button class="mobile-menu-btn" id="menuToggle"
-                aria-label="Toggle navigation">
-          ☰
-        </button>
-
-         <a href="notifications.html"
-           class="notification-btn active"
-           aria-label="Notifications">
-          ♧
-          <span class="notification-dot"></span>
       <a href="myprofile.html" class="profile-menu">
-    <div class="profile-avatar" id="dashboardAvatar">
-        {{ seller_name|first|upper }}
-    </div>
+        <div class="profile-avatar" id="dashboardAvatar">
+          {{ seller_name|first|upper }}
+        </div>
 
-    <div class="profile-details">
-        <span class="profile-name" id="dashboardProfileName">
+        <div class="profile-details">
+          <span class="profile-name" id="dashboardProfileName">
             {{ seller_name }}
-        </span>
-        <span class="profile-role">Seller Account</span>
-    </div>
+          </span>
+          <span class="profile-role">Seller Account</span>
+        </div>
 
-    <span class="profile-arrow">⌄</span>
-</a>
+        <span class="profile-arrow">⌄</span>
+      </a>
 
     </div>
-  </header>
+  </div>
+</header>
+
 
 
   <!-- DASHBOARD LAYOUT -->
@@ -481,45 +488,42 @@
 
 
 
-  <!-- FOOTER: Existing dashboard footer -->
-   <!--
-  
+  <footer id="contact">
 
-    <div class="footer-grid">
+  <div class="footer-grid">
 
-      <div class="footer-brand">
-        <h2>StartupSakhi</h2>
-        <p>A little support for big dreams.</p>
-      </div>
-
-      <div class="footer-column">
-        <h3>EXPLORE</h3>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="index.html#works">How it works</a>
-      </div>
-
-      <div class="footer-column">
-        <h3>CONNECT</h3>
-        <a href="contact.html">Contact us</a>
-        <a href="mailto:hello@startupsakhi.com">hello@startupsakhi.com</a>
-      </div>
-
-      <div class="footer-column">
-        <h3>FOLLOW ALONG</h3>
-        <a href="#contact">Instagram</a>
-        <a href="#contact">LinkedIn</a>
-        <a href="#contact">Pinterest</a>
-      </div>
-
+    <div class="footer-brand">
+      <h2>StartupSakhi</h2>
+      <p>A little support for big dreams.</p>
     </div>
 
-    <div class="footer-note">
-      © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;Made for small businesses with big dreams
+    <div class="footer-column">
+      <h3>EXPLORE</h3>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="index.html#works">How it works</a>
     </div>
 
-  </footer>
--->
+    <div class="footer-column">
+      <h3>CONNECT</h3>
+      <a href="contact.html">Contact us</a>
+      <a href="mailto:hello@startupsakhi.com">hello@startupsakhi.com</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>FOLLOW ALONG</h3>
+      <a href="#contact">Instagram</a>
+      <a href="#contact">LinkedIn</a>
+      <a href="#contact">Pinterest</a>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    © StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;Made for small businesses with big dreams
+  </div>
+
+</footer>
 
 
   <!-- JAVASCRIPT -->

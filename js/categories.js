@@ -161,10 +161,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         categories.forEach(category => {
 
-            const count = products.filter(
-                product => product.category === category.name
-            ).length;
-
+         const count = category.product_count || 0;
             const categoryImage =
                 category.image || categoryImages[category.name] || "";
 

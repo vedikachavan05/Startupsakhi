@@ -1,0 +1,10 @@
+
+{
+  "scripts": {
+    "format": "prettier --write \"**/*.{js,css,json,html}\"",
+    "format:check": "prettier --check \"**/*.{js,css,json,html}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

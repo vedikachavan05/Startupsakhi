@@ -2152,11 +2152,25 @@ def clear_seller_notifications(request):
 # CUSTOMER - PUBLIC CATEGORIES
 # ==========================================
 
+
 @require_GET
 def get_customer_categories(request):
 
     try:
-        categories = Category.objects.all().order_by('name')
+        from django.db.models import Count, Q
+
+        categories = Category.objects.filter(
+            is_active=True
+        ).annotate(
+            product_count=Count(
+                'subcategories__products',
+                filter=Q(
+                    subcategories__products__status='approved',
+                    subcategories__products__is_active=True
+                ),
+                distinct=True
+            )
+        ).order_by('name')
 
         category_data = []
 
@@ -2165,6 +2179,7 @@ def get_customer_categories(request):
                 'id': category.id,
                 'name': category.name,
                 'description': category.description,
+                'product_count': category.product_count,
                 'image': (
                     request.build_absolute_uri(category.image.url)
                     if category.image else None
@@ -2181,7 +2196,6 @@ def get_customer_categories(request):
             'success': False,
             'message': str(e)
         }, status=500)
-
 
 # ==========================================
 # CUSTOMER - PUBLIC PRODUCT LISTING
@@ -2678,7 +2692,7 @@ def add_customer_cart(request, product_id):
 def update_customer_cart(request, product_id):
     try:
         data = json.loads(request.body or '{}')
-        quantity = int(data.get('quantity', 1))
+        quantity = int(data.get('quantity', 0))
 
         if quantity < 1:
             return JsonResponse({
@@ -3577,11 +3591,17 @@ def update_admin_customer_status(request, customer_id):
 
 
 
-@login_required
 @require_GET
 def get_admin_orders(request):
 
-    # Only admin can access
+    # Check login
+    if not request.user.is_authenticated:
+        return JsonResponse({
+            'success': False,
+            'message': 'Please login as admin.'
+        }, status=401)
+
+    # Check admin role
     if (
         not hasattr(request.user, 'profile')
         or request.user.profile.role != 'admin'
@@ -3591,6 +3611,7 @@ def get_admin_orders(request):
             'message': 'Admin access required.'
         }, status=403)
 
+    # Fetch all orders
     orders = (
         Order.objects
         .select_related('customer')
@@ -3619,7 +3640,9 @@ def get_admin_orders(request):
             if hasattr(seller, 'business_profile'):
                 seller_name = seller.business_profile.business_name
             else:
-                seller_name = seller.get_full_name() or seller.username
+                seller_name = (
+                    seller.get_full_name() or seller.username
+                )
 
             if seller_name not in seller_names:
                 seller_names.append(seller_name)
@@ -3633,16 +3656,20 @@ def get_admin_orders(request):
         order_list.append({
             'id': order.id,
             'order_number': order.order_number,
+
             'customer_name': (
                 customer.get_full_name()
                 or customer.username
             ),
+
             'customer_email': customer.email,
+
             'customer_phone': (
                 customer.profile.phone
                 if hasattr(customer, 'profile')
                 else ''
             ),
+
             'products': product_names,
             'product_names': ', '.join(product_names),
             'seller_name': ', '.join(seller_names) or '—',
@@ -3652,7 +3679,9 @@ def get_admin_orders(request):
             'payment_status': order.payment_status,
             'status': order.status,
             'shipping_address': order.shipping_address,
+
             'order_date': order.created_at.strftime('%d %b %Y'),
+
             'order_datetime': order.created_at.strftime(
                 '%d %b %Y, %I:%M %p'
             )
@@ -3662,14 +3691,17 @@ def get_admin_orders(request):
         'success': True,
         'orders': order_list,
         'total_orders': len(order_list),
+
         'new_orders': sum(
             1 for order in order_list
             if order['status'] == 'New'
         ),
+
         'shipped_orders': sum(
             1 for order in order_list
             if order['status'] == 'Shipped'
         ),
+
         'delivered_orders': sum(
             1 for order in order_list
             if order['status'] == 'Delivered'

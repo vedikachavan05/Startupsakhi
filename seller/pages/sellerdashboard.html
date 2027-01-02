@@ -22,37 +22,26 @@
 <body>
 
   <!-- DECORATIVE FLOWERS -->
-  <img
-    src="../../assets/category_selection_seller/decorator_items/flower1.png"
-    alt=""
-    aria-hidden="true"
-    class="side-decor side-decor-left"
-  >
+  <img src="../../assets/category_selection_seller/decorator_items/flower1.png"
+       alt="" aria-hidden="true" class="side-decor side-decor-left">
 
-  <img
-    src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
-    alt=""
-    aria-hidden="true"
-    class="side-decor side-decor-right"
-  >
+  <img src="../../assets/category_selection_seller/decorator_items/flower2.jpg"
+       alt="" aria-hidden="true" class="side-decor side-decor-right">
 
   <!-- HEADER -->
   <header class="top-header">
     <div class="header-inner">
 
       <a href="index.html" class="brand-logo">
-        <img
-          src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
-          alt="StartupSakhi Logo"
-          class="logo-img"
-        >
+        <img src="../../assets/category_selection_seller/logo/arcticons_lotus.png"
+             alt="StartupSakhi Logo" class="logo-img">
         <span class="brand-name">StartupSakhi</span>
       </a>
 
       <div class="header-actions">
 
         <button class="mobile-menu-btn" id="menuToggle"
-          aria-label="Toggle navigation">
+                aria-label="Toggle navigation">
           ☰
         </button>
 
@@ -62,11 +51,16 @@
           ♧
           <span class="notification-dot"></span>
         </a>
-       <a href="myprofile.html" class="profile-menu">
-    <div class="profile-avatar">S</div>
+
+        <a href="myprofile.html" class="profile-menu">
+    <div class="profile-avatar" id="dashboardAvatar">
+        {{ seller_name|first|upper }}
+    </div>
 
     <div class="profile-details">
-        <span class="profile-name">Seller Name</span>
+        <span class="profile-name" id="dashboardProfileName">
+            {{ seller_name }}
+        </span>
         <span class="profile-role">Seller Account</span>
     </div>
 
@@ -76,7 +70,6 @@
       </div>
     </div>
   </header>
-
 
   <!-- DASHBOARD LAYOUT -->
   <main class="dashboard-layout">
@@ -94,43 +87,42 @@
           <span class="nav-icon">⌂</span>
           <span>Dashboard</span>
         </a>
-          
+
         <!-- MY PRODUCTS MENU -->
-<div class="nav-group">
+        <div class="nav-group">
 
-  <button class="nav-item nav-parent" id="productsMenuToggle"
-          type="button" aria-expanded="false">
-    <span class="nav-icon">♧</span>
-    <span>My Products</span>
-    <span class="submenu-arrow">⌄</span>
-  </button>
+          <button class="nav-item nav-parent" id="productsMenuToggle"
+                  type="button" aria-expanded="false">
+            <span class="nav-icon">♧</span>
+            <span>My Products</span>
+            <span class="submenu-arrow">⌄</span>
+          </button>
 
-  <div class="nav-submenu" id="productsSubmenu">
+          <div class="nav-submenu" id="productsSubmenu">
 
-    <a href="my_products.html" class="submenu-item">
-      View All Products
-    </a>
+            <a href="my_products.html" class="submenu-item">
+              View All Products
+            </a>
 
-    <a href="add_product.html" class="submenu-item">
-      Add Product
-    </a>
+            <a href="add_product.html" class="submenu-item">
+              Add Product
+            </a>
 
-    <a href="my_products.html?mode=edit" class="submenu-item">
-      Edit Products
-    </a>
+            <a href="my_products.html?mode=edit" class="submenu-item">
+              Edit Products
+            </a>
 
-    <a href="my_products.html?mode=remove" class="submenu-item">
-      Remove Products
-    </a>
+            <a href="my_products.html?mode=remove" class="submenu-item">
+              Remove Products
+            </a>
 
-  </div>
-
-</div>
+          </div>
+        </div>
 
         <a href="sellerorders.html" class="nav-item">
           <span class="nav-icon">▤</span>
           <span>Orders</span>
-          <span class="nav-count">3</span>
+          <span class="nav-count" id="sidebarOrderCount">0</span>
         </a>
 
         <a href="earnings.html" class="nav-item">
@@ -176,7 +168,6 @@
 
     </aside>
 
-
     <!-- MAIN DASHBOARD CONTENT -->
     <section class="dashboard-content" id="dashboard">
 
@@ -186,7 +177,7 @@
         <div>
           <p class="dashboard-eyebrow">YOUR BUSINESS SPACE</p>
 
-          <h1>Welcome back, <span>Seller!</span></h1>
+          <h1>Welcome back, <span id="dashboardSellerName">Seller!</span></h1>
 
           <p class="welcome-description">
             Every little step takes your business closer to a big dream.
@@ -204,7 +195,6 @@
 
       </div>
 
-
       <!-- OVERVIEW -->
       <div class="section-heading">
         <div>
@@ -212,7 +202,6 @@
           <p>A little look at how things are going.</p>
         </div>
       </div>
-
 
       <!-- STAT CARDS -->
       <div class="stats-grid">
@@ -222,7 +211,7 @@
             <div class="stat-icon sales-icon">₹</div>
             <span class="stat-label">TOTAL SALES</span>
           </div>
-          <h3>₹12,500</h3>
+          <h3 id="dashboardSales">₹0</h3>
           <p class="stat-note">Your total revenue</p>
           <span class="stat-decoration">✿</span>
         </div>
@@ -232,7 +221,7 @@
             <div class="stat-icon orders-icon">▤</div>
             <span class="stat-label">TOTAL ORDERS</span>
           </div>
-          <h3>48</h3>
+          <h3 id="dashboardOrders">0</h3>
           <p class="stat-note">Orders received so far</p>
           <span class="stat-decoration">✿</span>
         </div>
@@ -242,7 +231,7 @@
             <div class="stat-icon products-icon">♧</div>
             <span class="stat-label">ACTIVE PRODUCTS</span>
           </div>
-          <h3>12</h3>
+          <h3 id="dashboardProducts">0</h3>
           <p class="stat-note">Products in your store</p>
           <span class="stat-decoration">✿</span>
         </div>
@@ -252,13 +241,12 @@
             <div class="stat-icon pending-icon">◷</div>
             <span class="stat-label">PENDING ORDERS</span>
           </div>
-          <h3>05</h3>
+          <h3 id="dashboardPendingOrders">0</h3>
           <p class="stat-note">Need your attention</p>
           <span class="stat-decoration">✿</span>
         </div>
 
       </div>
-
 
       <!-- SALES AND QUICK ACTIONS -->
       <div class="dashboard-middle">
@@ -279,8 +267,8 @@
           </div>
 
           <div class="sales-total">
-            <h3 id="salesTotal">₹12,500</h3>
-            <span>Sample sales data</span>
+            <h3 id="salesTotal">₹0</h3>
+            <span id="salesSubtitle">Your sales overview</span>
           </div>
 
           <div class="chart-area">
@@ -301,49 +289,13 @@
               </div>
 
               <div class="bar-chart" id="barChart">
-
-                <div class="bar-group">
-                  <div class="bar" style="height:40%" data-value="₹1,600"></div>
-                  <span>Mon</span>
-                </div>
-
-                <div class="bar-group">
-                  <div class="bar" style="height:65%" data-value="₹2,600"></div>
-                  <span>Tue</span>
-                </div>
-
-                <div class="bar-group">
-                  <div class="bar" style="height:48%" data-value="₹1,900"></div>
-                  <span>Wed</span>
-                </div>
-
-                <div class="bar-group">
-                  <div class="bar" style="height:85%" data-value="₹3,400"></div>
-                  <span>Thu</span>
-                </div>
-
-                <div class="bar-group">
-                  <div class="bar" style="height:60%" data-value="₹2,400"></div>
-                  <span>Fri</span>
-                </div>
-
-                <div class="bar-group">
-                  <div class="bar" style="height:95%" data-value="₹3,800"></div>
-                  <span>Sat</span>
-                </div>
-
-                <div class="bar-group">
-                  <div class="bar" style="height:70%" data-value="₹2,800"></div>
-                  <span>Sun</span>
-                </div>
-
+                <!-- Chart bars will be updated through JavaScript -->
               </div>
             </div>
 
           </div>
 
         </div>
-
 
         <!-- QUICK ACTIONS -->
         <div class="dashboard-panel quick-panel">
@@ -386,7 +338,6 @@
 
       </div>
 
-
       <!-- RECENT ORDERS -->
       <div class="dashboard-panel orders-panel" id="orders">
 
@@ -412,48 +363,15 @@
               </tr>
             </thead>
 
-            <tbody>
+            <tbody id="recentOrdersBody">
               <tr>
-                <td>#SS1001</td>
-                <td>Ananya Sharma</td>
-                <td>Handmade Clay Pot</td>
-                <td>15 Dec 2026</td>
-                <td>₹850</td>
-                <td><span class="status pending">Pending</span></td>
-              </tr>
-
-              <tr>
-                <td>#SS1002</td>
-                <td>Priya Mehta</td>
-                <td>Handwoven Basket</td>
-                <td>14 Dec 2026</td>
-                <td>₹1,200</td>
-                <td><span class="status processing">Processing</span></td>
-              </tr>
-
-              <tr>
-                <td>#SS1003</td>
-                <td>Riya Patel</td>
-                <td>Artisan Candle Set</td>
-                <td>14 Dec 2026</td>
-                <td>₹650</td>
-                <td><span class="status delivered">Delivered</span></td>
-              </tr>
-
-              <tr>
-                <td>#SS1004</td>
-                <td>Meera Joshi</td>
-                <td>Decorative Ceramic Bowl</td>
-                <td>13 Dec 2026</td>
-                <td>₹950</td>
-                <td><span class="status shipped">Shipped</span></td>
+                <td colspan="6">No orders available yet.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
       </div>
-
 
       <!-- MY PRODUCTS -->
       <div class="dashboard-panel products-panel" id="products">
@@ -469,17 +387,11 @@
           </a>
         </div>
 
-      
-              
-            <div class="products-grid" id="productsGrid">
-  <!-- JavaScript will generate product cards here -->
-</div>
-          
-            
-        
+        <div class="products-grid" id="productsGrid">
+          <!-- JavaScript will generate product cards here -->
+        </div>
 
       </div>
-
 
       <!-- BOTTOM MOTIVATIONAL SECTION -->
       <div class="motivation-banner">
@@ -501,11 +413,11 @@
 
   </main>
 
-
-
   <!-- FOOTER: Existing dashboard footer -->
-   <!--
-  
+    <!-- FOOTER: Existing dashboard footer -->
+  <!--
+
+  <footer class="footer">
 
     <div class="footer-grid">
 
@@ -541,9 +453,8 @@
     </div>
 
   </footer>
--->
 
-
+  -->
   <script src="../../js/seller_dashboard.js"></script>
 
 </body>

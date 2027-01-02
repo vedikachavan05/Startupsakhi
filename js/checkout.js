@@ -1,9 +1,14 @@
 
+/* =====================================
+   STARTUPSAKHI — CHECKOUT JS
+   DJANGO BACKEND INTEGRATION
+   CASH ON DELIVERY ONLY
+===================================== */
+
 document.addEventListener("DOMContentLoaded", function () {
 
-    // =====================================
-    // 1. GET ELEMENTS
-    // =====================================
+    const CART_API = "/store/customer/cart/";
+    const ORDER_API = "/store/customer/orders/place/";
 
     const checkoutForm = document.getElementById("checkoutForm");
     const checkoutItems = document.getElementById("checkoutItems");
@@ -17,65 +22,147 @@ document.addEventListener("DOMContentLoaded", function () {
     const checkoutMessage = document.getElementById("checkoutMessage");
     const placeOrderBtn = document.getElementById("placeOrderBtn");
 
-    // =====================================
-    // 2. GET CART DATA
-    // =====================================
-
     let cart = [];
-
-    try {
-        cart = JSON.parse(localStorage.getItem("cart")) || [];
-    } catch (error) {
-        console.error("Unable to read cart:", error);
-        cart = [];
-    }
-
-    const formatPrice = function (amount) {
-        return "₹" + Number(amount).toLocaleString("en-IN", {
-            maximumFractionDigits: 2
-        });
-    };
-
-    const getProductName = function (item) {
-        return item.name || item.title || "Product";
-    };
-
-    const getProductPrice = function (item) {
-        return Number(item.price) || 0;
-    };
-
-    const getProductQuantity = function (item) {
-        return Math.max(1, Number(item.quantity) || 1);
-    };
-
-    // =====================================
-    // 3. CALCULATE TOTAL
-    // =====================================
-
     let subtotal = 0;
     let totalItems = 0;
 
-    cart.forEach(function (item) {
-
-        const price = getProductPrice(item);
-        const quantity = getProductQuantity(item);
-
-        subtotal += price * quantity;
-        totalItems += quantity;
-
-    });
-
-    // Demo delivery charge
-    const deliveryFee = cart.length > 0 ? 50 : 0;
-
-    // No discount applied currently
+    const deliveryFee = 50;
     const discount = 0;
 
-    const totalAmount = subtotal + deliveryFee - discount;
+    // =====================================
+    // CSRF TOKEN
+    // =====================================
 
+    function getCSRFToken() {
+
+        const cookie = document.cookie
+            .split("; ")
+            .find(row => row.startsWith("csrftoken="));
+
+        return cookie
+            ? decodeURIComponent(cookie.split("=")[1])
+            : "";
+    }
 
     // =====================================
-    // 4. DISPLAY CART PRODUCTS
+    // API REQUEST
+    // =====================================
+
+    async function apiRequest(url, method = "GET", body = null) {
+
+        const options = {
+            method,
+            credentials: "same-origin",
+            headers: {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        };
+
+        if (method !== "GET") {
+            options.headers["X-CSRFToken"] = getCSRFToken();
+        }
+
+        if (body !== null) {
+            options.body = JSON.stringify(body);
+        }
+
+        const response = await fetch(url, options);
+
+        const data = await response.json();
+
+        if (response.redirected) {
+            window.location.href = response.url;
+            throw new Error("Please log in to continue.");
+        }
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Something went wrong.");
+        }
+
+        return data;
+    }
+
+    // =====================================
+    // PRICE FORMAT
+    // =====================================
+
+    function formatPrice(amount) {
+
+        return "₹" + Number(amount).toLocaleString("en-IN", {
+            maximumFractionDigits: 2
+        });
+    }
+
+    // =====================================
+    // LOAD CART FROM DJANGO
+    // =====================================
+
+    async function loadCart() {
+
+        try {
+
+            const data = await apiRequest(
+                CART_API + "get/"
+            );
+
+            cart = data.cart || [];
+
+            calculateTotal();
+
+            displayCheckoutItems();
+
+            updateOrderSummary();
+
+            updateCartCount(data.count || 0);
+
+        } catch (error) {
+
+            console.error("Checkout cart error:", error);
+
+            showMessage(
+                "Unable to load your cart. Please login and try again.",
+                "error"
+            );
+
+            placeOrderBtn.disabled = true;
+        }
+    }
+
+    // =====================================
+    // UPDATE HEADER CART COUNT
+    // =====================================
+
+    function updateCartCount(count) {
+
+        const cartCount = document.getElementById("cartCount");
+
+        if (cartCount) {
+            cartCount.textContent = count;
+        }
+    }
+
+    // =====================================
+    // CALCULATE TOTAL
+    // =====================================
+
+    function calculateTotal() {
+
+        subtotal = 0;
+        totalItems = 0;
+
+        cart.forEach(function (item) {
+
+            const price = Number(item.price) || 0;
+            const quantity = Number(item.quantity) || 0;
+
+            subtotal += price * quantity;
+            totalItems += quantity;
+        });
+    }
+
+    // =====================================
+    // DISPLAY CHECKOUT PRODUCTS
     // =====================================
 
     function displayCheckoutItems() {
@@ -103,10 +190,14 @@ document.addEventListener("DOMContentLoaded", function () {
             product.className = "checkout-product";
 
             const image = document.createElement("img");
-            image.src = item.image || "../../assets/customer_home/logo/arcticons_lotus.png";
-            image.alt = getProductName(item);
+
+            image.src = item.image ||
+                "../../assets/customer_home/logo/arcticons_lotus.png";
+
+            image.alt = item.name;
 
             image.onerror = function () {
+                this.onerror = null;
                 this.src = "../../assets/customer_home/logo/arcticons_lotus.png";
             };
 
@@ -114,18 +205,19 @@ document.addEventListener("DOMContentLoaded", function () {
             info.className = "checkout-product-info";
 
             const name = document.createElement("h4");
-            name.textContent = getProductName(item);
+            name.textContent = item.name;
 
             const quantity = document.createElement("p");
-            quantity.textContent = "Quantity: " + getProductQuantity(item);
+            quantity.textContent = "Quantity: " + item.quantity;
 
             info.appendChild(name);
             info.appendChild(quantity);
 
             const price = document.createElement("span");
             price.className = "checkout-product-price";
+
             price.textContent = formatPrice(
-                getProductPrice(item) * getProductQuantity(item)
+                Number(item.price) * Number(item.quantity)
             );
 
             product.appendChild(image);
@@ -133,16 +225,13 @@ document.addEventListener("DOMContentLoaded", function () {
             product.appendChild(price);
 
             checkoutItems.appendChild(product);
-
         });
 
         placeOrderBtn.disabled = false;
-
     }
 
-
     // =====================================
-    // 5. DISPLAY ORDER SUMMARY
+    // UPDATE ORDER SUMMARY
     // =====================================
 
     function updateOrderSummary() {
@@ -151,15 +240,20 @@ document.addEventListener("DOMContentLoaded", function () {
             totalItems + (totalItems === 1 ? " Item" : " Items");
 
         subtotalElement.textContent = formatPrice(subtotal);
-        deliveryElement.textContent = formatPrice(deliveryFee);
-        discountElement.textContent = formatPrice(discount);
-        totalElement.textContent = formatPrice(totalAmount);
 
+        deliveryElement.textContent = formatPrice(
+            cart.length > 0 ? deliveryFee : 0
+        );
+
+        discountElement.textContent = formatPrice(discount);
+
+        totalElement.textContent = formatPrice(
+            subtotal + (cart.length > 0 ? deliveryFee : 0) - discount
+        );
     }
 
-
     // =====================================
-    // 6. AUTO-FILL CUSTOMER DETAILS
+    // AUTO-FILL CUSTOMER DETAILS
     // =====================================
 
     try {
@@ -178,19 +272,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
             document.getElementById("customerPhone").value =
                 customerProfile.phone || "";
-
         }
 
     } catch (error) {
-        console.error("Unable to load customer profile:", error);
+
+        console.error("Customer profile loading error:", error);
     }
 
+    // =====================================
+    // SHOW MESSAGE
+    // =====================================
+
+    function showMessage(message, type) {
+
+        checkoutMessage.textContent = message;
+
+        checkoutMessage.className =
+            "checkout-message " + type;
+    }
 
     // =====================================
-    // 7. PLACE ORDER
+    // PLACE ORDER — DJANGO
     // =====================================
 
-    checkoutForm.addEventListener("submit", function (event) {
+    checkoutForm.addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
@@ -199,12 +304,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (cart.length === 0) {
 
-            showMessage("Your cart is empty. Please add products first.", "error");
-            return;
+            showMessage(
+                "Your cart is empty. Please add products first.",
+                "error"
+            );
 
+            return;
         }
 
-        // Get delivery details
         const customerName =
             document.getElementById("customerName").value.trim();
 
@@ -232,132 +339,135 @@ document.addEventListener("DOMContentLoaded", function () {
         const orderNote =
             document.getElementById("orderNote").value.trim();
 
-        const paymentMethod = document.querySelector(
-            'input[name="paymentMethod"]:checked'
-        ).value;
+        // =====================================
+        // VALIDATION
+        // =====================================
 
-        // Validate phone number
         if (!/^[6-9][0-9]{9}$/.test(customerPhone)) {
-            showMessage("Please enter a valid 10-digit mobile number.", "error");
+
+            showMessage(
+                "Please enter a valid 10-digit mobile number.",
+                "error"
+            );
+
             return;
         }
 
-        // Validate PIN code
         if (!/^[0-9]{6}$/.test(pincode)) {
-            showMessage("Please enter a valid 6-digit PIN code.", "error");
+
+            showMessage(
+                "Please enter a valid 6-digit PIN code.",
+                "error"
+            );
+
             return;
         }
 
-        // Validate email
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
-            showMessage("Please enter a valid email address.", "error");
+
+            showMessage(
+                "Please enter a valid email address.",
+                "error"
+            );
+
             return;
         }
 
-        // Prevent duplicate clicks
-        placeOrderBtn.disabled = true;
-        placeOrderBtn.textContent = "Placing Your Order...";
+        // =====================================
+        // ORDER PAYLOAD
+        // =====================================
 
-        // Generate order ID
-        const orderId = "SS" + Date.now();
+        const orderData = {
 
-        // Create order object
-        const order = {
+            customer_name: customerName,
+            customer_email: customerEmail,
+            customer_phone: customerPhone,
 
-            orderId: orderId,
+            address: address,
+            city: city,
+            state: state,
+            pincode: pincode,
+            landmark: landmark,
 
-            customer: {
-                name: customerName,
-                email: customerEmail,
-                phone: customerPhone
-            },
+            order_note: orderNote,
 
-            address: {
-                street: address,
-                city: city,
-                state: state,
-                pincode: pincode,
-                landmark: landmark
-            },
-
-            products: cart.map(function (item) {
-                return {
-                    id: item.id || null,
-                    name: getProductName(item),
-                    price: getProductPrice(item),
-                    image: item.image || "",
-                    quantity: getProductQuantity(item)
-                };
-            }),
-
-            subtotal: subtotal,
-            deliveryFee: deliveryFee,
-            discount: discount,
-            totalAmount: totalAmount,
-
-            paymentMethod: paymentMethod,
-            paymentStatus: "Pending",
-
-            orderNote: orderNote,
-
-            orderStatus: "Order Placed",
-
-            orderDate: new Date().toISOString()
+            payment_method: "COD"
 
         };
 
+        // =====================================
+        // SUBMIT ORDER
+        // =====================================
 
-        // Save latest order
-        localStorage.setItem("latestOrder", JSON.stringify(order));
-
-        // Save all orders
-        let existingOrders = [];
+        placeOrderBtn.disabled = true;
+        placeOrderBtn.textContent = "Placing Your Order...";
 
         try {
-            existingOrders = JSON.parse(
-                localStorage.getItem("orders")
-            ) || [];
+
+            const data = await apiRequest(
+                ORDER_API,
+                "POST",
+                orderData
+            );
+
+            if (data.order) {
+
+    const confirmationOrder = {
+        ...data.order,
+
+        items: cart.map(item => ({
+            id: item.id,
+            name: item.name,
+            image: item.image,
+            price: Number(item.price),
+            quantity: Number(item.quantity),
+            subtotal: Number(item.price) * Number(item.quantity)
+        })),
+
+        subtotal: subtotal,
+        delivery_fee: cart.length > 0 ? deliveryFee : 0,
+        discount: discount,
+        total_amount: subtotal + (cart.length > 0 ? deliveryFee : 0) - discount
+    };
+
+    localStorage.setItem(
+        "latestOrder",
+        JSON.stringify(confirmationOrder)
+    );
+}
+
+            showMessage(
+                "Your order has been placed successfully!",
+                "success"
+            );
+
+            setTimeout(function () {
+
+                window.location.href = "order_confirmation.html";
+
+            }, 1000);
+
         } catch (error) {
-            existingOrders = [];
+
+            console.error("Order placement error:", error);
+
+            showMessage(
+                error.message || "Unable to place your order.",
+                "error"
+            );
+
+            placeOrderBtn.disabled = false;
+
+            placeOrderBtn.innerHTML =
+                'Place Order <i class="fas fa-arrow-right"></i>';
         }
-
-        existingOrders.push(order);
-
-        localStorage.setItem(
-            "orders",
-            JSON.stringify(existingOrders)
-        );
-
-        // Clear cart after successful order placement
-        localStorage.removeItem("cart");
-
-        // Redirect to confirmation page
-        showMessage("Your order has been placed successfully!", "success");
-
-        setTimeout(function () {
-            window.location.href = "order_confirmation.html";
-        }, 1000);
 
     });
 
-
     // =====================================
-    // 8. MESSAGE FUNCTION
-    // =====================================
-
-    function showMessage(message, type) {
-
-        checkoutMessage.textContent = message;
-        checkoutMessage.className = "checkout-message " + type;
-
-    }
-
-
-    // =====================================
-    // 9. INITIALIZE CHECKOUT
+    // INITIALIZE CHECKOUT
     // =====================================
 
-    displayCheckoutItems();
-    updateOrderSummary();
+    loadCart();
 
 });

@@ -57,17 +57,20 @@
           <span class="notification-dot"></span>
         </a>
 
-        <!-- PROFILE -->
         <a href="myprofile.html" class="profile-menu">
-          <div class="profile-avatar">S</div>
+    <div class="profile-avatar" id="dashboardAvatar">
+        {{ seller_name|first|upper }}
+    </div>
 
-          <div class="profile-details">
-            <span class="profile-name">Seller Name</span>
-            <span class="profile-role">Seller Account</span>
-          </div>
+    <div class="profile-details">
+        <span class="profile-name" id="dashboardProfileName">
+            {{ seller_name }}
+        </span>
+        <span class="profile-role">Seller Account</span>
+    </div>
 
-          <span class="profile-arrow">⌄</span>
-        </a>
+    <span class="profile-arrow">⌄</span>
+</a>
 
       </div>
     </div>

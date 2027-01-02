@@ -1,0 +1,378 @@
+
+/* =====================================================
+   STARTUPSAKHI — SELLER MY PROFILE PAGE
+   Only styles the account page content.
+   Header, sidebar and footer remain untouched.
+   ===================================================== */
+
+.account-page {
+    --account-pink: #f9dfeb;
+    --account-light: #fffafb;
+    --account-soft: #f9b5d3;
+    --account-button: #c76891;
+    --account-dark: #a94f77;
+    --account-plum: #49283a;
+    --account-text: #34202c;
+    --account-muted: #75636e;
+}
+
+/* PAGE INTRODUCTION */
+
+.account-page .welcome-section {
+    margin-bottom: 28px;
+}
+
+.account-page .welcome-section h1 {
+    color: var(--account-plum);
+}
+
+.account-page .welcome-section h1 span {
+    color: var(--account-button);
+}
+
+/* PROFILE SUMMARY */
+
+.account-profile-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 25px 30px;
+    margin-bottom: 28px;
+    border-radius: 18px;
+    background: linear-gradient(110deg, #f8e7ef, #fffafb);
+    border: 1px solid #f0d6e2;
+    box-shadow: 0 5px 18px rgba(73, 40, 58, 0.05);
+}
+
+.account-avatar {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eecbd9;
+    color: var(--account-plum);
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    border: 4px solid #fffafb;
+}
+
+.account-profile-info h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--account-plum);
+    font-size: 23px;
+    margin: 0 0 5px;
+}
+
+.account-profile-info p {
+    color: var(--account-muted);
+    font-size: 13px;
+    margin: 0 0 9px;
+}
+
+.account-status {
+    display: inline-block;
+    color: #527b5c;
+    background: #e8f3e9;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.account-profile-note {
+    margin-left: auto;
+    color: var(--account-muted);
+    font-size: 13px;
+    font-style: italic;
+    text-align: right;
+    max-width: 190px;
+    line-height: 1.7;
+}
+
+/* ACCOUNT PANELS */
+
+.account-page .account-panel {
+    padding: 27px 30px;
+    margin-bottom: 25px;
+    border-radius: 17px;
+    background: #fff;
+    border: 1px solid #f0e3e9;
+    box-shadow: 0 5px 18px rgba(73, 40, 58, 0.045);
+    transition: box-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+.account-page .account-panel:hover {
+    box-shadow: 0 9px 24px rgba(73, 40, 58, 0.08);
+}
+
+.account-page .panel-heading {
+    margin-bottom: 25px;
+}
+
+.account-page .panel-heading h2 {
+    color: var(--account-plum);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+}
+
+.account-page .panel-heading p {
+    color: var(--account-muted);
+    font-size: 12px;
+}
+
+/* EDIT BUTTON */
+
+.account-edit-btn {
+    border: 1px solid #e8bfd0;
+    background: #fdf3f7;
+    color: var(--account-dark);
+    padding: 10px 19px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.account-edit-btn:hover {
+    background: var(--account-button);
+    color: white;
+    border-color: var(--account-button);
+    transform: translateY(-2px);
+}
+
+/* FORM GRID */
+
+.account-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 25px;
+}
+
+.account-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.account-full-width {
+    grid-column: 1 / -1;
+}
+
+.account-field label {
+    color: var(--account-plum);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.account-field input,
+.account-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #eadde4;
+    border-radius: 9px;
+    background: #fffafb;
+    color: var(--account-text);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.account-field input::placeholder,
+.account-field textarea::placeholder {
+    color: #aa9ba4;
+}
+
+.account-field input:focus,
+.account-field textarea:focus {
+    border-color: var(--account-button);
+    box-shadow: 0 0 0 3px rgba(199, 104, 145, 0.10);
+}
+
+.account-field input[readonly],
+.account-field textarea[readonly] {
+    background: #f8f3f6;
+    color: #75636e;
+    cursor: default;
+}
+
+.account-field textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+/* SAVE AND CANCEL BUTTONS */
+
+.account-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #f1e5eb;
+}
+
+.account-cancel-btn,
+.account-save-btn {
+    padding: 11px 21px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.account-cancel-btn {
+    background: #f6eff3;
+    border: 1px solid #eadde4;
+    color: var(--account-plum);
+}
+
+.account-cancel-btn:hover {
+    background: #eadde4;
+}
+
+.account-save-btn {
+    background: var(--account-button);
+    border: 1px solid var(--account-button);
+    color: white;
+}
+
+.account-save-btn:hover {
+    background: var(--account-dark);
+    transform: translateY(-2px);
+}
+
+/* SECURITY SECTION */
+
+.security-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #f9f1f5;
+    border: 1px solid #f0dfe7;
+}
+
+.security-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edcfdd;
+    color: var(--account-plum);
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.security-text {
+    flex: 1;
+}
+
+.security-text h3 {
+    color: var(--account-plum);
+    font-size: 14px;
+    margin: 0 0 6px;
+}
+
+.security-text p {
+    color: var(--account-muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.account-security-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--account-dark);
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.account-security-btn:hover {
+    color: var(--account-plum);
+    transform: translateX(4px);
+}
+
+/* REMINDER BANNER */
+
+.account-reminder {
+    margin-top: 28px;
+    border-radius: 16px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .account-profile-note {
+        display: none;
+    }
+
+    .account-page .account-panel {
+        padding: 23px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .account-profile-card {
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .account-avatar {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        font-size: 27px;
+    }
+
+    .account-profile-info h2 {
+        font-size: 19px;
+    }
+
+    .account-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .account-full-width {
+        grid-column: auto;
+    }
+
+    .account-page .account-panel {
+        padding: 19px;
+    }
+
+    .account-page .panel-heading {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .security-content {
+        flex-wrap: wrap;
+    }
+
+    .account-security-btn {
+        width: 100%;
+    }
+
+    .account-form-actions {
+        flex-wrap: wrap;
+    }
+}

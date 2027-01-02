@@ -1,9 +1,12 @@
 
 /* =====================================================
    STARTUPSAKHI — MANAGE CATEGORIES JS
+   Django Backend Connected
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
+
+    const API = "/store/admin/categories/";
 
     const tableBody = document.getElementById("categoryTableBody");
 
@@ -29,9 +32,29 @@ document.addEventListener("DOMContentLoaded", function () {
     const closeCategoryModal = document.getElementById("closeCategoryModal");
     const cancelCategory = document.getElementById("cancelCategory");
 
+    let categories = [];
+
     if (!tableBody || !categoryForm) {
         console.error("Manage Categories: Required HTML elements are missing.");
         return;
+    }
+
+    // ==========================================
+    // CSRF TOKEN
+    // ==========================================
+
+    function getCookie(name) {
+        const cookies = document.cookie ? document.cookie.split(";") : [];
+
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + "=")) {
+                return decodeURIComponent(cookie.substring(name.length + 1));
+            }
+        }
+
+        return "";
     }
 
     // ==========================================
@@ -39,7 +62,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // ==========================================
 
     function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, function (character) {
+        return String(value ?? "").replace(/[&<>"']/g, function (character) {
             return {
                 "&": "&amp;",
                 "<": "&lt;",
@@ -51,142 +74,131 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ==========================================
-    // GET CATEGORY ROWS
+    // LOAD CATEGORIES FROM DATABASE
     // ==========================================
 
-    function getCategoryRows() {
-        return Array.from(tableBody.querySelectorAll("tr[data-name]"));
+    async function loadCategories() {
+
+        try {
+
+            const response = await fetch(API, {
+                credentials: "same-origin"
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to load categories.");
+            }
+
+            categories = data.categories || [];
+
+            totalCategories.textContent = data.total_categories;
+            activeCategories.textContent = data.active_categories;
+            inactiveCategories.textContent = data.inactive_categories;
+
+            // Product count is intentionally not connected.
+            totalCategoryProducts.textContent = "—";
+
+            renderCategories();
+
+        } catch (error) {
+
+            console.error("Category loading error:", error);
+            alert(error.message || "Unable to load categories.");
+
+        }
     }
 
     // ==========================================
-    // UPDATE STATISTICS
+    // RENDER CATEGORY ROWS
     // ==========================================
 
-    function updateStatistics() {
+    function renderCategories() {
 
-        const rows = getCategoryRows();
+        const searchText = categorySearch.value.toLowerCase().trim();
+        const selectedStatus = categoryStatusFilter.value;
 
-        let activeCount = 0;
-        let inactiveCount = 0;
-        let productCount = 0;
+        const filteredCategories = categories.filter(category => {
 
-        rows.forEach(row => {
+            const name = category.name.toLowerCase();
+            const description = (category.description || "").toLowerCase();
 
-            const status = row.dataset.status;
-            const products = Number(row.dataset.products) || 0;
+            const matchesSearch =
+                name.includes(searchText) ||
+                description.includes(searchText);
 
-            if (status === "active") {
-                activeCount++;
-            } else {
-                inactiveCount++;
-            }
+            const status = category.is_active ? "active" : "inactive";
 
-            productCount += products;
+            const matchesStatus =
+                selectedStatus === "all" ||
+                status === selectedStatus;
+
+            return matchesSearch && matchesStatus;
 
         });
 
-        totalCategories.textContent = rows.length;
-        activeCategories.textContent = activeCount;
-        inactiveCategories.textContent = inactiveCount;
-        totalCategoryProducts.textContent = productCount;
-    }
+        tableBody.innerHTML = "";
 
-    // ==========================================
-    // RENDER CATEGORY ROW
-    // ==========================================
+        filteredCategories.forEach(category => {
 
-    function createCategoryRow(name, description, icon, products = 0, status = "active") {
+            const status = category.is_active ? "active" : "inactive";
 
-        const row = document.createElement("tr");
+            const row = document.createElement("tr");
 
-        row.dataset.name = name;
-        row.dataset.description = description;
-        row.dataset.products = products;
-        row.dataset.status = status;
+            row.innerHTML = `
+                <td>
+                    <div class="category-name-cell">
+                        <span class="category-symbol">▦</span>
+                        <strong>${escapeHTML(category.name)}</strong>
+                    </div>
+                </td>
 
-        const safeName = escapeHTML(name);
-        const safeDescription = escapeHTML(description);
-        const safeIcon = escapeHTML(icon || "📦");
+                <td>${escapeHTML(category.description || "—")}</td>
 
-        row.innerHTML = `
-            <td>
-                <div class="category-name-cell">
-                    <span class="category-symbol">${safeIcon}</span>
-                    <strong>${safeName}</strong>
-                </div>
-            </td>
+                <td>—</td>
 
-            <td>${safeDescription}</td>
+                <td>
+                    <span class="category-status ${status}">
+                        ${status === "active" ? "Active" : "Inactive"}
+                    </span>
+                </td>
 
-            <td>${products}</td>
+                <td>
+                    <div class="category-actions">
 
-            <td>
-                <span class="category-status ${status}">
-                    ${status === "active" ? "Active" : "Inactive"}
-                </span>
-            </td>
+                        <button
+                            type="button"
+                            class="category-action-btn edit-btn">
+                            Edit
+                        </button>
 
-            <td>
-                <div class="category-actions">
+                        <button
+                            type="button"
+                            class="category-action-btn toggle-btn">
+                            ${status === "active" ? "Deactivate" : "Activate"}
+                        </button>
 
-                    <button class="category-action-btn edit-btn">
-                        Edit
-                    </button>
+                    </div>
+                </td>
+            `;
 
-                    <button class="category-action-btn toggle-btn">
-                        ${status === "active" ? "Deactivate" : "Activate"}
-                    </button>
+            row.dataset.id = category.id;
 
-                    <button class="category-action-btn delete-btn">
-                        Delete
-                    </button>
+            tableBody.appendChild(row);
 
-                </div>
-            </td>
-        `;
+        });
 
-        return row;
+        categoryEmptyMessage.hidden = filteredCategories.length !== 0;
     }
 
     // ==========================================
     // SEARCH AND FILTER
     // ==========================================
 
-    function filterCategories() {
+    categorySearch.addEventListener("input", renderCategories);
 
-        const searchText = categorySearch.value.toLowerCase().trim();
-        const selectedStatus = categoryStatusFilter.value;
-
-        let visibleCount = 0;
-
-        getCategoryRows().forEach(row => {
-
-            const name = row.dataset.name.toLowerCase();
-            const description = row.dataset.description.toLowerCase();
-
-            const matchesSearch =
-                name.includes(searchText) ||
-                description.includes(searchText);
-
-            const matchesStatus =
-                selectedStatus === "all" ||
-                row.dataset.status === selectedStatus;
-
-            const visible = matchesSearch && matchesStatus;
-
-            row.hidden = !visible;
-
-            if (visible) {
-                visibleCount++;
-            }
-
-        });
-
-        categoryEmptyMessage.hidden = visibleCount !== 0;
-    }
-
-    categorySearch.addEventListener("input", filterCategories);
-    categoryStatusFilter.addEventListener("change", filterCategories);
+    categoryStatusFilter.addEventListener("change", renderCategories);
 
     // ==========================================
     // OPEN ADD CATEGORY MODAL
@@ -209,104 +221,79 @@ document.addEventListener("DOMContentLoaded", function () {
     // ==========================================
 
     function closeModal() {
+
         categoryModal.hidden = true;
         categoryForm.reset();
         editingCategoryIndex.value = "";
+
     }
 
     closeCategoryModal.addEventListener("click", closeModal);
+
     cancelCategory.addEventListener("click", closeModal);
 
     categoryModal.addEventListener("click", function (event) {
+
         if (event.target === categoryModal) {
             closeModal();
         }
+
     });
 
     // ==========================================
     // ADD / EDIT CATEGORY
     // ==========================================
 
-    categoryForm.addEventListener("submit", function (event) {
+    categoryForm.addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
+        const categoryId = editingCategoryIndex.value;
+
         const name = categoryName.value.trim();
         const description = categoryDescription.value.trim();
-        const icon = categoryIcon.value.trim() || "📦";
 
         if (!name || !description) {
             alert("Please enter category name and description.");
             return;
         }
 
-        const rows = getCategoryRows();
+        const payload = {
+            id: categoryId ? Number(categoryId) : null,
+            name: name,
+            description: description
+        };
 
-        const editIndex = editingCategoryIndex.value;
+        try {
 
-        // Check duplicate category names
-        const duplicate = rows.some((row, index) => {
+            const response = await fetch(API + "save/", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": getCookie("csrftoken")
+                },
+                body: JSON.stringify(payload)
+            });
 
-            if (editIndex !== "" && index === Number(editIndex)) {
-                return false;
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to save category.");
             }
 
-            return row.dataset.name.toLowerCase() === name.toLowerCase();
+            alert(data.message);
 
-        });
+            closeModal();
 
-        if (duplicate) {
-            alert("This category already exists.");
-            return;
-        }
+            await loadCategories();
 
-        // EDIT EXISTING CATEGORY
-        if (editIndex !== "") {
+        } catch (error) {
 
-            const row = rows[Number(editIndex)];
-
-            if (!row) {
-                alert("Category could not be found.");
-                return;
-            }
-
-            const products = Number(row.dataset.products) || 0;
-            const status = row.dataset.status;
-
-            const updatedRow = createCategoryRow(
-                name,
-                description,
-                icon,
-                products,
-                status
-            );
-
-            row.replaceWith(updatedRow);
-
-            alert("Category updated successfully!");
+            console.error("Save category error:", error);
+            alert(error.message || "Unable to save category.");
 
         }
-
-        // ADD NEW CATEGORY
-        else {
-
-            const newRow = createCategoryRow(
-                name,
-                description,
-                icon,
-                0,
-                "active"
-            );
-
-            tableBody.appendChild(newRow);
-
-            alert("New category added successfully!");
-
-        }
-
-        closeModal();
-        updateStatistics();
-        filterCategories();
 
     });
 
@@ -314,29 +301,34 @@ document.addEventListener("DOMContentLoaded", function () {
     // TABLE ACTIONS
     // ==========================================
 
-    tableBody.addEventListener("click", function (event) {
+    tableBody.addEventListener("click", async function (event) {
 
         const button = event.target.closest("button");
 
         if (!button) return;
 
-        const row = button.closest("tr[data-name]");
+        const row = button.closest("tr");
 
         if (!row) return;
 
-        const rows = getCategoryRows();
-        const index = rows.indexOf(row);
+        const categoryId = Number(row.dataset.id);
+
+        const category = categories.find(
+            item => item.id === categoryId
+        );
+
+        if (!category) return;
 
         // EDIT CATEGORY
         if (button.classList.contains("edit-btn")) {
 
-            categoryName.value = row.dataset.name;
-            categoryDescription.value = row.dataset.description;
+            categoryName.value = category.name;
 
-            const iconElement = row.querySelector(".category-symbol");
-            categoryIcon.value = iconElement.textContent.trim();
+            categoryDescription.value = category.description || "";
 
-            editingCategoryIndex.value = index;
+            categoryIcon.value = "";
+
+            editingCategoryIndex.value = category.id;
 
             categoryModalTitle.textContent = "Edit Category";
 
@@ -347,62 +339,45 @@ document.addEventListener("DOMContentLoaded", function () {
         // ACTIVATE / DEACTIVATE
         else if (button.classList.contains("toggle-btn")) {
 
-            if (row.dataset.status === "active") {
+            const newStatus = !category.is_active;
 
-                const confirmDeactivate = confirm(
-                    "Are you sure you want to deactivate this category?"
-                );
-
-                if (!confirmDeactivate) return;
-
-                row.dataset.status = "inactive";
-
-            } else {
-
-                row.dataset.status = "active";
-
-            }
-
-            const statusBadge = row.querySelector(".category-status");
-
-            statusBadge.className = `category-status ${row.dataset.status}`;
-
-            statusBadge.textContent =
-                row.dataset.status === "active" ? "Active" : "Inactive";
-
-            button.textContent =
-                row.dataset.status === "active" ? "Deactivate" : "Activate";
-
-            updateStatistics();
-            filterCategories();
-
-        }
-
-        // DELETE CATEGORY
-        else if (button.classList.contains("delete-btn")) {
-
-            const products = Number(row.dataset.products) || 0;
-
-            if (products > 0) {
-                alert(
-                    "This category contains " + products +
-                    " products. Reassign or remove those products before deleting this category."
-                );
-                return;
-            }
-
-            const confirmDelete = confirm(
-                "Are you sure you want to delete this category?"
+            const confirmation = confirm(
+                `Are you sure you want to ${newStatus ? "activate" : "deactivate"} this category?`
             );
 
-            if (!confirmDelete) return;
+            if (!confirmation) return;
 
-            row.remove();
+            try {
 
-            updateStatistics();
-            filterCategories();
+                const response = await fetch(
+                    API + category.id + "/status/",
+                    {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRFToken": getCookie("csrftoken")
+                        },
+                        body: JSON.stringify({
+                            is_active: newStatus
+                        })
+                    }
+                );
 
-            alert("Category deleted successfully!");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to update category.");
+                }
+
+                await loadCategories();
+
+            } catch (error) {
+
+                console.error("Category status error:", error);
+                alert(error.message || "Unable to update category.");
+
+            }
 
         }
 
@@ -412,7 +387,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // INITIALISE
     // ==========================================
 
-    updateStatistics();
-    filterCategories();
+    loadCategories();
 
 });

@@ -1,181 +1,14 @@
 
 /* =====================================================
-   STARTUPSAKHI — ANALYTICS JS
+   STARTUPSAKHI — ADMIN ANALYTICS
+   DATABASE CONNECTED
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    /* =========================================
-       SAMPLE ANALYTICS DATA
-       Replace with database data when connected.
-    ========================================= */
+    const API_URL = "/store/admin/analytics/";
 
-    const analyticsData = {
-
-        all: {
-            revenue: 125000,
-            orders: 156,
-            customers: 120,
-            businessCount: 24,
-
-            approvedProducts: 45,
-            pendingProducts: 8,
-            approvedBusinesses: 18,
-            pendingBusinesses: 6,
-            resolvedComplaints: 12,
-            pendingComplaints: 4,
-
-            revenueLabels: [
-                "July", "August", "September",
-                "October", "November", "December"
-            ],
-
-            revenueValues: [
-                12000, 18000, 15000,
-                22000, 25000, 33000
-            ],
-
-            orderStatuses: {
-                Pending: 18,
-                Confirmed: 25,
-                Shipped: 32,
-                Delivered: 81
-            },
-
-            businesses: [
-                {
-                    name: "Sakhi Foods",
-                    orders: 42,
-                    revenue: 38000
-                },
-                {
-                    name: "Crafts by Riya",
-                    orders: 35,
-                    revenue: 32000
-                },
-                {
-                    name: "Organic Basket",
-                    orders: 28,
-                    revenue: 27000
-                },
-                {
-                    name: "Thread Tales",
-                    orders: 24,
-                    revenue: 18000
-                }
-            ]
-        },
-
-        month: {
-            revenue: 33000,
-            orders: 42,
-            customers: 38,
-            businessCount: 24,
-
-            approvedProducts: 45,
-            pendingProducts: 8,
-            approvedBusinesses: 18,
-            pendingBusinesses: 6,
-            resolvedComplaints: 5,
-            pendingComplaints: 2,
-
-            revenueLabels: [
-                "Week 1", "Week 2", "Week 3", "Week 4"
-            ],
-
-            revenueValues: [
-                6000, 8000, 9000, 10000
-            ],
-
-            orderStatuses: {
-                Pending: 6,
-                Confirmed: 8,
-                Shipped: 10,
-                Delivered: 18
-            },
-
-            businesses: [
-                {
-                    name: "Sakhi Foods",
-                    orders: 13,
-                    revenue: 11000
-                },
-                {
-                    name: "Crafts by Riya",
-                    orders: 11,
-                    revenue: 9000
-                },
-                {
-                    name: "Organic Basket",
-                    orders: 10,
-                    revenue: 8000
-                },
-                {
-                    name: "Thread Tales",
-                    orders: 8,
-                    revenue: 5000
-                }
-            ]
-        },
-
-        week: {
-            revenue: 10000,
-            orders: 12,
-            customers: 10,
-            businessCount: 24,
-
-            approvedProducts: 45,
-            pendingProducts: 8,
-            approvedBusinesses: 18,
-            pendingBusinesses: 6,
-            resolvedComplaints: 2,
-            pendingComplaints: 1,
-
-            revenueLabels: [
-                "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
-            ],
-
-            revenueValues: [
-                1000, 1200, 1800, 1300, 1500, 1700, 1500
-            ],
-
-            orderStatuses: {
-                Pending: 2,
-                Confirmed: 3,
-                Shipped: 2,
-                Delivered: 5
-            },
-
-            businesses: [
-                {
-                    name: "Sakhi Foods",
-                    orders: 4,
-                    revenue: 4000
-                },
-                {
-                    name: "Crafts by Riya",
-                    orders: 3,
-                    revenue: 2500
-                },
-                {
-                    name: "Organic Basket",
-                    orders: 3,
-                    revenue: 2000
-                },
-                {
-                    name: "Thread Tales",
-                    orders: 2,
-                    revenue: 1500
-                }
-            ]
-        }
-
-    };
-
-
-    /* =========================================
-       GET HTML ELEMENTS
-    ========================================= */
+    /* ELEMENTS */
 
     const periodFilter = document.getElementById("analyticsPeriod");
     const updatedText = document.getElementById("analyticsUpdated");
@@ -197,27 +30,88 @@ document.addEventListener("DOMContentLoaded", function () {
     const businessTableBody = document.getElementById("businessPerformanceBody");
     const exportButton = document.getElementById("exportReportBtn");
 
-
-    /* =========================================
-       FORMAT CURRENCY
-    ========================================= */
-
-    function formatCurrency(amount) {
-        return "₹" + Number(amount).toLocaleString("en-IN");
-    }
-
-
-    /* =========================================
-       CHART VARIABLES
-    ========================================= */
-
+    let currentData = null;
     let revenueChart = null;
     let ordersChart = null;
 
+    const periodNames = {
+        all: "All Time",
+        month: "This Month",
+        week: "This Week"
+    };
 
-    /* =========================================
-       CREATE REVENUE CHART
-    ========================================= */
+    /* FORMAT CURRENCY */
+
+    function formatCurrency(amount) {
+        return "₹" + Number(amount || 0).toLocaleString("en-IN", {
+            maximumFractionDigits: 2
+        });
+    }
+
+    /* LOAD ANALYTICS FROM DATABASE */
+
+    async function loadAnalytics(period = "all") {
+
+        try {
+
+            if (updatedText) {
+                updatedText.textContent = "Loading analytics...";
+            }
+
+            const response = await fetch(
+                `${API_URL}?period=${encodeURIComponent(period)}`
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to load analytics.");
+            }
+
+            currentData = data;
+
+            updateStatistics(data);
+            updateCharts(data);
+            updateBusinessTable(data.businesses || []);
+
+            if (updatedText) {
+                updatedText.textContent =
+                    "Showing data for " + periodNames[period];
+            }
+
+        } catch (error) {
+
+            console.error("Analytics error:", error);
+
+            if (updatedText) {
+                updatedText.textContent = "Unable to load analytics.";
+            }
+
+            alert(error.message || "Unable to load analytics.");
+
+        }
+    }
+
+    /* UPDATE STATISTICS */
+
+    function updateStatistics(data) {
+
+        totalRevenue.textContent = formatCurrency(data.revenue);
+        totalOrders.textContent = data.orders;
+        totalCustomers.textContent = data.customers;
+        totalBusinesses.textContent = data.businessCount;
+
+        approvedProducts.textContent = data.approvedProducts;
+        pendingProducts.textContent = data.pendingProducts;
+
+        approvedBusinesses.textContent = data.approvedBusinesses;
+        pendingBusinesses.textContent = data.pendingBusinesses;
+
+        resolvedComplaints.textContent = data.resolvedComplaints;
+        pendingComplaints.textContent = data.pendingComplaints;
+    }
+
+    /* REVENUE CHART */
 
     function createRevenueChart(labels, values) {
 
@@ -260,6 +154,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 maintainAspectRatio: false,
 
                 plugins: {
+
                     legend: {
                         display: false
                     },
@@ -285,10 +180,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                     Number(value).toLocaleString("en-IN");
                             },
 
-                            font: {
-                                size: 10
-                            },
-
+                            font: { size: 10 },
                             color: "#907984"
                         },
 
@@ -300,9 +192,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     x: {
                         ticks: {
                             color: "#907984",
-                            font: {
-                                size: 10
-                            }
+                            font: { size: 10 }
                         },
 
                         grid: {
@@ -314,10 +204,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-
-    /* =========================================
-       CREATE ORDERS DOUGHNUT CHART
-    ========================================= */
+    /* ORDERS DOUGHNUT CHART */
 
     function createOrdersChart(statuses) {
 
@@ -331,22 +218,28 @@ document.addEventListener("DOMContentLoaded", function () {
             ordersChart.destroy();
         }
 
+        const labels = Object.keys(statuses);
+        const values = Object.values(statuses);
+
         ordersChart = new Chart(canvas, {
 
             type: "doughnut",
 
             data: {
 
-                labels: Object.keys(statuses),
+                labels: labels,
 
                 datasets: [{
-                    data: Object.values(statuses),
+                    data: values,
 
                     backgroundColor: [
                         "#e8a5bd",
                         "#c77a9a",
                         "#9c5877",
-                        "#492638"
+                        "#492638",
+                        "#d8a2b7",
+                        "#79536a",
+                        "#b77d96"
                     ],
 
                     borderWidth: 3,
@@ -383,10 +276,19 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    /* UPDATE CHARTS */
 
-    /* =========================================
-       UPDATE BUSINESS PERFORMANCE TABLE
-    ========================================= */
+    function updateCharts(data) {
+
+        createRevenueChart(
+            data.revenueLabels || [],
+            data.revenueValues || []
+        );
+
+        createOrdersChart(data.orderStatuses || {});
+    }
+
+    /* BUSINESS PERFORMANCE TABLE */
 
     function updateBusinessTable(businesses) {
 
@@ -395,6 +297,21 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         businessTableBody.innerHTML = "";
+
+        if (businesses.length === 0) {
+
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 3;
+            cell.textContent = "No business performance data available.";
+            cell.style.textAlign = "center";
+
+            row.appendChild(cell);
+            businessTableBody.appendChild(row);
+
+            return;
+        }
 
         businesses.forEach(function (business) {
 
@@ -417,171 +334,103 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    /* EXPORT CSV REPORT */
 
-    /* =========================================
-       UPDATE ANALYTICS DASHBOARD
-    ========================================= */
+    function exportReport() {
 
-    function updateAnalytics(period) {
-
-        const data = analyticsData[period];
-
-        if (!data) {
+        if (!currentData) {
+            alert("Analytics data is not available yet.");
             return;
         }
 
-        // Main statistics
+        const data = currentData;
+        const period = periodFilter.value;
 
-        totalRevenue.textContent = formatCurrency(data.revenue);
-        totalOrders.textContent = data.orders;
-        totalCustomers.textContent = data.customers;
-        totalBusinesses.textContent = data.businessCount;
+        const rows = [
 
-        // Platform summary
+            ["StartupSakhi Analytics Report"],
+            ["Report Period", periodNames[period]],
+            [""],
 
-        approvedProducts.textContent = data.approvedProducts;
-        pendingProducts.textContent = data.pendingProducts;
+            ["Platform Statistics"],
+            ["Total Revenue", data.revenue],
+            ["Total Orders", data.orders],
+            ["Total Customers", data.customers],
+            ["Total Businesses", data.businessCount],
+            [""],
 
-        approvedBusinesses.textContent = data.approvedBusinesses;
-        pendingBusinesses.textContent = data.pendingBusinesses;
+            ["Platform Summary"],
+            ["Approved Products", data.approvedProducts],
+            ["Pending Products", data.pendingProducts],
+            ["Approved Businesses", data.approvedBusinesses],
+            ["Pending Businesses", data.pendingBusinesses],
+            ["Resolved Complaints", data.resolvedComplaints],
+            ["Pending Complaints", data.pendingComplaints],
+            [""],
 
-        resolvedComplaints.textContent = data.resolvedComplaints;
-        pendingComplaints.textContent = data.pendingComplaints;
+            ["Business Performance"],
+            ["Business Name", "Orders", "Revenue"]
 
-        // Charts
+        ];
 
-        createRevenueChart(
-            data.revenueLabels,
-            data.revenueValues
+        (data.businesses || []).forEach(function (business) {
+
+            rows.push([
+                business.name,
+                business.orders,
+                business.revenue
+            ]);
+
+        });
+
+        const csvContent = rows.map(function (row) {
+
+            return row.map(function (value) {
+
+                const safeValue = String(value ?? "")
+                    .replace(/"/g, '""');
+
+                return '"' + safeValue + '"';
+
+            }).join(",");
+
+        }).join("\n");
+
+        const blob = new Blob(
+            ["\uFEFF" + csvContent],
+            { type: "text/csv;charset=utf-8;" }
         );
 
-        createOrdersChart(data.orderStatuses);
+        const url = URL.createObjectURL(blob);
+        const downloadLink = document.createElement("a");
 
-        // Business table
+        downloadLink.href = url;
+        downloadLink.download =
+            "StartupSakhi_Analytics_" + period + ".csv";
 
-        updateBusinessTable(data.businesses);
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
 
-        // Period information
-
-        const periodNames = {
-            all: "All Time",
-            month: "This Month",
-            week: "This Week"
-        };
-
-        if (updatedText) {
-            updatedText.textContent =
-                "Showing data for " + periodNames[period];
-        }
+        URL.revokeObjectURL(url);
     }
 
-
-    /* =========================================
-       PERIOD FILTER
-    ========================================= */
+    /* EVENT LISTENERS */
 
     if (periodFilter) {
 
         periodFilter.addEventListener("change", function () {
-            updateAnalytics(this.value);
+            loadAnalytics(this.value);
         });
+
     }
-
-
-    /* =========================================
-       EXPORT ANALYTICS REPORT
-    ========================================= */
 
     if (exportButton) {
-
-        exportButton.addEventListener("click", function () {
-
-            const period = periodFilter ? periodFilter.value : "all";
-            const data = analyticsData[period];
-
-            if (!data) {
-                return;
-            }
-
-            const rows = [
-
-                ["StartupSakhi Analytics Report"],
-                ["Report Period", period],
-                [""],
-
-                ["Platform Statistics"],
-                ["Total Revenue", data.revenue],
-                ["Total Orders", data.orders],
-                ["Total Customers", data.customers],
-                ["Total Businesses", data.businessCount],
-                [""],
-
-                ["Platform Summary"],
-                ["Approved Products", data.approvedProducts],
-                ["Pending Products", data.pendingProducts],
-                ["Approved Businesses", data.approvedBusinesses],
-                ["Pending Businesses", data.pendingBusinesses],
-                ["Resolved Complaints", data.resolvedComplaints],
-                ["Pending Complaints", data.pendingComplaints],
-                [""],
-
-                ["Business Performance"],
-                ["Business Name", "Orders", "Revenue"]
-
-            ];
-
-            data.businesses.forEach(function (business) {
-
-                rows.push([
-                    business.name,
-                    business.orders,
-                    business.revenue
-                ]);
-
-            });
-
-            const csvContent = rows.map(function (row) {
-
-                return row.map(function (value) {
-
-                    const safeValue = String(value ?? "")
-                        .replace(/"/g, '""');
-
-                    return '"' + safeValue + '"';
-
-                }).join(",");
-
-            }).join("\n");
-
-            const blob = new Blob(
-                ["\uFEFF" + csvContent],
-                { type: "text/csv;charset=utf-8;" }
-            );
-
-            const url = URL.createObjectURL(blob);
-
-            const downloadLink = document.createElement("a");
-
-            downloadLink.href = url;
-            downloadLink.download =
-                "StartupSakhi_Analytics_" + period + ".csv";
-
-            document.body.appendChild(downloadLink);
-
-            downloadLink.click();
-
-            document.body.removeChild(downloadLink);
-
-            URL.revokeObjectURL(url);
-
-        });
+        exportButton.addEventListener("click", exportReport);
     }
 
+    /* INITIAL LOAD */
 
-    /* =========================================
-       INITIAL DASHBOARD LOAD
-    ========================================= */
-
-    updateAnalytics("all");
+    loadAnalytics(periodFilter ? periodFilter.value : "all");
 
 });

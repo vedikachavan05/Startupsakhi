@@ -1,87 +1,77 @@
 
+/* =====================================
+   STARTUPSAKHI — ORDER CONFIRMATION
+   DJANGO ORDER DATA INTEGRATION
+===================================== */
+
 document.addEventListener("DOMContentLoaded", function () {
 
-    // =====================================
-    // 1. GET LATEST ORDER
-    // =====================================
-
-    let order = null;
-
-    try {
-        order = JSON.parse(localStorage.getItem("latestOrder"));
-    } catch (error) {
-        console.error("Unable to load order:", error);
-    }
-
-    const productsContainer = document.getElementById("confirmedProducts");
+    const orderData = JSON.parse(
+        localStorage.getItem("latestOrder") || "null"
+    );
 
     // =====================================
-    // 2. CHECK ORDER AVAILABILITY
+    // CHECK ORDER
     // =====================================
 
-    if (!order) {
+    if (!orderData) {
+        document.getElementById("confirmationOrderId").textContent =
+            "Order details unavailable";
 
-        productsContainer.innerHTML = `
-            <div class="confirmation-empty">
-                <i class="fas fa-box-open"></i>
-                <h3>No Recent Order Found</h3>
-                <p>Please place an order before viewing confirmation.</p>
-                <a href="categories.html">Explore Products</a>
-            </div>
-        `;
+        document.getElementById("confirmedProducts").textContent =
+            "Please visit My Orders to view your orders.";
 
         return;
     }
 
     // =====================================
-    // 3. FORMAT PRICE
+    // HELPERS
     // =====================================
 
     function formatPrice(amount) {
         return "₹" + Number(amount || 0).toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
             maximumFractionDigits: 2
         });
     }
 
+    function setText(id, value) {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value || "";
+    }
+
     // =====================================
-    // 4. DISPLAY ORDER NUMBER AND DATE
+    // ORDER NUMBER AND DATE
     // =====================================
 
-    document.getElementById("confirmationOrderId").textContent =
-        order.orderId || "N/A";
+    setText(
+        "confirmationOrderId",
+        orderData.order_number || orderData.id
+    );
 
-    const orderDate = new Date(order.orderDate);
+    if (orderData.created_at) {
+        const date = new Date(orderData.created_at);
 
-    document.getElementById("confirmationDate").textContent =
-        "Placed on " + (
-            Number.isNaN(orderDate.getTime())
-                ? "Date unavailable"
-                : orderDate.toLocaleString("en-IN", {
-                    dateStyle: "long",
-                    timeStyle: "short"
-                })
+        setText(
+            "confirmationDate",
+            "Placed on " + date.toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            })
         );
-
+    }
 
     // =====================================
-    // 5. DISPLAY ORDER PRODUCTS
+    // ORDER PRODUCTS
     // =====================================
+
+    const productsContainer =
+        document.getElementById("confirmedProducts");
 
     productsContainer.innerHTML = "";
 
-    const products = Array.isArray(order.products) ? order.products : [];
-
-    if (products.length === 0) {
-
-        productsContainer.innerHTML = `
-            <div class="confirmation-empty">
-                <h3>Product details unavailable</h3>
-            </div>
-        `;
-
-    }
-
-    products.forEach(function (item) {
+    (orderData.items || []).forEach(function (item) {
 
         const product = document.createElement("div");
         product.className = "confirmed-product";
@@ -94,26 +84,27 @@ document.addEventListener("DOMContentLoaded", function () {
         image.alt = item.name || "Product";
 
         image.onerror = function () {
+            this.onerror = null;
             this.src = "../../assets/customer_home/logo/arcticons_lotus.png";
         };
 
         const info = document.createElement("div");
         info.className = "confirmed-product-info";
 
-        const name = document.createElement("h4");
+        const name = document.createElement("h3");
         name.textContent = item.name || "Product";
 
         const quantity = document.createElement("p");
-        quantity.textContent = "Quantity: " + (Number(item.quantity) || 1);
+        quantity.textContent = "Quantity: " + item.quantity;
 
         info.appendChild(name);
         info.appendChild(quantity);
 
-        const price = document.createElement("span");
-        price.className = "confirmed-product-price";
+        const price = document.createElement("strong");
 
         price.textContent = formatPrice(
-            (Number(item.price) || 0) * (Number(item.quantity) || 1)
+            item.subtotal ||
+            Number(item.price) * Number(item.quantity)
         );
 
         product.appendChild(image);
@@ -121,65 +112,70 @@ document.addEventListener("DOMContentLoaded", function () {
         product.appendChild(price);
 
         productsContainer.appendChild(product);
-
     });
 
-
     // =====================================
-    // 6. DISPLAY DELIVERY INFORMATION
-    // =====================================
-
-    const customer = order.customer || {};
-    const address = order.address || {};
-
-    document.getElementById("deliveryCustomerName").textContent =
-        customer.name || "Customer";
-
-    document.getElementById("deliveryAddress").textContent = [
-        address.street,
-        address.landmark,
-        address.city,
-        address.state,
-        address.pincode
-    ].filter(Boolean).join(", ");
-
-    document.getElementById("deliveryPhone").textContent =
-        "Mobile: " + (customer.phone || "Not available");
-
-    document.getElementById("deliveryEmail").textContent =
-        "Email: " + (customer.email || "Not available");
-
-
-    // =====================================
-    // 7. DISPLAY PAYMENT SUMMARY
+    // DELIVERY DETAILS
     // =====================================
 
-    document.getElementById("confirmedSubtotal").textContent =
-        formatPrice(order.subtotal);
-
-    document.getElementById("confirmedDelivery").textContent =
-        formatPrice(order.deliveryFee);
-
-    document.getElementById("confirmedDiscount").textContent =
-        formatPrice(order.discount);
-
-    document.getElementById("confirmedTotal").textContent =
-        formatPrice(order.totalAmount);
-
-    document.getElementById("confirmedPaymentMethod").textContent =
-        order.paymentMethod || "Not specified";
-
-    document.getElementById("confirmedPaymentStatus").textContent =
-        order.paymentStatus || "Pending";
-
-
-    // =====================================
-    // 8. SAVE TRACKING ORDER REFERENCE
-    // =====================================
-
-    localStorage.setItem(
-        "trackingOrderId",
-        order.orderId || ""
+    setText(
+        "deliveryCustomerName",
+        orderData.customer_name
     );
+
+    setText(
+        "deliveryAddress",
+        orderData.shipping_address
+    );
+
+    setText(
+        "deliveryPhone",
+        orderData.customer_phone
+    );
+
+    setText(
+        "deliveryEmail",
+        orderData.customer_email
+    );
+
+    // =====================================
+    // PAYMENT SUMMARY
+    // =====================================
+
+    setText(
+        "confirmedSubtotal",
+        formatPrice(orderData.subtotal)
+    );
+
+    setText(
+        "confirmedDelivery",
+        formatPrice(orderData.delivery_fee)
+    );
+
+    setText(
+        "confirmedDiscount",
+        formatPrice(orderData.discount)
+    );
+
+    setText(
+        "confirmedTotal",
+        formatPrice(orderData.total_amount)
+    );
+
+    setText(
+        "confirmedPaymentMethod",
+        "Cash on Delivery"
+    );
+
+    setText(
+        "confirmedPaymentStatus",
+        "Pending"
+    );
+
+    // =====================================
+    // CART COUNT
+    // =====================================
+
+    setText("cartCount", "0");
 
 });

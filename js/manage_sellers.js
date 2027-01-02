@@ -1,9 +1,11 @@
-
 /* =====================================================
    STARTUPSAKHI — MANAGE SELLERS JS
+   DJANGO BACKEND INTEGRATION
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
+
+    const API_URL = "/store/admin/sellers/";
 
     const tableBody = document.getElementById("sellerTableBody");
     const searchInput = document.getElementById("sellerSearch");
@@ -17,218 +19,296 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!tableBody) return;
 
+    let sellers = [];
 
-    /* UPDATE STATISTICS */
+    /* CSRF TOKEN */
 
-    function updateStatistics() {
+    function getCookie(name) {
+        let cookieValue = null;
 
-        const sellerRows = Array.from(
-            tableBody.querySelectorAll("tr[data-status]")
-        );
+        if (document.cookie) {
+            document.cookie.split(";").forEach(cookie => {
+                cookie = cookie.trim();
 
-        const total = sellerRows.length;
+                if (cookie.startsWith(name + "=")) {
+                    cookieValue = decodeURIComponent(
+                        cookie.substring(name.length + 1)
+                    );
+                }
+            });
+        }
 
-        const pending = sellerRows.filter(
-            row => row.dataset.status === "pending"
-        ).length;
-
-        const approved = sellerRows.filter(
-            row => row.dataset.status === "approved"
-        ).length;
-
-        totalSellers.textContent = String(total).padStart(2, "0");
-        pendingSellers.textContent = String(pending).padStart(2, "0");
-        approvedSellers.textContent = String(approved).padStart(2, "0");
-
-        applicationCount.textContent =
-            String(pending).padStart(2, "0") + " Pending";
+        return cookieValue;
     }
 
+    /* ESCAPE HTML */
 
-    /* UPDATE SELLER ACTIONS */
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
 
-    function updateSellerActions(row) {
+    /* LOAD SELLERS */
 
-        const actionCell = row.querySelector(".seller-actions");
-        const status = row.dataset.status;
+    async function loadSellers() {
 
-        if (status === "pending") {
+        try {
+            const response = await fetch(API_URL, {
+                method: "GET",
+                credentials: "same-origin"
+            });
 
-            actionCell.innerHTML = `
-                <button class="seller-btn accept-btn" data-action="accept">
-                    Accept
-                </button>
+            const data = await response.json();
 
-                <button class="seller-btn reject-btn" data-action="reject">
-                    Reject
-                </button>
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to load sellers.");
+            }
 
-                <button class="seller-btn details-btn" data-action="details">
-                    View Details
-                </button>
-            `;
+            sellers = data.sellers || [];
 
-        } else {
+            totalSellers.textContent =
+                String(data.total_sellers || 0).padStart(2, "0");
 
-            actionCell.innerHTML = `
-                <button class="seller-btn details-btn" data-action="details">
-                    View Details
-                </button>
+            pendingSellers.textContent =
+                String(data.pending_sellers || 0).padStart(2, "0");
 
-                <button class="seller-btn remove-btn" data-action="remove">
-                    Remove
-                </button>
+            approvedSellers.textContent =
+                String(data.approved_sellers || 0).padStart(2, "0");
+
+            applicationCount.textContent =
+                String(data.pending_sellers || 0).padStart(2, "0") +
+                " Pending";
+
+            renderSellers();
+
+        } catch (error) {
+            console.error("Seller loading error:", error);
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="6">Unable to load seller applications.</td>
+                </tr>
             `;
         }
     }
 
+    /* RENDER SELLERS */
 
-    /* ACCEPT / REJECT / REMOVE / DETAILS */
+    function renderSellers() {
 
-    tableBody.addEventListener("click", function (event) {
+        const searchText = searchInput.value.trim().toLowerCase();
+        const selectedStatus = statusFilter.value;
+
+        const filteredSellers = sellers.filter(seller => {
+
+            const sellerText = [
+                seller.seller_name,
+                seller.business_name,
+                seller.email,
+                seller.phone
+            ].join(" ").toLowerCase();
+
+            const matchesSearch = sellerText.includes(searchText);
+
+            const matchesStatus =
+                selectedStatus === "all" ||
+                seller.status === selectedStatus;
+
+            return matchesSearch && matchesStatus;
+        });
+
+        if (filteredSellers.length === 0) {
+            tableBody.innerHTML = "";
+            emptyMessage.hidden = false;
+            return;
+        }
+
+        emptyMessage.hidden = true;
+
+        tableBody.innerHTML = filteredSellers.map(seller => {
+
+            const statusClass = seller.status;
+
+            let actionButtons = "";
+
+            if (seller.status === "pending") {
+                actionButtons = `
+                    <button class="seller-btn accept-btn"
+                            data-action="accept">
+                        Accept
+                    </button>
+
+                    <button class="seller-btn reject-btn"
+                            data-action="reject">
+                        Reject
+                    </button>
+                `;
+            }
+
+            return `
+                <tr data-id="${seller.id}"
+                    data-status="${escapeHTML(seller.status)}">
+
+                    <td>
+                        <div class="seller-person">
+                            <span>${escapeHTML(seller.seller_name)}</span>
+                        </div>
+                    </td>
+
+                    <td>${escapeHTML(seller.business_name)}</td>
+
+                    <td>${escapeHTML(seller.email)}</td>
+
+                    <td>${escapeHTML(seller.joined_date)}</td>
+
+                    <td>
+                        <span class="seller-status ${statusClass}">
+                            ${escapeHTML(
+                                seller.status.charAt(0).toUpperCase() +
+                                seller.status.slice(1)
+                            )}
+                        </span>
+                    </td>
+
+                    <td class="seller-actions">
+                        ${actionButtons}
+
+                        <button class="seller-btn details-btn"
+                                data-action="details">
+                            View Details
+                        </button>
+                    </td>
+
+                </tr>
+
+                <tr class="seller-detail-row" hidden>
+                    <td colspan="6">
+                        <div class="seller-detail-content">
+                            <p><strong>Seller:</strong>
+                                ${escapeHTML(seller.seller_name)}</p>
+
+                            <p><strong>Business:</strong>
+                                ${escapeHTML(seller.business_name)}</p>
+
+                            <p><strong>Email:</strong>
+                                ${escapeHTML(seller.email)}</p>
+
+                            <p><strong>Phone:</strong>
+                                ${escapeHTML(seller.phone || "Not provided")}</p>
+
+                            <p><strong>Application Date:</strong>
+                                ${escapeHTML(seller.joined_date)}</p>
+
+                            <p><strong>Status:</strong>
+                                ${escapeHTML(seller.status)}</p>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    /* ACCEPT / REJECT / DETAILS */
+
+    tableBody.addEventListener("click", async function (event) {
 
         const button = event.target.closest("[data-action]");
 
         if (!button) return;
 
         const action = button.dataset.action;
-        const row = button.closest("tr[data-status]");
+        const row = button.closest("tr[data-id]");
 
         if (!row) return;
 
+        const sellerId = row.dataset.id;
+        const seller = sellers.find(
+            item => String(item.id) === String(sellerId)
+        );
+
+        if (!seller) return;
+
         const detailRow = row.nextElementSibling;
-        const sellerName =
-            row.querySelector(".seller-person span").textContent;
 
-
-        // VIEW DETAILS
+        /* VIEW DETAILS */
 
         if (action === "details") {
 
-            if (detailRow && detailRow.classList.contains("seller-detail-row")) {
-                detailRow.hidden = !detailRow.hidden;
+            detailRow.hidden = !detailRow.hidden;
 
-                button.textContent = detailRow.hidden
-                    ? "View Details"
-                    : "Hide Details";
-            }
+            button.textContent = detailRow.hidden
+                ? "View Details"
+                : "Hide Details";
 
             return;
         }
 
+        /* APPROVE / REJECT */
 
-        // ACCEPT SELLER
+        if (action === "accept" || action === "reject") {
 
-        if (action === "accept") {
+            const newStatus =
+                action === "accept" ? "approved" : "rejected";
 
-            const confirmed = confirm(
-                `Are you sure you want to approve ${sellerName}?`
-            );
+            const message =
+                action === "accept"
+                    ? `Are you sure you want to approve ${seller.seller_name}?`
+                    : `Are you sure you want to reject ${seller.seller_name}'s application?`;
 
-            if (!confirmed) return;
+            if (!confirm(message)) return;
 
-            row.dataset.status = "approved";
+            button.disabled = true;
 
-            row.querySelector(".seller-status").textContent = "Approved";
-            row.querySelector(".seller-status").className =
-                "seller-status approved";
+            try {
 
-            updateSellerActions(row);
-        }
+                const response = await fetch(
+                    `${API_URL}${sellerId}/status/`,
+                    {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRFToken": getCookie("csrftoken")
+                        },
+                        body: JSON.stringify({
+                            status: newStatus
+                        })
+                    }
+                );
 
+                const data = await response.json();
 
-        // REJECT SELLER
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "Unable to update seller status."
+                    );
+                }
 
-        else if (action === "reject") {
+                alert(data.message);
 
-            const confirmed = confirm(
-                `Are you sure you want to reject ${sellerName}'s application?`
-            );
+                await loadSellers();
 
-            if (!confirmed) return;
+            } catch (error) {
 
-            row.dataset.status = "rejected";
+                console.error("Seller status error:", error);
+                alert(error.message);
 
-            row.querySelector(".seller-status").textContent = "Rejected";
-            row.querySelector(".seller-status").className =
-                "seller-status rejected";
-
-            updateSellerActions(row);
-        }
-
-
-        // REMOVE SELLER
-
-        else if (action === "remove") {
-
-            const confirmed = confirm(
-                `Are you sure you want to remove ${sellerName}?`
-            );
-
-            if (!confirmed) return;
-
-            if (detailRow && detailRow.classList.contains("seller-detail-row")) {
-                detailRow.remove();
+                button.disabled = false;
             }
-
-            row.remove();
         }
-
-
-        updateStatistics();
-        filterSellers();
-
     });
-
 
     /* SEARCH AND FILTER */
 
-    function filterSellers() {
-
-        const searchText = searchInput.value.trim().toLowerCase();
-        const selectedStatus = statusFilter.value;
-
-        const sellerRows = Array.from(
-            tableBody.querySelectorAll("tr[data-status]")
-        );
-
-        let visibleCount = 0;
-
-        sellerRows.forEach(row => {
-
-            const detailRow = row.nextElementSibling;
-
-            const sellerText = row.textContent.toLowerCase();
-
-            const matchesSearch = sellerText.includes(searchText);
-
-            const matchesStatus =
-                selectedStatus === "all" ||
-                row.dataset.status === selectedStatus;
-
-            const visible = matchesSearch && matchesStatus;
-
-            row.hidden = !visible;
-
-            if (detailRow && detailRow.classList.contains("seller-detail-row")) {
-                detailRow.hidden = true;
-            }
-
-            visible ? visibleCount++ : null;
-
-        });
-
-        emptyMessage.hidden = visibleCount !== 0;
-    }
-
-
-    searchInput.addEventListener("input", filterSellers);
-    statusFilter.addEventListener("change", filterSellers);
-
+    searchInput.addEventListener("input", renderSellers);
+    statusFilter.addEventListener("change", renderSellers);
 
     /* INITIALIZE */
 
-    updateStatistics();
-    filterSellers();
+    loadSellers();
 
 });

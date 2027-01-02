@@ -1,9 +1,59 @@
 
 /* =========================================================
-   STARTUPSAKHI — ADMIN SETTINGS JS
+   STARTUPSAKHI — ADMIN SETTINGS
+   Django Database Connected
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
+
+    const API_URL = "/store/admin/settings/";
+    const SAVE_URL = "/store/admin/settings/save/";
+    const PASSWORD_URL = "/store/admin/settings/password/";
+
+    /* =========================================
+       CSRF + API HELPERS
+    ========================================= */
+
+    function getCookie(name) {
+        const cookies = document.cookie.split(";");
+
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + "=")) {
+                return decodeURIComponent(cookie.substring(name.length + 1));
+            }
+        }
+
+        return "";
+    }
+
+    async function apiRequest(url, options = {}) {
+
+        const headers = {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+        };
+
+        if (options.method === "POST") {
+            headers["X-CSRFToken"] = getCookie("csrftoken");
+        }
+
+        const response = await fetch(url, {
+            credentials: "same-origin",
+            ...options,
+            headers
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Something went wrong.");
+        }
+
+        return result;
+    }
+
 
     /* =========================================
        SETTINGS TAB NAVIGATION
@@ -12,26 +62,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const settingsTabs = document.querySelectorAll(".settings-tab");
     const settingsPanels = document.querySelectorAll(".settings-panel");
 
-    settingsTabs.forEach(function (tab) {
+    settingsTabs.forEach(tab => {
 
         tab.addEventListener("click", function () {
 
-            const target = this.dataset.tab;
-
-            settingsTabs.forEach(function (item) {
-                item.classList.remove("active");
-            });
-
-            settingsPanels.forEach(function (panel) {
-                panel.classList.remove("active");
-            });
+            settingsTabs.forEach(item => item.classList.remove("active"));
+            settingsPanels.forEach(panel => panel.classList.remove("active"));
 
             this.classList.add("active");
 
-            const selectedPanel = document.getElementById(target);
+            const panel = document.getElementById(this.dataset.tab);
 
-            if (selectedPanel) {
-                selectedPanel.classList.add("active");
+            if (panel) {
+                panel.classList.add("active");
             }
 
         });
@@ -94,7 +137,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =========================================
-       PROFILE SETTINGS
+       PROFILE ELEMENTS
     ========================================= */
 
     const profileForm = document.getElementById("profileForm");
@@ -106,97 +149,155 @@ document.addEventListener("DOMContentLoaded", function () {
     const profilePreviewName = document.getElementById("profilePreviewName");
     const settingsAvatar = document.getElementById("settingsAvatar");
 
-    const profileStorageKey = "startupSakhiAdminProfile";
-
     function updateProfilePreview() {
 
         const name = adminName.value.trim() || "Admin Name";
+        const initial = name.charAt(0).toUpperCase();
 
         profilePreviewName.textContent = name;
-        settingsAvatar.textContent = name.charAt(0).toUpperCase();
+        settingsAvatar.textContent = initial;
 
         const headerName = document.querySelector(".profile-name");
         const headerAvatar = document.querySelector(".profile-avatar");
 
-        if (headerName) {
-            headerName.textContent = name;
-        }
-
-        if (headerAvatar) {
-            headerAvatar.textContent = name.charAt(0).toUpperCase();
-        }
+        if (headerName) headerName.textContent = name;
+        if (headerAvatar) headerAvatar.textContent = initial;
 
     }
 
+    adminName.addEventListener("input", updateProfilePreview);
 
-    // Load saved profile
 
-    const savedProfile = localStorage.getItem(profileStorageKey);
+    /* =========================================
+       LOAD ALL SETTINGS FROM DATABASE
+    ========================================= */
 
-    if (savedProfile) {
+    async function loadSettings() {
 
         try {
 
-            const profile = JSON.parse(savedProfile);
+            const result = await apiRequest(API_URL);
 
-            adminName.value = profile.name || "Admin Name";
-            adminEmail.value = profile.email || "hello@startupsakhi.com";
+            // PROFILE
+
+            const profile = result.profile;
+
+            adminName.value = profile.name || "";
+            adminEmail.value = profile.email || "";
             adminPhone.value = profile.phone || "";
+
+            updateProfilePreview();
+
+
+            // NOTIFICATIONS
+
+            const notifications = result.notifications;
+
+            document.querySelectorAll("[data-setting]").forEach(input => {
+
+                const key = input.dataset.setting;
+
+                if (typeof notifications[key] === "boolean") {
+                    input.checked = notifications[key];
+                }
+
+            });
+
+
+            // PLATFORM
+
+            const platform = result.platform;
+
+            document.getElementById("platformName").value = platform.name || "";
+            document.getElementById("supportEmail").value = platform.email || "";
+            document.getElementById("platformDescription").value =
+                platform.description || "";
+
+
+            // GENERAL PREFERENCES
+
+            const preferences = result.preferences;
+
+            document.getElementById("languagePreference").value =
+                preferences.language || "English";
+
+            document.getElementById("timezonePreference").value =
+                preferences.timezone || "Asia/Kolkata";
+
+            document.getElementById("compactView").checked =
+                preferences.compactView === true;
+
+            document.body.classList.toggle(
+                "admin-compact-view",
+                preferences.compactView === true
+            );
+
+            console.log("Admin settings loaded from database.");
 
         } catch (error) {
 
-            console.error("Unable to load saved profile:", error);
+            console.error("Unable to load admin settings:", error);
+
+            alert("Unable to load settings: " + error.message);
 
         }
 
     }
 
-    updateProfilePreview();
 
+    /* =========================================
+       SAVE PROFILE
+    ========================================= */
 
     if (profileForm) {
 
-        profileForm.addEventListener("submit", function (event) {
+        profileForm.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
-            const profile = {
+            const data = {
+                section: "profile",
                 name: adminName.value.trim(),
                 email: adminEmail.value.trim(),
                 phone: adminPhone.value.trim()
             };
 
-            if (!profile.name || !profile.email) {
-                alert("Please fill in your name and email.");
+            if (!data.name || !data.email) {
+                alert("Please enter your name and email.");
                 return;
             }
 
-            localStorage.setItem(
-                profileStorageKey,
-                JSON.stringify(profile)
-            );
+            try {
 
-            updateProfilePreview();
+                const result = await apiRequest(SAVE_URL, {
+                    method: "POST",
+                    body: JSON.stringify(data)
+                });
 
-            alert("Profile details saved successfully!");
+                updateProfilePreview();
+
+                alert(result.message);
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
 
         });
 
     }
 
 
-    adminName.addEventListener("input", updateProfilePreview);
-
-
     /* =========================================
-       PASSWORD FORM
+       CHANGE PASSWORD
     ========================================= */
 
     const passwordForm = document.getElementById("passwordForm");
 
     if (passwordForm) {
 
-        passwordForm.addEventListener("submit", function (event) {
+        passwordForm.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
@@ -209,18 +310,13 @@ document.addEventListener("DOMContentLoaded", function () {
             const confirmPassword =
                 document.getElementById("confirmPassword").value;
 
-            if (!currentPassword || !newPassword || !confirmPassword) {
-                alert("Please fill in all password fields.");
-                return;
-            }
-
             if (newPassword.length < 8) {
-                alert("Your new password must contain at least 8 characters.");
+                alert("Password must contain at least 8 characters.");
                 return;
             }
 
             if (newPassword !== confirmPassword) {
-                alert("New password and confirmation do not match.");
+                alert("New passwords do not match.");
                 return;
             }
 
@@ -229,11 +325,26 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            alert(
-                "Password details validated. Connect this form to your secure authentication backend to change the actual account password."
-            );
+            try {
 
-            passwordForm.reset();
+                const result = await apiRequest(PASSWORD_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        currentPassword,
+                        newPassword,
+                        confirmPassword
+                    })
+                });
+
+                passwordForm.reset();
+
+                alert(result.message);
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
 
         });
 
@@ -241,67 +352,38 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =========================================
-       NOTIFICATION SETTINGS
+       SAVE NOTIFICATIONS
     ========================================= */
-
-    const notificationInputs = document.querySelectorAll(
-        "[data-setting]"
-    );
-
-    const notificationStorageKey = "startupSakhiNotifications";
-
-    function loadNotifications() {
-
-        const saved = localStorage.getItem(notificationStorageKey);
-
-        if (!saved) {
-            return;
-        }
-
-        try {
-
-            const preferences = JSON.parse(saved);
-
-            notificationInputs.forEach(function (input) {
-
-                if (typeof preferences[input.dataset.setting] === "boolean") {
-                    input.checked = preferences[input.dataset.setting];
-                }
-
-            });
-
-        } catch (error) {
-
-            console.error("Unable to load notification settings:", error);
-
-        }
-
-    }
-
-    loadNotifications();
-
 
     const saveNotificationsButton =
         document.getElementById("saveNotifications");
 
     if (saveNotificationsButton) {
 
-        saveNotificationsButton.addEventListener("click", function () {
+        saveNotificationsButton.addEventListener("click", async function () {
 
-            const preferences = {};
+            const notifications = {
+                section: "notifications"
+            };
 
-            notificationInputs.forEach(function (input) {
-
-                preferences[input.dataset.setting] = input.checked;
-
+            document.querySelectorAll("[data-setting]").forEach(input => {
+                notifications[input.dataset.setting] = input.checked;
             });
 
-            localStorage.setItem(
-                notificationStorageKey,
-                JSON.stringify(preferences)
-            );
+            try {
 
-            alert("Notification preferences saved successfully!");
+                const result = await apiRequest(SAVE_URL, {
+                    method: "POST",
+                    body: JSON.stringify(notifications)
+                });
+
+                alert(result.message);
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
 
         });
 
@@ -309,68 +391,43 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =========================================
-       PLATFORM SETTINGS
+       SAVE PLATFORM SETTINGS
     ========================================= */
 
     const platformForm = document.getElementById("platformForm");
 
-    const platformStorageKey = "startupSakhiPlatformSettings";
-
-    const platformName = document.getElementById("platformName");
-    const supportEmail = document.getElementById("supportEmail");
-    const platformDescription =
-        document.getElementById("platformDescription");
-
-
-    // Load saved platform information
-
-    const savedPlatform = localStorage.getItem(platformStorageKey);
-
-    if (savedPlatform) {
-
-        try {
-
-            const platform = JSON.parse(savedPlatform);
-
-            platformName.value = platform.name || "StartupSakhi";
-            supportEmail.value =
-                platform.email || "hello@startupsakhi.com";
-
-            platformDescription.value =
-                platform.description || "A little support for big dreams.";
-
-        } catch (error) {
-
-            console.error("Unable to load platform settings:", error);
-
-        }
-
-    }
-
-
     if (platformForm) {
 
-        platformForm.addEventListener("submit", function (event) {
+        platformForm.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
-            const platform = {
-                name: platformName.value.trim(),
-                email: supportEmail.value.trim(),
-                description: platformDescription.value.trim()
+            const data = {
+                section: "platform",
+                name: document.getElementById("platformName").value.trim(),
+                email: document.getElementById("supportEmail").value.trim(),
+                description: document.getElementById("platformDescription").value.trim()
             };
 
-            if (!platform.name || !platform.email) {
-                alert("Please fill in all required platform details.");
+            if (!data.name || !data.email) {
+                alert("Please enter platform name and support email.");
                 return;
             }
 
-            localStorage.setItem(
-                platformStorageKey,
-                JSON.stringify(platform)
-            );
+            try {
 
-            alert("Platform settings saved successfully!");
+                const result = await apiRequest(SAVE_URL, {
+                    method: "POST",
+                    body: JSON.stringify(data)
+                });
+
+                alert(result.message);
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
 
         });
 
@@ -378,94 +435,54 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =========================================
-       GENERAL PREFERENCES
+       SAVE GENERAL PREFERENCES
     ========================================= */
-
-    const languagePreference =
-        document.getElementById("languagePreference");
-
-    const timezonePreference =
-        document.getElementById("timezonePreference");
-
-    const compactView = document.getElementById("compactView");
-
-    const preferencesStorageKey = "startupSakhiPreferences";
-
-
-    // Load saved preferences
-
-    const savedPreferences = localStorage.getItem(preferencesStorageKey);
-
-    if (savedPreferences) {
-
-        try {
-
-            const preferences = JSON.parse(savedPreferences);
-
-            languagePreference.value =
-                preferences.language || "English";
-
-            timezonePreference.value =
-                preferences.timezone || "Asia/Kolkata";
-
-            compactView.checked =
-                preferences.compactView === true;
-
-        } catch (error) {
-
-            console.error("Unable to load preferences:", error);
-
-        }
-
-    }
-
 
     const savePreferencesButton =
         document.getElementById("savePreferences");
 
     if (savePreferencesButton) {
 
-        savePreferencesButton.addEventListener("click", function () {
+        savePreferencesButton.addEventListener("click", async function () {
 
-            const preferences = {
-
-                language: languagePreference.value,
-
-                timezone: timezonePreference.value,
-
-                compactView: compactView.checked
-
+            const data = {
+                section: "preferences",
+                language: document.getElementById("languagePreference").value,
+                timezone: document.getElementById("timezonePreference").value,
+                compactView: document.getElementById("compactView").checked
             };
 
-            localStorage.setItem(
-                preferencesStorageKey,
-                JSON.stringify(preferences)
-            );
+            try {
 
-            document.body.classList.toggle(
-                "admin-compact-view",
-                compactView.checked
-            );
+                const result = await apiRequest(SAVE_URL, {
+                    method: "POST",
+                    body: JSON.stringify(data)
+                });
 
-            alert("General preferences saved successfully!");
+                document.body.classList.toggle(
+                    "admin-compact-view",
+                    data.compactView
+                );
+
+                alert(result.message);
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
 
         });
 
     }
 
 
-    // Apply saved compact view
+    /* =========================================
+       INITIALIZE
+    ========================================= */
 
-    if (compactView) {
+    loadSettings();
 
-        document.body.classList.toggle(
-            "admin-compact-view",
-            compactView.checked
-        );
-
-    }
-
-
-    console.log("StartupSakhi Admin Settings loaded successfully.");
+    console.log("StartupSakhi Admin Settings initialized.");
 
 });

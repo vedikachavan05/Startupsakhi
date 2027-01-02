@@ -17,7 +17,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Close sidebar after clicking a navigation link
     const sidebarLinks = document.querySelectorAll(".admin-sidebar a");
 
     sidebarLinks.forEach(function (link) {
@@ -42,9 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const usersSubmenu = document.getElementById("usersSubmenu");
 
     if (usersMenuToggle && usersGroup && usersSubmenu) {
-
         usersMenuToggle.addEventListener("click", function () {
-
             usersGroup.classList.toggle("open");
 
             const isOpen = usersGroup.classList.contains("open");
@@ -74,8 +71,169 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
+    // ADMIN DASHBOARD STATISTICS
+    // =====================================
+
+    async function loadDashboardStats() {
+
+        try {
+            const response = await fetch(
+                "/store/admin/dashboard/stats/",
+                {
+                    method: "GET",
+                    credentials: "same-origin"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to load dashboard statistics.");
+            }
+
+            const totalUsers = document.getElementById("totalUsers");
+            const totalSellers = document.getElementById("totalSellers");
+            const totalOrders = document.getElementById("totalOrders");
+            const totalRevenue = document.getElementById("totalRevenue");
+
+            if (totalUsers) {
+                totalUsers.textContent = Number(data.total_users).toLocaleString("en-IN");
+            }
+
+            if (totalSellers) {
+                totalSellers.textContent = Number(data.total_sellers).toLocaleString("en-IN");
+            }
+
+            if (totalOrders) {
+                totalOrders.textContent = Number(data.total_orders).toLocaleString("en-IN");
+            }
+
+            if (totalRevenue) {
+                totalRevenue.textContent = "₹" +
+                    Number(data.total_revenue).toLocaleString("en-IN", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    });
+            }
+
+        } catch (error) {
+            console.error("Dashboard statistics error:", error);
+        }
+    }
+
+    loadDashboardStats();
+
+
+    
+    // =====================================
+    // RECENT ORDERS — BACKEND CONNECTED
+    // =====================================
+
+    async function loadRecentOrders() {
+
+        const tableBody = document.getElementById("recentOrdersTableBody");
+
+        if (!tableBody) return;
+
+        try {
+
+            const response = await fetch("/store/admin/orders/", {
+                method: "GET",
+                credentials: "same-origin"
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to load recent orders.");
+            }
+
+            tableBody.innerHTML = "";
+
+            const recentOrders = (data.orders || []).slice(0, 4);
+
+            if (recentOrders.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align:center; padding:25px;">
+                            No orders found.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            recentOrders.forEach(function (order) {
+
+                const orderId = String(order.order_number || order.id);
+
+                const amount = Number(order.amount || 0).toLocaleString("en-IN", {
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 2
+                });
+
+                const status = String(order.status || "New");
+
+                let statusClass = "pending";
+
+                if (["Accepted", "Processing"].includes(status)) {
+                    statusClass = "processing";
+                } else if (["Shipped", "Ready to Ship"].includes(status)) {
+                    statusClass = "shipped";
+                } else if (status === "Delivered") {
+                    statusClass = "delivered";
+                } else if (status === "Cancelled") {
+                    statusClass = "cancelled";
+                }
+
+                const row = document.createElement("tr");
+
+                const values = [
+                    "#" + orderId,
+                    order.customer_name || "—",
+                    order.seller_name || "—",
+                    order.order_date || "—",
+                    "₹" + amount
+                ];
+
+                values.forEach(function (value) {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+                const statusCell = document.createElement("td");
+                const statusBadge = document.createElement("span");
+
+                statusBadge.className = "admin-status " + statusClass;
+                statusBadge.textContent = status;
+
+                statusCell.appendChild(statusBadge);
+                row.appendChild(statusCell);
+
+                tableBody.appendChild(row);
+
+            });
+
+        } catch (error) {
+
+            console.error("Recent orders error:", error);
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" style="text-align:center; padding:25px;">
+                        Unable to load recent orders.
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    loadRecentOrders();
+
+    // =====================================
     // PERFORMANCE CHART
-    // Demo data - replace with backend data later
+    // Temporary demo data — backend integration next
     // =====================================
 
     const performancePeriod = document.getElementById("performancePeriod");

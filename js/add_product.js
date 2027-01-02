@@ -1,6 +1,7 @@
 
 /* =====================================================
    STARTUPSAKHI — ADD PRODUCT JAVASCRIPT
+   Django + MySQL Integration
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -31,21 +32,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. IMAGE UPLOAD AND PREVIEW
+  // 3. ELEMENTS
 
   const imageInput = document.getElementById("productImages");
   const imagePreview = document.getElementById("imagePreview");
   const uploadArea = document.querySelector(".upload-area");
+  const productForm = document.getElementById("addProductForm");
+
+  const saveDraftBtn = document.getElementById("saveDraftBtn");
 
   let selectedFiles = [];
 
+  // 4. IMAGE PREVIEW
+
   function renderImagePreviews() {
+
+    if (!imagePreview) return;
+
     imagePreview.innerHTML = "";
 
     selectedFiles.forEach((file, index) => {
+
       const reader = new FileReader();
 
       reader.onload = function (event) {
+
         const previewItem = document.createElement("div");
         previewItem.className = "preview-item";
 
@@ -75,6 +86,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updateInputFiles() {
+
+    if (!imageInput) return;
+
     const dataTransfer = new DataTransfer();
 
     selectedFiles.forEach(file => {
@@ -85,9 +99,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function addImages(files) {
+
     const incomingFiles = Array.from(files);
 
     for (const file of incomingFiles) {
+
       if (!file.type.startsWith("image/")) {
         alert("Please select image files only.");
         continue;
@@ -115,203 +131,193 @@ document.addEventListener("DOMContentLoaded", () => {
     renderImagePreviews();
   }
 
-  imageInput.addEventListener("change", () => {
-    addImages(imageInput.files);
-  });
-
-  // Drag and drop
-
-  uploadArea.addEventListener("dragover", event => {
-    event.preventDefault();
-    uploadArea.classList.add("dragging");
-  });
-
-  uploadArea.addEventListener("dragleave", () => {
-    uploadArea.classList.remove("dragging");
-  });
-
-  uploadArea.addEventListener("drop", event => {
-    event.preventDefault();
-    uploadArea.classList.remove("dragging");
-    addImages(event.dataTransfer.files);
-  });
-
-  // 4. CONVERT IMAGES INTO COMPRESSED DATA
-
-  function convertImageToData(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-
-      reader.onload = event => {
-        const img = new Image();
-
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-
-          const maxSize = 1000;
-          let width = img.width;
-          let height = img.height;
-
-          if (width > height && width > maxSize) {
-            height = Math.round(height * maxSize / width);
-            width = maxSize;
-          } else if (height > maxSize) {
-            width = Math.round(width * maxSize / height);
-            height = maxSize;
-          }
-
-          canvas.width = width;
-          canvas.height = height;
-
-          const context = canvas.getContext("2d");
-
-          // White background for transparent images
-          context.fillStyle = "#ffffff";
-          context.fillRect(0, 0, width, height);
-
-          context.drawImage(img, 0, 0, width, height);
-
-          const imageData = canvas.toDataURL("image/jpeg", 0.70);
-
-          resolve({
-            name: file.name,
-            data: imageData
-          });
-        };
-
-        img.onerror = reject;
-        img.src = event.target.result;
-      };
-
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
+  if (imageInput) {
+    imageInput.addEventListener("change", () => {
+      addImages(imageInput.files);
     });
   }
 
-  // 5. COLLECT PRODUCT INFORMATION
+  // 5. DRAG AND DROP
 
-  const productForm = document.getElementById("addProductForm");
+  if (uploadArea) {
 
-  function getProductData(status, imageData) {
-    return {
-      id: Date.now(),
+    uploadArea.addEventListener("dragover", event => {
+      event.preventDefault();
+      uploadArea.classList.add("dragging");
+    });
 
-      productName:
-        document.getElementById("productName").value.trim(),
+    uploadArea.addEventListener("dragleave", () => {
+      uploadArea.classList.remove("dragging");
+    });
 
-      description:
-        document.getElementById("productDescription").value.trim(),
-
-      category:
-        document.getElementById("productCategory").value,
-
-      subcategory:
-        document.getElementById("productSubcategory").value.trim(),
-
-      sellingPrice:
-        Number(document.getElementById("sellingPrice").value) || 0,
-
-      originalPrice:
-        Number(document.getElementById("originalPrice").value) || 0,
-
-      stockQuantity:
-        Number(document.getElementById("stockQuantity").value) || 0,
-
-      sku:
-        document.getElementById("productSku").value.trim(),
-
-      material:
-        document.getElementById("productMaterial").value.trim(),
-
-      weight:
-        document.getElementById("productWeight").value.trim(),
-
-      dimensions:
-        document.getElementById("productDimensions").value.trim(),
-
-      tags:
-        document.getElementById("productTags").value
-          .split(",")
-          .map(tag => tag.trim())
-          .filter(Boolean),
-
-      // Keep filenames and save actual image data
-      imageNames: selectedFiles.map(file => file.name),
-      imageData: imageData,
-
-      status: status,
-      createdAt: new Date().toISOString()
-    };
+    uploadArea.addEventListener("drop", event => {
+      event.preventDefault();
+      uploadArea.classList.remove("dragging");
+      addImages(event.dataTransfer.files);
+    });
   }
 
-  // 6. SAVE PRODUCT
+  // 6. CSRF TOKEN
+
+  function getCSRFToken() {
+
+    const cookie = document.cookie
+      .split("; ")
+      .find(row => row.startsWith("csrftoken="));
+
+    return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
+  }
+
+  // 7. SAVE PRODUCT TO DJANGO
 
   async function saveProduct(status) {
+
     try {
-      // Convert all selected images before saving
-      const imageData = await Promise.all(
-        selectedFiles.map(file => convertImageToData(file))
+
+      const formData = new FormData();
+
+      formData.append(
+        "productName",
+        document.getElementById("productName").value.trim()
       );
 
-      const product = getProductData(status, imageData);
-
-      let savedProducts = [];
-
-      savedProducts = JSON.parse(
-        localStorage.getItem("startupSakhiProducts") || "[]"
+      formData.append(
+        "description",
+        document.getElementById("productDescription").value.trim()
       );
 
-      if (!Array.isArray(savedProducts)) {
-        savedProducts = [];
+      formData.append(
+        "category",
+        document.getElementById("productCategory").value
+      );
+
+      formData.append(
+        "subcategory",
+        document.getElementById("productSubcategory").value.trim()
+      );
+
+      formData.append(
+        "sellingPrice",
+        document.getElementById("sellingPrice").value
+      );
+
+      formData.append(
+        "originalPrice",
+        document.getElementById("originalPrice").value
+      );
+
+      formData.append(
+        "stockQuantity",
+        document.getElementById("stockQuantity").value
+      );
+
+      formData.append(
+        "sku",
+        document.getElementById("productSku").value.trim()
+      );
+
+      formData.append(
+        "material",
+        document.getElementById("productMaterial").value.trim()
+      );
+
+      formData.append(
+        "weight",
+        document.getElementById("productWeight").value.trim()
+      );
+
+      formData.append(
+        "dimensions",
+        document.getElementById("productDimensions").value.trim()
+      );
+
+      formData.append(
+        "tags",
+        document.getElementById("productTags").value
+      );
+
+      formData.append("status", status);
+
+      // Add actual image files
+      selectedFiles.forEach(file => {
+        formData.append("productImages", file);
+      });
+
+      await fetch("/store/seller/products/csrf/", {
+     credentials: "same-origin"
+      });
+      const csrfToken = getCSRFToken();
+
+      if (!csrfToken) {
+        alert("Security token missing. Please refresh the page and try again.");
+        return;
       }
 
-      savedProducts.push(product);
+      const response = await fetch("/store/seller/products/add/", {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": csrfToken
+        },
+        credentials: "same-origin",
+        body: formData
+      });
 
-      localStorage.setItem(
-        "startupSakhiProducts",
-        JSON.stringify(savedProducts)
-      );
+      const result = await response.json();
 
-      alert(
-        status === "draft"
-          ? "Product saved as draft!"
-          : "Product published successfully!"
-      );
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Unable to save product.");
+      }
 
-      if (status === "published") {
+      alert(result.message);
+
+      // Reset after successful publishing
+      if (status === "pending") {
+
         productForm.reset();
+
         selectedFiles = [];
-        imagePreview.innerHTML = "";
+
+        if (imagePreview) {
+          imagePreview.innerHTML = "";
+        }
+
         updateInputFiles();
       }
 
     } catch (error) {
+
       console.error("Product save error:", error);
 
-      alert(
-        "Unable to save product images. Storage may be full. Please try fewer or smaller images."
-      );
+      alert(error.message || "Something went wrong. Please try again.");
     }
   }
 
-  // 7. SAVE AS DRAFT
+  // 8. SAVE AS DRAFT
 
-  const saveDraftBtn = document.getElementById("saveDraftBtn");
+  if (saveDraftBtn) {
 
-  saveDraftBtn.addEventListener("click", () => {
-    saveProduct("draft");
-  });
+    saveDraftBtn.addEventListener("click", event => {
 
-  // 8. PUBLISH PRODUCT
+      event.preventDefault();
 
-  productForm.addEventListener("submit", event => {
-    event.preventDefault();
+      saveProduct("draft");
+    });
+  }
 
-    if (!productForm.reportValidity()) {
-      return;
-    }
+  // 9. PUBLISH PRODUCT
 
-    saveProduct("published");
-  });
+  if (productForm) {
+
+    productForm.addEventListener("submit", event => {
+
+      event.preventDefault();
+
+      if (!productForm.reportValidity()) {
+        return;
+      }
+
+      saveProduct("pending");
+    });
+  }
 
 });

@@ -23,6 +23,215 @@ body {
     overflow-x: hidden;
 }
 
+/*header section */
+
+/* =========================================
+   CUSTOMER NAVBAR
+========================================= */
+
+.site-header {
+    width: 100%;
+    min-height: 76px;
+    background: #eee0e5;
+    position: relative;
+    z-index: 100;
+}
+
+.site-header-inner {
+    width: 100%;
+    min-height: 76px;
+    padding: 0 6.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+/* Logo and Brand */
+
+.site-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    color: #49283a;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.site-logo img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Navigation */
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.site-nav a {
+    color: #49283a;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.25s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color: #c76891;
+}
+
+/* Right Side Actions */
+
+.site-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cart-link,
+.user-link {
+    color: #49283a;
+    font-size: 19px;
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+.cart-link:hover,
+.user-link:hover {
+    color: #c76891;
+}
+
+/* Cart Count */
+
+.cart-count {
+    position: absolute;
+    top: -10px;
+    right: -11px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #c76891;
+    color: #fff;
+    border-radius: 50%;
+    font-family: "Poppins", sans-serif;
+    font-size: 10px;
+}
+
+/* Login Button */
+
+.site-login-btn {
+    background: #c76891;
+    color: #fff;
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 15px;
+    transition: 0.25s ease;
+}
+
+.site-login-btn:hover {
+    background: #a94f77;
+    transform: translateY(-2px);
+}
+
+/* Mobile Menu Button */
+
+.site-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #49283a;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* Responsive Navbar */
+
+@media (max-width: 950px) {
+    .site-header-inner {
+        padding: 0 4%;
+        gap: 15px;
+    }
+
+    .site-nav {
+        gap: 20px;
+    }
+
+    .site-actions {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 700px) {
+    .site-header-inner {
+        min-height: 70px;
+        flex-wrap: wrap;
+        padding: 0 5%;
+    }
+
+    .site-logo {
+        font-size: 19px;
+    }
+
+    .site-logo img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .site-menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .site-nav {
+        display: none;
+        order: 4;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 20px 0;
+        border-top: 1px solid rgba(73, 40, 58, 0.1);
+    }
+
+    .site-nav.active {
+        display: flex;
+    }
+
+    .site-actions {
+        gap: 13px;
+    }
+
+    .site-login-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 400px) {
+    .site-header-inner {
+        gap: 10px;
+    }
+
+    .site-logo {
+        font-size: 17px;
+    }
+
+    .site-actions {
+        gap: 10px;
+    }
+}
 /* =====================================================
    HERO SECTION
 ===================================================== */
@@ -74,7 +283,7 @@ body {
 
 .hero-copy h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(42px, 5vw, 62px);
+    font-size: clamp(36px, 5vw, 46px);
     font-weight: 700;
     line-height: 1.17;
 
@@ -487,64 +696,114 @@ body {
 /* =====================================================
    FOOTER
 ===================================================== */
+/* =========================================
+   CUSTOMER FOOTER
+========================================= */
 
 .site-footer {
-    background: var(--home-plum);
-    color: white;
-
-    padding: 55px 0 22px;
-    margin-top: 30px;
+    background: #49283a;
+    color: #ffffff;
+    padding: 55px 7% 25px;
 }
 
-.footer-grid {
+.site-footer .container {
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.site-footer .footer-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 40px;
-
-    padding-bottom: 35px;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 45px;
 }
 
-.footer-brand h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 25px;
-    margin-bottom: 15px;
+/* Footer Brand */
+
+.site-footer .footer-brand h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 30px;
+    margin-bottom: 12px;
+    color: #ffffff;
 }
 
-.footer-brand p {
-    color: #e9dce4;
-    font-size: 12px;
-    line-height: 1.9;
+.site-footer .footer-brand p {
     max-width: 260px;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #e6d4de;
 }
 
-.footer-col {
+/* Footer Columns */
+
+.site-footer .footer-col {
     display: flex;
     flex-direction: column;
     gap: 13px;
 }
 
-.footer-col h4 {
+.site-footer .footer-col h4 {
+    font-family: "Poppins", sans-serif;
     font-size: 13px;
-    margin-bottom: 5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+    margin-bottom: 10px;
 }
 
-.footer-col a {
-    color: #e9dce4;
+.site-footer .footer-col a {
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    color: #e6d4de;
+    transition: color 0.25s ease;
+}
+
+.site-footer .footer-col a:hover {
+    color: #f9b5d3;
+}
+
+/* Copyright */
+
+.site-footer .footer-note {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 22px;
+    margin: 0;
+    font-family: "Poppins", sans-serif;
     font-size: 12px;
-    transition: color 0.3s ease;
+    color: #e6d4de;
 }
 
-.footer-col a:hover {
-    color: #f5b7d0;
+/* Responsive Footer */
+
+@media (max-width: 800px) {
+    .site-footer .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
 }
 
-.footer-note {
-    border-top: 1px solid rgba(255,255,255,0.15);
-    padding-top: 20px;
+@media (max-width: 500px) {
+    .site-footer {
+        padding: 45px 6% 22px;
+    }
 
-    text-align: center;
-    color: #e9dce4;
-    font-size: 11px;
+    .site-footer .footer-grid {
+        gap: 35px 20px;
+    }
+
+    .site-footer .footer-brand h3 {
+        font-size: 24px;
+    }
+
+    .site-footer .footer-brand p,
+    .site-footer .footer-col a {
+        font-size: 12px;
+    }
+
+    .site-footer .footer-col h4 {
+        font-size: 11px;
+    }
 }
 
 /* =====================================================
@@ -661,5 +920,720 @@ body {
     .footer-grid {
         grid-template-columns: 1fr 1fr;
         gap: 25px;
+    }
+}
+
+/* ==========================================
+   CUSTOMER HERO — STARTUPSAKHI BRANDING
+========================================== */
+
+.customer-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 85px 0 95px;
+    background: linear-gradient(
+        120deg,
+        #fffafb 0%,
+        #fceaf0 55%,
+        #f9dfeb 100%
+    );
+}
+
+.customer-hero-inner {
+    width: min(1200px, 90%);
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+/* HERO TEXT */
+
+.customer-hero-content {
+    max-width: 570px;
+}
+
+.customer-hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #a94f77;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.customer-hero-tag i {
+    color: #c76891;
+}
+
+.customer-hero-content h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(43px, 5vw, 64px);
+    line-height: 1.16;
+    color: #49283a;
+    margin-bottom: 22px;
+}
+
+.customer-hero-content h1 span {
+    color: #c76891;
+    font-style: italic;
+}
+
+.customer-hero-description {
+    max-width: 510px;
+    color: #8b7b83;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+/* BUTTONS */
+
+.customer-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.customer-primary-btn,
+.customer-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.customer-primary-btn {
+    background: #c76891;
+    border: 1px solid #c76891;
+    color: #fff;
+}
+
+.customer-primary-btn:hover {
+    background: #49283a;
+    border-color: #49283a;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.customer-secondary-btn {
+    background: #fff;
+    border: 1px solid #e8cbd8;
+    color: #49283a;
+}
+
+.customer-secondary-btn:hover {
+    border-color: #c76891;
+    color: #c76891;
+    transform: translateY(-3px);
+}
+
+/* HERO POINTS */
+
+.customer-hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.customer-hero-points span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #49283a;
+    font-size: 11px;
+}
+
+.customer-hero-points i {
+    color: #c76891;
+}
+
+/* ==========================================
+   ARTISAN COLLAGE
+========================================== */
+
+.customer-hero-visual {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    height: 520px;
+    margin: auto;
+}
+
+.customer-collage {
+    position: absolute;
+    inset: 0;
+}
+
+/* IMAGE FRAMES */
+
+.customer-photo {
+    position: absolute;
+    overflow: hidden;
+    background: #f9dfeb;
+    border: 7px solid #fffafb;
+    box-shadow: 0 12px 35px rgba(73, 40, 58, 0.13);
+}
+
+.customer-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* MAIN ENTREPRENEUR PHOTO */
+
+.customer-photo-main {
+    top: 20px;
+    left: 65px;
+    width: 270px;
+    height: 365px;
+    border-radius: 48% 48% 18px 18px;
+    z-index: 4;
+}
+
+.customer-photo-main img {
+    object-position: center;
+}
+
+.customer-photo-caption {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    padding: 11px 8px;
+    background: rgba(255, 250, 251, 0.96);
+    border-radius: 8px;
+    color: #49283a;
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    z-index: 5;
+}
+/* POTTERY */
+
+.customer-photo-pottery {
+    top: 45px;
+    right: 5px;
+    width: 185px;
+    height: 175px;
+    border-radius: 48% 48% 15px 15px;
+    transform: rotate(5deg);
+    z-index: 3;
+}
+
+/* JEWELLERY */
+.customer-photo-jewellery {
+    right: -5px;
+    bottom: 45px;
+    width: 205px;
+    height: 195px;
+    border-radius: 18px 18px 48% 48%;
+    transform: rotate(-2deg);
+    z-index: 3;
+}
+
+.customer-photo-jewellery img {
+    object-position: center 65%;
+}
+
+/* BAKING */
+
+.customer-photo-baking {
+    left: -15px;
+    bottom: -15px;
+    width: 165px;
+    height: 145px;
+    border-radius: 50% 18px 18px 18px;
+    transform: rotate(-4deg);
+    z-index: 2;
+}
+
+/* FLOWER DECORATIONS */
+
+.customer-flower {
+    position: absolute;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.customer-flower-one {
+    width: 105px;
+    top: -28px;
+    left: 5px;
+    transform: rotate(-20deg);
+}
+
+.customer-flower-two {
+    width: 90px;
+    right: -12px;
+    bottom: 0;
+    transform: rotate(18deg);
+}
+
+/* FLOATING NOTE */
+.customer-collage-note {
+    position: absolute;
+    left: 105px;
+    right: auto;
+    bottom: 5px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 16px;
+    background: #fff;
+    border-radius: 13px;
+    box-shadow: 0 10px 30px rgba(73, 40, 58, 0.13);
+
+    z-index: 7;
+    white-space: nowrap;
+}
+
+.customer-note-heart {
+    width: 38px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f3;
+    border-radius: 50%;
+    color: #c76891;
+}
+
+.customer-collage-note strong,
+.customer-collage-note small {
+    display: block;
+    font-family: "Poppins", sans-serif;
+}
+
+.customer-collage-note strong {
+    color: #49283a;
+    font-size: 11px;
+}
+
+.customer-collage-note small {
+    color: #927d88;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 950px) {
+    .customer-hero-inner {
+        gap: 25px;
+    }
+
+    .customer-hero-visual {
+        transform: scale(0.9);
+        transform-origin: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .customer-hero {
+        padding: 60px 0 75px;
+    }
+
+    .customer-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .customer-hero-content {
+        text-align: center;
+        margin: auto;
+    }
+
+    .customer-hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .customer-hero-buttons,
+    .customer-hero-points {
+        justify-content: center;
+    }
+
+    .customer-hero-visual {
+        width: 100%;
+        max-width: 520px;
+        transform: scale(0.9);
+        margin-top: -10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .customer-hero-content h1 {
+        font-size: 39px;
+    }
+
+    .customer-hero-description {
+        font-size: 12px;
+    }
+
+    .customer-hero-buttons {
+        flex-direction: column;
+    }
+
+    .customer-primary-btn,
+    .customer-secondary-btn {
+        width: 100%;
+    }
+
+    .customer-hero-visual {
+        height: 410px;
+        transform: scale(0.76);
+        transform-origin: top center;
+        margin-bottom: -85px;
+    }
+
+    .customer-photo-main {
+        left: 55px;
+        width: 230px;
+        height: 320px;
+    }
+
+    .customer-photo-pottery {
+        width: 155px;
+        height: 145px;
+    }
+
+    .customer-photo-jewellery {
+        width: 155px;
+        height: 145px;
+    }
+
+    .customer-photo-baking {
+        width: 145px;
+        height: 130px;
+    }
+}
+.customer-photo-jewellery .customer-photo-caption {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 6px 5px;
+    font-size: 8px;
+    line-height: 1.4;
+    border-radius: 7px;
+}
+.customer-collage-note {
+    padding: 8px 10px;
+    gap: 8px;
+    border-radius: 11px;
+}
+
+.customer-note-heart {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+}
+
+.customer-collage-note strong {
+    font-size: 11px;
+}
+
+.customer-collage-note p {
+    font-size: 10px;
+    margin: 2px 0 0;
+}
+
+/* =====================================
+   CATEGORY CARD IMPROVEMENTS
+===================================== */
+
+.category-card {
+    background: #ffffff;
+    border: 1px solid #f2e5eb;
+    border-radius: 22px;
+    padding: 38px 25px;
+    box-shadow: 0 5px 20px rgba(73, 40, 58, 0.035);
+    transition: all 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+    border-color: #e6b2c8;
+    box-shadow: 0 12px 28px rgba(73, 40, 58, 0.09);
+}
+
+.category-card:hover .category-icon {
+    background: #c76891;
+    color: #ffffff;
+    transform: scale(1.06);
+}
+
+.category-icon {
+    transition: all 0.3s ease;
+}
+
+/* =====================================
+   CTA SECTION SPACING
+===================================== */
+
+.cta-band {
+    margin-bottom: 0;
+    padding: 55px 35px;
+    border-radius: 0 0 28px 28px;
+}
+
+/* Reduce excessive space before footer */
+.site-footer {
+    margin-top: 0;
+}
+
+/* Keep CTA content balanced */
+.cta-band h2 {
+    margin-bottom: 15px;
+}
+
+.cta-band p {
+    margin-bottom: 25px;
+}
+/* =====================================
+   FLORAL SIDE DECORATIONS
+===================================== */
+
+.category-section {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Left floral decoration */
+.category-section::before {
+    content: "";
+    position: absolute;
+    top: 100px;
+    left: -35px;
+
+    width: 145px;
+    height: 180px;
+
+    background-image: url("../../assets/seller_landing/decorator_items/flower1.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Right floral decoration */
+.category-section::after {
+    content: "";
+    position: absolute;
+    right: -35px;
+    bottom: 30px;
+
+    width: 145px;
+    height: 180px;
+
+    background-image: url("../../assets/seller_landing/decorator_items/flower3.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: -1;
+}
+@media (max-width: 768px) {
+    .category-section::before,
+    .category-section::after {
+        width: 75px;
+        height: 100px;
+        opacity: 0.35;
+    }
+
+    .category-section::before {
+        left: -20px;
+    }
+
+    .category-section::after {
+        right: -20px;
+    }
+}
+/* =====================================
+   STARTUPSAKHI - COLOURED CATEGORY GRID
+===================================== */
+
+.category-card {
+    background: #fff0f3;
+    border: 1px solid #f5dce6;
+    border-radius: 22px;
+    box-shadow: 0 5px 18px rgba(73, 40, 58, 0.04);
+    transition: all 0.3s ease;
+}
+
+
+.category-card:nth-child(3),
+.category-card:nth-child(6) {
+    background: #fff7f5;
+}
+
+/* Hover effect */
+.category-card:hover {
+    background: #f9dfeb;
+    border-color: #e8b4ca;
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(73, 40, 58, 0.09);
+}
+
+/* Category icon */
+.category-icon {
+    background: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+}
+/* =====================================
+   WHY STARTUPSAKHI - FLORAL DESIGN
+===================================== */
+
+.why-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #fff5f8;
+    padding: 100px 0;
+}
+
+/* Floral decorations */
+
+.why-decorator {
+    position: absolute;
+    width: 145px;
+    height: 180px;
+    object-fit: contain;
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.why-decorator-left {
+    top: 100px;
+    left: 10px;
+    transform: rotate(-18deg);
+}
+
+.why-decorator-right {
+    bottom: 35px;
+    right: 10px;
+    transform: rotate(20deg);
+}
+
+/* Feature cards */
+
+.feature-grid {
+    position: relative;
+    z-index: 1;
+}
+
+.feature-grid > * {
+    background: #fffafa;
+    border: 1px solid #f2dce5;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(73, 40, 58, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-grid > *:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(73, 40, 58, 0.09);
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .why-decorator {
+        width: 75px;
+        height: 100px;
+        opacity: 0.35;
+    }
+
+    .why-decorator-left {
+        left: -15px;
+    }
+
+    .why-decorator-right {
+        right: -15px;
+    }
+}
+/* Refine floral positions */
+
+.why-decorator-left {
+    top: 85px;
+    left: -5px;
+    width: 125px;
+    transform: rotate(-15deg);
+}
+
+.why-decorator-right {
+    bottom: 15px;
+    right: -15px;
+    width: 125px;
+    transform: rotate(20deg);
+}
+
+/* =====================================
+   FEATURE CARD IMAGES
+===================================== */
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 28px 22px;
+}
+
+/* Small artisan photographs */
+
+.feature-image {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 14px rgba(73, 40, 58, 0.12);
+    margin-bottom: 15px;
+}
+
+/* Existing icons */
+
+.feature-card i {
+    color: #c76891;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .feature-image {
+        width: 76px;
+        height: 76px;
     }
 }

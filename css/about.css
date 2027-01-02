@@ -1,0 +1,425 @@
+
+/* =====================================================
+   STARTUPSAKHI - ABOUT US PAGE
+   Existing header and footer styles remain unchanged.
+   ===================================================== */
+
+/* ABOUT HERO */
+
+.about-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 105px 25px 110px;
+    text-align: center;
+    background: #fffafb;
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: auto;
+}
+
+.about-hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(40px, 5vw, 62px);
+    line-height: 1.2;
+    color: #49283a;
+    margin: 18px 0;
+}
+
+.about-hero-content > p:not(.eyebrow) {
+    max-width: 620px;
+    margin: 0 auto 28px;
+    color: #685461;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.about-hero .primary-button {
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* HERO FLOWERS */
+
+.about-flower-left {
+    position: absolute;
+    left: 3%;
+    top: 12%;
+    width: 125px;
+    transform: rotate(-15deg);
+}
+
+.about-flower-right {
+    position: absolute;
+    right: 4%;
+    bottom: 5%;
+    width: 145px;
+    transform: rotate(15deg);
+}
+
+.about-flower-left img,
+.about-flower-right img {
+    width: 100%;
+    height: auto;
+}
+
+
+/* OUR STORY */
+
+.about-story {
+    position: relative;
+    overflow: hidden;
+    padding: 85px 8%;
+    background: #f9dfeb;
+}
+
+.about-story-inner {
+    max-width: 1120px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 75px;
+}
+
+.about-story-image {
+    height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.about-story-content {
+    position: relative;
+    z-index: 2;
+}
+
+.about-story-content h2 {
+    font-family: "Playfair Display", serif;
+    color: #49283a;
+    font-size: clamp(30px, 3.5vw, 42px);
+    line-height: 1.3;
+    margin: 14px 0 22px;
+}
+
+.about-story-content p:not(.eyebrow) {
+    color: #604b57;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.about-story-flower {
+    position: absolute;
+    right: 2%;
+    bottom: 2%;
+    width: 100px;
+    opacity: 0.8;
+}
+
+.about-story-flower img {
+    width: 100%;
+}
+
+
+/* MISSION AND VISION */
+
+.about-purpose {
+    position: relative;
+    overflow: hidden;
+    padding: 85px 8%;
+    background: #fffafb;
+}
+
+.about-purpose-grid {
+    max-width: 950px;
+    margin: 45px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.about-purpose-card {
+    text-align: center;
+    padding: 40px 32px;
+    background: #ffffff;
+    border: 1px solid #f1dce6;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(73, 40, 58, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-purpose-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(73, 40, 58, 0.10);
+}
+
+.about-purpose-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f9dfeb;
+    border-radius: 50%;
+}
+
+.about-purpose-icon img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.about-purpose-card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    color: #49283a;
+    margin-bottom: 14px;
+}
+
+.about-purpose-card p {
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #74616c;
+}
+
+.about-purpose-flower {
+    position: absolute;
+    right: 2%;
+    top: 5%;
+    width: 90px;
+}
+
+.about-purpose-flower img {
+    width: 100%;
+}
+
+
+/* WHY STARTUPSAKHI */
+
+.about-why {
+    padding: 85px 8%;
+    background: #fdf3f7;
+}
+
+.about-why-grid {
+    max-width: 1100px;
+    margin: 45px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.about-why-card {
+    padding: 35px 25px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #f2dce6;
+    transition: transform 0.3s ease;
+}
+
+.about-why-card:hover {
+    transform: translateY(-5px);
+}
+
+.about-why-card img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin-bottom: 18px;
+}
+
+.about-why-card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 21px;
+    color: #49283a;
+    margin-bottom: 12px;
+}
+
+.about-why-card p {
+    font-family: "Poppins", sans-serif;
+    color: #74616c;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* CLOSING SECTION */
+
+.about-closing {
+    position: relative;
+    overflow: hidden;
+    min-height: 390px;
+    padding: 65px 9%;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 40px;
+    background: #f9dfeb;
+}
+
+.about-closing-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+}
+
+.about-closing-content h2 {
+    font-family: "Playfair Display", serif;
+    color: #49283a;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.3;
+    margin: 15px 0;
+}
+
+.about-closing-content > p:not(.eyebrow) {
+    font-family: "Poppins", sans-serif;
+    color: #685461;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.about-closing-image {
+    height: 300px;
+    overflow: hidden;
+    border-radius: 48% 48% 15px 15px;
+}
+
+.about-closing-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-closing-flower {
+    position: absolute;
+    bottom: 4%;
+    left: 2%;
+    width: 85px;
+}
+
+.about-closing-flower img {
+    width: 100%;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .about-story-inner {
+        gap: 35px;
+    }
+
+    .about-story-image {
+        height: 350px;
+    }
+
+    .about-closing {
+        padding: 55px 6%;
+    }
+
+    .about-why-grid {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .about-hero {
+        padding: 80px 22px;
+    }
+
+    .about-flower-left {
+        width: 75px;
+        left: 0;
+        top: 5%;
+    }
+
+    .about-flower-right {
+        width: 85px;
+        right: 0;
+        bottom: 2%;
+    }
+
+    .about-story {
+        padding: 60px 7%;
+    }
+
+    .about-story-inner {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .about-story-image {
+        height: 280px;
+    }
+
+    .about-story-content {
+        text-align: center;
+    }
+
+    .about-purpose {
+        padding: 65px 6%;
+    }
+
+    .about-purpose-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .about-why {
+        padding: 65px 6%;
+    }
+
+    .about-why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-closing {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 55px 7%;
+    }
+
+    .about-closing-image {
+        width: 75%;
+        max-width: 350px;
+        height: 260px;
+        margin: auto;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .about-hero h1 {
+        font-size: 36px;
+    }
+
+    .about-story-content h2 {
+        font-size: 30px;
+    }
+
+    .about-purpose-card {
+        padding: 30px 20px;
+    }
+
+    .about-closing-image {
+        width: 90%;
+    }
+}

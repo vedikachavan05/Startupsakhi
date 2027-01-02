@@ -1,6 +1,7 @@
 
 /* =========================================
-   STARTUPSAKHI — ANALYTICS JAVASCRIPT
+   STARTUPSAKHI — SELLER ANALYTICS
+   Django Backend Connected
 ========================================= */
 
 
@@ -17,99 +18,23 @@ if (menuToggle && dashboardSidebar) {
 
 
 /* 2. PRODUCTS SUBMENU */
-/* PRODUCTS SUBMENU */
 
-const productsMenuToggle =
-  document.getElementById("productsMenuToggle");
+const productsMenuToggle = document.getElementById("productsMenuToggle");
 
 if (productsMenuToggle) {
-
   productsMenuToggle.addEventListener("click", () => {
-
     const navGroup = productsMenuToggle.closest(".nav-group");
+
+    if (!navGroup) return;
 
     const isOpen = navGroup.classList.toggle("open");
 
-    productsMenuToggle.setAttribute(
-      "aria-expanded",
-      isOpen
-    );
-
+    productsMenuToggle.setAttribute("aria-expanded", isOpen);
   });
-
 }
 
 
-/* 3. SAMPLE ANALYTICS DATA
-
-   These are demonstration figures.
-   Later we will connect real database data.
-*/
-
-const analyticsData = {
-  7: {
-    sales: 12500,
-    orders: 34,
-    products: 27,
-    average: 368,
-    salesGrowth: 8.5,
-    ordersGrowth: 5.2,
-    productsGrowth: 7.1,
-    averageGrowth: 3.4,
-    completed: 23,
-    pending: 8,
-    cancelled: 3,
-    factor: 0.75
-  },
-
-  30: {
-    sales: 45800,
-    orders: 128,
-    products: 96,
-    average: 358,
-    salesGrowth: 12.5,
-    ordersGrowth: 8.2,
-    productsGrowth: 6.4,
-    averageGrowth: 4.1,
-    completed: 86,
-    pending: 28,
-    cancelled: 14,
-    factor: 1
-  },
-
-  90: {
-    sales: 128500,
-    orders: 356,
-    products: 278,
-    average: 361,
-    salesGrowth: 16.8,
-    ordersGrowth: 11.3,
-    productsGrowth: 9.5,
-    averageGrowth: 5.7,
-    completed: 260,
-    pending: 62,
-    cancelled: 34,
-    factor: 1.35
-  },
-
-  365: {
-    sales: 486000,
-    orders: 1320,
-    products: 1045,
-    average: 368,
-    salesGrowth: 22.4,
-    ordersGrowth: 18.6,
-    productsGrowth: 14.2,
-    averageGrowth: 7.8,
-    completed: 1050,
-    pending: 170,
-    cancelled: 100,
-    factor: 1.8
-  }
-};
-
-
-/* 4. GET HTML ELEMENTS */
+/* 3. HTML ELEMENTS */
 
 const periodSelect = document.getElementById("analyticsPeriod");
 const chartTypeSelect = document.getElementById("salesChartType");
@@ -124,23 +49,27 @@ const pendingOrdersElement = document.getElementById("pendingOrders");
 const cancelledOrdersElement = document.getElementById("cancelledOrders");
 
 
-/* 5. FORMAT NUMBERS */
+/* 4. FORMAT FUNCTIONS */
 
 function formatCurrency(value) {
-  return "₹" + Number(value).toLocaleString("en-IN");
+  return "₹" + Number(value || 0).toLocaleString("en-IN", {
+    maximumFractionDigits: 2
+  });
 }
 
 function formatNumber(value) {
-  return Number(value).toLocaleString("en-IN");
+  return Number(value || 0).toLocaleString("en-IN");
 }
 
 
-/* 6. UPDATE GROWTH TEXT */
+/* 5. GROWTH TEXT */
 
 function updateGrowth(elementId, value) {
   const element = document.getElementById(elementId);
 
   if (!element) return;
+
+  value = Number(value || 0);
 
   const isPositive = value >= 0;
 
@@ -154,52 +83,38 @@ function updateGrowth(elementId, value) {
 }
 
 
-/* 7. UPDATE OVERVIEW CARDS */
+/* 6. UPDATE OVERVIEW CARDS */
 
-function updateAnalyticsCards(period) {
-  const data = analyticsData[period];
+function updateAnalyticsCards(data) {
 
-  if (!data) return;
+  const overview = data.overview;
 
-  totalSalesElement.textContent = formatCurrency(data.sales);
-  totalOrdersElement.textContent = formatNumber(data.orders);
-  productsSoldElement.textContent = formatNumber(data.products);
-  averageOrderElement.textContent = formatCurrency(data.average);
+  if (!overview) return;
 
-  updateGrowth("salesGrowth", data.salesGrowth);
-  updateGrowth("ordersGrowth", data.ordersGrowth);
-  updateGrowth("productsGrowth", data.productsGrowth);
-  updateGrowth("averageGrowth", data.averageGrowth);
+  if (totalSalesElement) {
+    totalSalesElement.textContent = formatCurrency(overview.sales);
+  }
 
-  completedOrdersElement.textContent = formatNumber(data.completed);
-  pendingOrdersElement.textContent = formatNumber(data.pending);
-  cancelledOrdersElement.textContent = formatNumber(data.cancelled);
+  if (totalOrdersElement) {
+    totalOrdersElement.textContent = formatNumber(overview.orders);
+  }
+
+  if (productsSoldElement) {
+    productsSoldElement.textContent = formatNumber(overview.products_sold);
+  }
+
+  if (averageOrderElement) {
+    averageOrderElement.textContent = formatCurrency(overview.average_order);
+  }
+
+  updateGrowth("salesGrowth", overview.sales_growth);
+  updateGrowth("ordersGrowth", overview.orders_growth);
+  updateGrowth("productsGrowth", overview.products_growth);
+  updateGrowth("averageGrowth", overview.average_growth);
 }
 
 
-/* 8. SALES CHART DATA */
-
-const salesChartData = {
-
-  daily: {
-    labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-    values: [1200, 1800, 1500, 2400, 2100, 3200, 2800]
-  },
-
-  weekly: {
-    labels: ["Week 1", "Week 2", "Week 3", "Week 4"],
-    values: [8200, 10500, 11800, 15300]
-  },
-
-  monthly: {
-    labels: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    values: [18000, 22000, 28500, 32000, 39000, 45800]
-  }
-
-};
-
-
-/* 9. CREATE SALES PERFORMANCE CHART */
+/* 7. SALES PERFORMANCE CHART */
 
 let salesChart = null;
 
@@ -207,10 +122,7 @@ function createSalesChart() {
 
   const canvas = document.getElementById("salesPerformanceChart");
 
-  if (!canvas || typeof Chart === "undefined") {
-    console.error("Chart.js or sales chart canvas is missing.");
-    return;
-  }
+  if (!canvas || typeof Chart === "undefined") return;
 
   const context = canvas.getContext("2d");
 
@@ -227,15 +139,11 @@ function createSalesChart() {
       datasets: [{
         label: "Sales",
         data: [],
-
         borderColor: "#d77b9f",
         backgroundColor: gradient,
-
         fill: true,
         tension: 0.4,
-
         borderWidth: 3,
-
         pointBackgroundColor: "#bb6488",
         pointBorderColor: "#ffffff",
         pointBorderWidth: 2,
@@ -280,6 +188,7 @@ function createSalesChart() {
 
           ticks: {
             color: "#907984",
+
             font: {
               family: "Poppins",
               size: 10
@@ -298,6 +207,7 @@ function createSalesChart() {
 
           ticks: {
             color: "#907984",
+
             font: {
               family: "Poppins",
               size: 10
@@ -310,30 +220,28 @@ function createSalesChart() {
 }
 
 
-/* 10. UPDATE SALES CHART */
+/* 8. UPDATE SALES CHART WITH DATABASE DATA */
 
-function updateSalesChart() {
+function updateSalesChart(data) {
 
-  if (!salesChart) return;
+  if (!salesChart || !data.sales_chart) return;
 
-  const selectedType = chartTypeSelect.value;
-  const selectedPeriod = periodSelect.value;
+  const selectedType = chartTypeSelect
+    ? chartTypeSelect.value
+    : "weekly";
 
-  const chartData = salesChartData[selectedType];
-  const factor = analyticsData[selectedPeriod].factor;
+  const chartData = data.sales_chart[selectedType];
 
-  const adjustedValues = chartData.values.map(value =>
-    Math.round(value * factor)
-  );
+  if (!chartData) return;
 
-  salesChart.data.labels = chartData.labels;
-  salesChart.data.datasets[0].data = adjustedValues;
+  salesChart.data.labels = chartData.labels || [];
+  salesChart.data.datasets[0].data = chartData.values || [];
 
   salesChart.update();
 }
 
 
-/* 11. CREATE ORDER INSIGHTS DOUGHNUT CHART */
+/* 9. ORDER INSIGHTS CHART */
 
 let orderChart = null;
 
@@ -341,10 +249,7 @@ function createOrderChart() {
 
   const canvas = document.getElementById("orderInsightsChart");
 
-  if (!canvas || typeof Chart === "undefined") {
-    console.error("Order chart canvas is missing.");
-    return;
-  }
+  if (!canvas || typeof Chart === "undefined") return;
 
   orderChart = new Chart(canvas, {
     type: "doughnut",
@@ -353,7 +258,7 @@ function createOrderChart() {
       labels: ["Completed", "Pending", "Cancelled"],
 
       datasets: [{
-        data: [86, 28, 14],
+        data: [0, 0, 0],
 
         backgroundColor: [
           "#80a88a",
@@ -370,7 +275,6 @@ function createOrderChart() {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-
       cutout: "70%",
 
       plugins: {
@@ -388,55 +292,183 @@ function createOrderChart() {
 }
 
 
-/* 12. UPDATE ORDER CHART */
+/* 10. UPDATE ORDER CHART */
 
-function updateOrderChart(period) {
+function updateOrderChart(data) {
 
-  if (!orderChart) return;
+  if (!orderChart || !data.order_insights) return;
 
-  const data = analyticsData[period];
+  const insights = data.order_insights;
+
+  const completed = Number(insights.completed || 0);
+  const pending = Number(insights.pending || 0);
+  const cancelled = Number(insights.cancelled || 0);
 
   orderChart.data.datasets[0].data = [
-    data.completed,
-    data.pending,
-    data.cancelled
+    completed,
+    pending,
+    cancelled
   ];
 
   orderChart.update();
+
+  if (completedOrdersElement) {
+    completedOrdersElement.textContent = formatNumber(completed);
+  }
+
+  if (pendingOrdersElement) {
+    pendingOrdersElement.textContent = formatNumber(pending);
+  }
+
+  if (cancelledOrdersElement) {
+    cancelledOrdersElement.textContent = formatNumber(cancelled);
+  }
 }
 
 
-/* 13. REPORTING PERIOD FILTER */
+/* 11. TOP SELLING PRODUCTS */
 
-function updateReportingPeriod() {
+function updateTopProducts(products) {
 
-  const selectedPeriod = periodSelect.value;
+  const container = document.getElementById("topProductsList");
 
-  updateAnalyticsCards(selectedPeriod);
-  updateSalesChart();
-  updateOrderChart(selectedPeriod);
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  if (!products || products.length === 0) {
+
+    container.innerHTML = `
+      <p class="empty-message">No product sales available yet.</p>
+    `;
+
+    return;
+  }
+
+  products.forEach((product, index) => {
+
+    const item = document.createElement("div");
+
+    item.className = "top-product-item";
+
+    const details = document.createElement("div");
+    details.className = "top-product-details";
+
+    const name = document.createElement("h4");
+    name.textContent = product.name || "Product";
+
+    const category = document.createElement("p");
+    category.textContent = product.category || "Uncategorised";
+
+    const sales = document.createElement("div");
+    sales.className = "top-product-sales";
+
+    const quantity = document.createElement("span");
+    quantity.textContent = formatNumber(product.sold) + " sold";
+
+    const revenue = document.createElement("strong");
+    revenue.textContent = formatCurrency(product.revenue);
+
+    details.appendChild(name);
+    details.appendChild(category);
+
+    sales.appendChild(quantity);
+    sales.appendChild(revenue);
+
+    item.appendChild(details);
+    item.appendChild(sales);
+
+    container.appendChild(item);
+  });
 }
 
 
-/* 14. CHART TYPE FILTER */
+/* 12. STORE INSIGHTS */
 
-function updateChartType() {
-  updateSalesChart();
+function updateStoreInsights(data) {
+
+  const bestCategory = document.getElementById("bestCategory");
+  const customerOrders = document.getElementById("customerOrders");
+  const storePerformance = document.getElementById("storePerformance");
+
+  if (bestCategory) {
+    bestCategory.textContent = data.best_category || "No sales yet";
+  }
+
+  if (customerOrders) {
+    customerOrders.textContent = formatNumber(data.customer_orders);
+  }
+
+  if (storePerformance) {
+    storePerformance.textContent =
+      data.store_performance || "No performance data";
+  }
 }
 
 
-/* 15. EVENT LISTENERS */
+/* 13. FETCH ANALYTICS FROM DJANGO */
+
+async function loadAnalytics() {
+
+  const selectedPeriod = periodSelect
+    ? periodSelect.value
+    : "30";
+
+  try {
+
+    const response = await fetch(
+      `/store/seller/analytics/get/?period=${selectedPeriod}`,
+      {
+        method: "GET",
+        credentials: "same-origin",
+        headers: {
+          "X-Requested-With": "XMLHttpRequest"
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Unable to load analytics.");
+    }
+
+    updateAnalyticsCards(data);
+    updateSalesChart(data);
+    updateOrderChart(data);
+    updateTopProducts(data.top_products);
+    updateStoreInsights(data);
+
+  } catch (error) {
+
+    console.error("Analytics Loading Error:", error);
+
+    alert("Unable to load analytics. Please refresh the page.");
+
+  }
+}
+
+
+/* 14. FILTER EVENTS */
 
 if (periodSelect) {
-  periodSelect.addEventListener("change", updateReportingPeriod);
+
+  periodSelect.addEventListener("change", () => {
+    loadAnalytics();
+  });
+
 }
 
 if (chartTypeSelect) {
-  chartTypeSelect.addEventListener("change", updateChartType);
+
+  chartTypeSelect.addEventListener("change", () => {
+    loadAnalytics();
+  });
+
 }
 
 
-/* 16. INITIALIZE ANALYTICS */
+/* 15. INITIALIZE */
 
 document.addEventListener("DOMContentLoaded", function() {
 
@@ -448,6 +480,6 @@ document.addEventListener("DOMContentLoaded", function() {
   createSalesChart();
   createOrderChart();
 
-  updateReportingPeriod();
+  loadAnalytics();
 
 });

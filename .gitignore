@@ -1,0 +1,20 @@
+
+# Python virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Django database
+db.sqlite3
+
+# Environment variables
+.env
+
+# IDE and system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local database files
+database/
+

@@ -203,3 +203,13 @@
 @media (max-width: 560px) {
   .site-footer .footer-grid { grid-template-columns: 1fr; }
 }
+.main-site-link {
+    color: var(--button-pink);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.main-site-link:hover {
+    color: var(--plum);
+}

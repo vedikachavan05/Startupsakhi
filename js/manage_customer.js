@@ -1,5 +1,7 @@
+
 /* =====================================================
-   STARTUPSAKHI — MANAGE CUSTOMERS JS
+   STARTUPSAKHI — MANAGE CUSTOMERS
+   Django Backend Connected
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -16,177 +18,240 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!tableBody) return;
 
-    function updateStatistics() {
+    let customers = [];
 
-        const rows = Array.from(
-            tableBody.querySelectorAll("tr[data-status]")
-        );
+    // CSRF TOKEN
+    function getCSRFToken() {
+        const cookie = document.cookie
+            .split("; ")
+            .find(row => row.startsWith("csrftoken="));
 
-        const total = rows.length;
-
-        const pending = rows.filter(
-            row => row.dataset.status === "pending"
-        ).length;
-
-        const approved = rows.filter(
-            row => row.dataset.status === "approved"
-        ).length;
-
-        totalCustomers.textContent = String(total).padStart(2, "0");
-        pendingCustomers.textContent = String(pending).padStart(2, "0");
-        approvedCustomers.textContent = String(approved).padStart(2, "0");
-
-        applicationCount.textContent =
-            String(pending).padStart(2, "0") + " Pending";
+        return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
     }
 
-    function updateCustomerActions(row) {
+    // LOAD CUSTOMERS FROM DATABASE
+    async function loadCustomers() {
 
-        const actionCell = row.querySelector(".customer-actions");
-        const status = row.dataset.status;
+        try {
+            const response = await fetch("/store/admin/customers/");
+            const data = await response.json();
 
-        if (status === "pending") {
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to load customers.");
+            }
 
-            actionCell.innerHTML = `
-                <button class="customer-btn accept-btn" data-action="accept">Accept</button>
-                <button class="customer-btn reject-btn" data-action="reject">Reject</button>
-                <button class="customer-btn details-btn" data-action="details">View Details</button>
-            `;
+            customers = data.customers || [];
 
-        } else {
+            renderCustomers();
+            updateStatistics();
 
-            actionCell.innerHTML = `
-                <button class="customer-btn details-btn" data-action="details">View Details</button>
-                <button class="customer-btn remove-btn" data-action="remove">Remove</button>
+        } catch (error) {
+            console.error("Customer loading error:", error);
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="6">Unable to load customers. Please refresh.</td>
+                </tr>
             `;
         }
     }
 
-    function filterCustomers() {
+    // UPDATE STATISTICS
+    function updateStatistics() {
+
+        const active = customers.filter(c => c.is_active).length;
+        const inactive = customers.filter(c => !c.is_active).length;
+
+        totalCustomers.textContent = String(customers.length).padStart(2, "0");
+        pendingCustomers.textContent = String(inactive).padStart(2, "0");
+        approvedCustomers.textContent = String(active).padStart(2, "0");
+
+        applicationCount.textContent = `${active} Active Accounts`;
+    }
+
+    // RENDER CUSTOMER TABLE
+    function renderCustomers() {
 
         const searchText = searchInput.value.trim().toLowerCase();
         const selectedStatus = statusFilter.value;
 
-        const rows = Array.from(
-            tableBody.querySelectorAll("tr[data-status]")
-        );
-
-        let visibleCount = 0;
-
-        rows.forEach(row => {
-
-            const detailRow = row.nextElementSibling;
+        const filteredCustomers = customers.filter(customer => {
 
             const matchesSearch =
-                row.textContent.toLowerCase().includes(searchText);
+                customer.name.toLowerCase().includes(searchText) ||
+                customer.email.toLowerCase().includes(searchText) ||
+                customer.phone.toLowerCase().includes(searchText);
+
+            const status = customer.is_active ? "active" : "inactive";
 
             const matchesStatus =
-                selectedStatus === "all" ||
-                row.dataset.status === selectedStatus;
+                selectedStatus === "all" || selectedStatus === status;
 
-            const visible = matchesSearch && matchesStatus;
-
-            row.hidden = !visible;
-
-            if (detailRow && detailRow.classList.contains("customer-detail-row")) {
-                detailRow.hidden = true;
-            }
-
-            if (visible) visibleCount++;
+            return matchesSearch && matchesStatus;
         });
 
-        emptyMessage.hidden = visibleCount !== 0;
+        tableBody.innerHTML = "";
+
+        emptyMessage.hidden = filteredCustomers.length !== 0;
+
+        filteredCustomers.forEach(customer => {
+
+            const status = customer.is_active ? "active" : "inactive";
+            const statusLabel = customer.is_active ? "Active" : "Inactive";
+
+            const row = document.createElement("tr");
+            row.dataset.id = customer.id;
+            row.dataset.status = status;
+
+            row.innerHTML = `
+                <td>
+                    <div class="customer-person">
+                        <span>${escapeHTML(customer.name)}</span>
+                    </div>
+                </td>
+
+                <td>${escapeHTML(customer.email || "—")}</td>
+
+                <td>${escapeHTML(customer.phone || "—")}</td>
+
+                <td>${escapeHTML(customer.registered_date || "—")}</td>
+
+                <td>
+                    <span class="customer-status ${status}">
+                        ${statusLabel}
+                    </span>
+                </td>
+
+                <td class="customer-actions">
+                    <button class="customer-btn details-btn"
+                            data-action="details">
+                        View Details
+                    </button>
+
+                    <button class="customer-btn ${customer.is_active ? "remove-btn" : "accept-btn"}"
+                            data-action="toggle">
+                        ${customer.is_active ? "Deactivate" : "Activate"}
+                    </button>
+                </td>
+            `;
+
+            tableBody.appendChild(row);
+
+            const detailRow = document.createElement("tr");
+            detailRow.className = "customer-detail-row";
+            detailRow.hidden = true;
+
+            detailRow.innerHTML = `
+                <td colspan="6">
+                    <div class="customer-details">
+                        <p><strong>Customer:</strong> ${escapeHTML(customer.name)}</p>
+                        <p><strong>Email:</strong> ${escapeHTML(customer.email || "—")}</p>
+                        <p><strong>Phone:</strong> ${escapeHTML(customer.phone || "—")}</p>
+                        <p><strong>Registered:</strong> ${escapeHTML(customer.registered_date || "—")}</p>
+                        <p><strong>Account Status:</strong> ${statusLabel}</p>
+                    </div>
+                </td>
+            `;
+
+            tableBody.appendChild(detailRow);
+        });
     }
 
-    tableBody.addEventListener("click", function (event) {
+    // SAFE HTML TEXT
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    // TABLE ACTIONS
+    tableBody.addEventListener("click", async function (event) {
 
         const button = event.target.closest("[data-action]");
-
         if (!button) return;
 
-        const action = button.dataset.action;
-        const row = button.closest("tr[data-status]");
-
+        const row = button.closest("tr[data-id]");
         if (!row) return;
 
+        const customer = customers.find(
+            c => String(c.id) === row.dataset.id
+        );
+
+        if (!customer) return;
+
         const detailRow = row.nextElementSibling;
-        const customerName =
-            row.querySelector(".customer-person span").textContent;
 
-        if (action === "details") {
+        if (button.dataset.action === "details") {
 
-            if (detailRow && detailRow.classList.contains("customer-detail-row")) {
+            detailRow.hidden = !detailRow.hidden;
 
-                detailRow.hidden = !detailRow.hidden;
-
-                button.textContent = detailRow.hidden
-                    ? "View Details"
-                    : "Hide Details";
-            }
+            button.textContent = detailRow.hidden
+                ? "View Details"
+                : "Hide Details";
 
             return;
         }
 
-        if (action === "accept") {
+        if (button.dataset.action === "toggle") {
+
+            const newStatus = !customer.is_active;
+
+            const actionText = newStatus ? "activate" : "deactivate";
 
             const confirmed = confirm(
-                `Are you sure you want to approve ${customerName}?`
+                `Are you sure you want to ${actionText} ${customer.name}'s account?`
             );
 
             if (!confirmed) return;
 
-            row.dataset.status = "approved";
+            button.disabled = true;
 
-            const status = row.querySelector(".customer-status");
+            try {
 
-            status.textContent = "Approved";
-            status.className = "customer-status approved";
+                const response = await fetch(
+                    `/store/admin/customers/${customer.id}/status/`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRFToken": getCSRFToken()
+                        },
+                        body: JSON.stringify({
+                            is_active: newStatus
+                        })
+                    }
+                );
 
-            updateCustomerActions(row);
-        }
+                const data = await response.json();
 
-        else if (action === "reject") {
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Status update failed.");
+                }
 
-            const confirmed = confirm(
-                `Are you sure you want to reject ${customerName}'s registration?`
-            );
+                customer.is_active = data.is_active;
 
-            if (!confirmed) return;
+                renderCustomers();
+                updateStatistics();
 
-            row.dataset.status = "rejected";
+            } catch (error) {
 
-            const status = row.querySelector(".customer-status");
+                console.error("Customer status error:", error);
+                alert(error.message || "Unable to update customer status.");
 
-            status.textContent = "Rejected";
-            status.className = "customer-status rejected";
-
-            updateCustomerActions(row);
-        }
-
-        else if (action === "remove") {
-
-            const confirmed = confirm(
-                `Are you sure you want to remove ${customerName}?`
-            );
-
-            if (!confirmed) return;
-
-            if (detailRow && detailRow.classList.contains("customer-detail-row")) {
-                detailRow.remove();
+            } finally {
+                button.disabled = false;
             }
-
-            row.remove();
         }
-
-        updateStatistics();
-        filterCustomers();
-
     });
 
-    searchInput.addEventListener("input", filterCustomers);
-    statusFilter.addEventListener("change", filterCustomers);
+    // SEARCH AND FILTER
+    searchInput.addEventListener("input", renderCustomers);
+    statusFilter.addEventListener("change", renderCustomers);
 
-    updateStatistics();
-    filterCustomers();
+    // INITIAL LOAD
+    loadCustomers();
 
 });

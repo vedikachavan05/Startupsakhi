@@ -1206,3 +1206,55 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =====================================
+   REGISTRATION POPUP FIX
+===================================== */
+
+#join,
+#join-success {
+    display: none;
+}
+
+#join.show-popup,
+#join-success.show-popup {
+    display: flex;
+}
+
+
+/* REGISTRATION POPUP VISIBILITY FIX */
+
+#join,
+#join-success {
+    display: none;
+}
+
+#join.show-popup,
+#join-success.show-popup {
+    display: flex;
+}
+
+.join-modal select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e8cbd8;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #4a3540;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.join-modal select:focus {
+    border-color: var(--primary-pink);
+    box-shadow: 0 0 0 3px rgba(219, 112, 147, 0.12);
+}
+
+.join-modal select option {
+    color: #4a3540;
+    background-color: #fff;
+}

@@ -1,12 +1,11 @@
 
 /* =====================================================
    STARTUPSAKHI - BUSINESS INFORMATION PAGE
-   Handles logo upload, preview, validation and saving.
-   ===================================================== */
+   Django backend connected
+===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // 1. GET FORM ELEMENTS
     const businessForm = document.getElementById("businessForm");
 
     const logoInput = document.getElementById("businessLogo");
@@ -20,11 +19,41 @@ document.addEventListener("DOMContentLoaded", () => {
     const businessAddress = document.getElementById("businessAddress");
 
     const charCount = document.getElementById("charCount");
+    const submitButton = businessForm.querySelector('button[type="submit"]');
 
-    let uploadedLogo = "";
+    const defaultLogo =
+        "../../assets/category_selection_seller/logo/arcticons_lotus.png";
 
+    let removeExistingLogo = false;
 
-    // 2. BUSINESS LOGO UPLOAD AND PREVIEW
+    // =====================================
+    // CSRF TOKEN
+    // =====================================
+
+    function getCookie(name) {
+        let cookieValue = null;
+
+        if (document.cookie) {
+            const cookies = document.cookie.split(";");
+
+            cookies.forEach(cookie => {
+                cookie = cookie.trim();
+
+                if (cookie.startsWith(name + "=")) {
+                    cookieValue = decodeURIComponent(
+                        cookie.substring(name.length + 1)
+                    );
+                }
+            });
+        }
+
+        return cookieValue;
+    }
+
+    // =====================================
+    // LOGO PREVIEW
+    // =====================================
+
     logoInput.addEventListener("change", () => {
 
         const file = logoInput.files[0];
@@ -45,40 +74,43 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        removeExistingLogo = false;
+
         const reader = new FileReader();
 
-        reader.onload = (event) => {
-            uploadedLogo = event.target.result;
-            logoPreview.src = uploadedLogo;
+        reader.onload = event => {
+            logoPreview.src = event.target.result;
             previewWrapper.style.display = "flex";
         };
 
         reader.readAsDataURL(file);
     });
 
+    // =====================================
+    // REMOVE LOGO
+    // =====================================
 
-    // 3. REMOVE UPLOADED LOGO
     removeLogo.addEventListener("click", () => {
 
-        uploadedLogo = "";
         logoInput.value = "";
+        logoPreview.src = defaultLogo;
 
-        // Restore the default StartupSakhi logo preview
-        logoPreview.src =
-            "../../assets/category_selection_seller/logo/arcticons_lotus.png";
+        removeExistingLogo = true;
 
     });
 
+    // =====================================
+    // CHARACTER COUNTER
+    // =====================================
 
-    // 4. DESCRIPTION CHARACTER COUNTER
     businessDescription.addEventListener("input", () => {
-
         charCount.textContent = businessDescription.value.length;
-
     });
 
+    // =====================================
+    // PHONE VALIDATION
+    // =====================================
 
-    // 5. ALLOW ONLY DIGITS IN CONTACT NUMBER
     businessPhone.addEventListener("input", () => {
 
         businessPhone.value = businessPhone.value
@@ -87,35 +119,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
+    // =====================================
+    // LOAD BUSINESS DETAILS FROM DATABASE
+    // =====================================
 
-    // 6. LOAD PREVIOUSLY SAVED BUSINESS INFORMATION
-    const savedBusiness = localStorage.getItem("sellerBusinessInfo");
-
-    if (savedBusiness) {
+    async function loadBusinessProfile() {
 
         try {
-            const data = JSON.parse(savedBusiness);
 
-            businessName.value = data.businessName || "";
-            businessPhone.value = data.businessPhone || "";
-            businessDescription.value = data.businessDescription || "";
-            businessAddress.value = data.businessAddress || "";
+            const response = await fetch(
+                "/store/seller/business-profile/get/",
+                {
+                    method: "GET",
+                    credentials: "same-origin"
+                }
+            );
 
-            if (data.businessLogo) {
-                uploadedLogo = data.businessLogo;
-                logoPreview.src = uploadedLogo;
+            const data = await response.json();
+
+            if (!response.ok || !data.success) return;
+
+            const profile = data.profile;
+            if (!profile) return;
+            businessName.value = profile.business_name || "";
+            businessPhone.value = profile.business_phone || "";
+            businessDescription.value =
+                profile.business_description || "";
+            businessAddress.value = profile.business_address || "";
+
+            if (profile.business_logo) {
+                logoPreview.src = profile.business_logo;
+                previewWrapper.style.display = "flex";
             }
 
             charCount.textContent = businessDescription.value.length;
 
         } catch (error) {
-            console.error("Could not load saved business information.", error);
+            console.error("Could not load business profile:", error);
         }
     }
 
+    loadBusinessProfile();
 
-    // 7. FORM SUBMISSION AND VALIDATION
-    businessForm.addEventListener("submit", (event) => {
+    // =====================================
+    // SAVE BUSINESS DETAILS
+    // =====================================
+
+    businessForm.addEventListener("submit", async event => {
 
         event.preventDefault();
 
@@ -135,29 +185,66 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // 8. SAVE BUSINESS DETAILS
-        const businessData = {
-            businessName: name,
-            businessPhone: phone,
-            businessDescription: description,
-            businessAddress: address,
-            businessLogo: uploadedLogo
-        };
-
-        try {
-            localStorage.setItem(
-                "sellerBusinessInfo",
-                JSON.stringify(businessData)
-            );
-        } catch (error) {
-            alert("Unable to save your information. Please try a smaller logo image.");
+        if (description.length > 300) {
+            alert("Description cannot exceed 300 characters.");
             return;
         }
 
-        // 9. MOVE TO COMPLIANCE PAGE
-        alert("Business information saved successfully!");
+        const formData = new FormData();
 
-        window.location.href = "compilance.html";
+        formData.append("businessName", name);
+        formData.append("businessPhone", phone);
+        formData.append("businessDescription", description);
+        formData.append("businessAddress", address);
+
+        if (logoInput.files.length > 0) {
+            formData.append("businessLogo", logoInput.files[0]);
+        }
+
+        if (removeExistingLogo) {
+            formData.append("removeLogo", "true");
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Saving...";
+
+        try {
+
+            const response = await fetch(
+                "/store/seller/business-profile/save/",
+                {
+                    method: "POST",
+                    headers: {
+                        "X-CSRFToken": getCookie("csrftoken")
+                    },
+                    body: formData,
+                    credentials: "same-origin"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || "Unable to save business information."
+                );
+            }
+
+            alert("Business information saved successfully!");
+
+            window.location.href = "compilance.html";
+
+        } catch (error) {
+
+            alert(error.message);
+            console.error("Business profile error:", error);
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.innerHTML = 'Save &amp; Continue <span>→</span>';
+
+        }
 
     });
 

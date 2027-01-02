@@ -1,430 +1,410 @@
 
 /* =========================================================
-   StartupSakhi — Business Compliance JavaScript
-   File: js/compliance.js
-
-   Handles:
-   1. GST and FSSAI selections
-   2. GST certificate upload
-   3. FSSAI certificate upload
-   4. File type and size validation
-   5. Drag and drop uploads
-   6. Remove uploaded files
-   7. Save answers in localStorage
-   8. Save uploaded files in IndexedDB
-   ========================================================= */
+   STARTUPSAKHI — BUSINESS COMPLIANCE
+   Django Backend Connected
+========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  const form = document.getElementById("complianceForm");
-  const message = document.getElementById("complianceMessage");
+    const form = document.getElementById("complianceForm");
+    const message = document.getElementById("complianceMessage");
 
-  if (!form) return;
-
-  const MAX_FILE_SIZE = 5 * 1024 * 1024;
-  const ALLOWED_TYPES = [
-    "application/pdf",
-    "image/jpeg",
-    "image/png"
-  ];
-
-  const selectedFiles = {
-    gst: null,
-    fssai: null
-  };
-
-  // -------------------------------------------------------
-  // 1. OPEN INDEXEDDB DATABASE
-  // -------------------------------------------------------
-
-  function openDatabase() {
-
-    return new Promise((resolve, reject) => {
-
-      const request = indexedDB.open("StartupSakhiDB", 1);
-
-      request.onupgradeneeded = (event) => {
-
-        const database = event.target.result;
-
-        if (!database.objectStoreNames.contains("complianceDocuments")) {
-          database.createObjectStore("complianceDocuments");
-        }
-
-      };
-
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
-
-    });
-
-  }
-
-
-  // -------------------------------------------------------
-  // 2. SAVE FILES IN INDEXEDDB
-  // -------------------------------------------------------
-
-  async function saveDocument(key, file) {
-
-    const database = await openDatabase();
-
-    return new Promise((resolve, reject) => {
-
-      const transaction = database.transaction(
-        "complianceDocuments",
-        "readwrite"
-      );
-
-      const store = transaction.objectStore("complianceDocuments");
-
-      store.put(file, key);
-
-      transaction.oncomplete = () => {
-        database.close();
-        resolve();
-      };
-
-      transaction.onerror = () => {
-        database.close();
-        reject(transaction.error);
-      };
-
-    });
-
-  }
-
-
-  // -------------------------------------------------------
-  // 3. REMOVE FILE FROM INDEXEDDB
-  // -------------------------------------------------------
-
-  async function deleteDocument(key) {
-
-    const database = await openDatabase();
-
-    return new Promise((resolve, reject) => {
-
-      const transaction = database.transaction(
-        "complianceDocuments",
-        "readwrite"
-      );
-
-      transaction.objectStore("complianceDocuments").delete(key);
-
-      transaction.oncomplete = () => {
-        database.close();
-        resolve();
-      };
-
-      transaction.onerror = () => {
-        database.close();
-        reject(transaction.error);
-      };
-
-    });
-
-  }
-
-
-  // -------------------------------------------------------
-  // 4. DISPLAY FORM MESSAGE
-  // -------------------------------------------------------
-
-  function showMessage(text, type) {
-
-    message.textContent = text;
-    message.className = "form-message " + type;
-
-  }
-
-
-  // -------------------------------------------------------
-  // 5. HANDLE DOCUMENT UPLOAD
-  // -------------------------------------------------------
-
-  function setupUpload(inputId, previewId, fileKey) {
-
-    const input = document.getElementById(inputId);
-    const preview = document.getElementById(previewId);
-    const uploadBox = document.querySelector(
-      `label[for="${inputId}"]`
-    );
-
-    if (!input || !preview || !uploadBox) return;
-
-    function handleFile(file) {
-
-      if (!file) return;
-
-      // Validate file type
-      if (!ALLOWED_TYPES.includes(file.type)) {
-
-        showMessage(
-          "Please upload a PDF, JPG or PNG file.",
-          "error"
-        );
-
-        input.value = "";
-        return;
-
-      }
-
-      // Validate file size
-      if (file.size > MAX_FILE_SIZE) {
-
-        showMessage(
-          "File size must not exceed 5 MB.",
-          "error"
-        );
-
-        input.value = "";
-        return;
-
-      }
-
-      selectedFiles[fileKey] = file;
-
-      preview.innerHTML = "";
-
-      const fileName = document.createElement("span");
-      fileName.className = "file-name";
-      fileName.textContent = "✓ " + file.name;
-
-      const removeButton = document.createElement("button");
-      removeButton.type = "button";
-      removeButton.className = "remove-file";
-      removeButton.textContent = "Remove";
-
-      removeButton.addEventListener("click", async () => {
-
-        selectedFiles[fileKey] = null;
-        input.value = "";
-
-        preview.innerHTML = "";
-        preview.classList.remove("visible");
-
-        try {
-          await deleteDocument(fileKey);
-        } catch (error) {
-          console.error("Could not remove stored document:", error);
-        }
-
-      });
-
-      preview.appendChild(fileName);
-      preview.appendChild(removeButton);
-
-      preview.classList.add("visible");
-
-      showMessage("", "");
-
-    }
-
-
-    // File picker
-    input.addEventListener("change", () => {
-
-      handleFile(input.files[0]);
-
-    });
-
-
-    // Drag and drop
-    uploadBox.addEventListener("dragover", (event) => {
-
-      event.preventDefault();
-      uploadBox.classList.add("drag-over");
-
-    });
-
-    uploadBox.addEventListener("dragleave", () => {
-
-      uploadBox.classList.remove("drag-over");
-
-    });
-
-    uploadBox.addEventListener("drop", (event) => {
-
-      event.preventDefault();
-      uploadBox.classList.remove("drag-over");
-
-      const file = event.dataTransfer.files[0];
-
-      if (!file) return;
-
-      handleFile(file);
-
-    });
-
-  }
-
-
-  // -------------------------------------------------------
-  // 6. INITIALISE BOTH UPLOAD FIELDS
-  // -------------------------------------------------------
-
-  setupUpload(
-    "gstDocument",
-    "gstFilePreview",
-    "gst"
-  );
-
-  setupUpload(
-    "fssaiDocument",
-    "fssaiFilePreview",
-    "fssai"
-  );
-
-
-  // -------------------------------------------------------
-  // 7. VIEW GUIDES LINK
-  // -------------------------------------------------------
-
-  document.getElementById("viewGuides").addEventListener(
-    "click",
-    (event) => {
-
-      event.preventDefault();
-
-      showMessage(
-        "Compliance guides will be available here soon.",
-        "success"
-      );
-
-    }
-  );
-
-
-  // -------------------------------------------------------
-  // 8. FORM SUBMISSION
-  // -------------------------------------------------------
-
-  form.addEventListener("submit", async (event) => {
-
-    event.preventDefault();
-
-    const gstStatus = document.querySelector(
-      'input[name="gstStatus"]:checked'
-    );
-
-    const fssaiStatus = document.querySelector(
-      'input[name="fssaiStatus"]:checked'
-    );
-
-    // Both compliance questions need an answer.
-    // Document uploads are optional.
-
-    if (!gstStatus || !fssaiStatus) {
-
-      showMessage(
-        "Please answer both compliance questions. You can upload documents later.",
-        "error"
-      );
-
-      return;
-
-    }
+    if (!form) return;
 
     const completeButton = form.querySelector(".complete-button");
 
-    completeButton.disabled = true;
-    completeButton.textContent = "Saving details...";
+    const selectedFiles = {
+        gst: null,
+        fssai: null
+    };
 
-    try {
+    const removeExisting = {
+        gst: false,
+        fssai: false
+    };
 
-      // Save selected documents in IndexedDB
-      if (selectedFiles.gst) {
-        await saveDocument("gst", selectedFiles.gst);
-      }
+    const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
-      if (selectedFiles.fssai) {
-        await saveDocument("fssai", selectedFiles.fssai);
-      }
+    const ALLOWED_TYPES = [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+    ];
 
-      // Save compliance answers and document names
-      const complianceDetails = {
+    // =========================================
+    // CSRF COOKIE
+    // =========================================
 
-        gstStatus: gstStatus.value,
-        fssaiStatus: fssaiStatus.value,
+    function getCookie(name) {
 
-        gstDocument: selectedFiles.gst
-          ? selectedFiles.gst.name
-          : null,
+        let cookieValue = null;
 
-        fssaiDocument: selectedFiles.fssai
-          ? selectedFiles.fssai.name
-          : null,
+        document.cookie.split(";").forEach(cookie => {
 
-        completedAt: new Date().toISOString()
+            cookie = cookie.trim();
 
-      };
+            if (cookie.startsWith(name + "=")) {
+                cookieValue = decodeURIComponent(
+                    cookie.substring(name.length + 1)
+                );
+            }
 
-      localStorage.setItem(
-        "sellerComplianceDetails",
-        JSON.stringify(complianceDetails)
-      );
+        });
 
-      showMessage(
-  "Your compliance details have been saved successfully! Redirecting to your dashboard...",
-  "success"
-);
+        return cookieValue;
+    }
 
-completeButton.textContent = "Setup completed ✓";
+    // =========================================
+    // MESSAGE
+    // =========================================
 
-// Save verification status separately
-localStorage.setItem("sellerVerificationStatus", "pending");
+    function showMessage(text, type) {
 
-// Redirect to Seller Dashboard
-setTimeout(() => {
-  window.location.href = "sellerdashboard.html";
-}, 1500);
-    } catch (error) {
-
-      console.error("Compliance saving error:", error);
-
-      showMessage(
-        "Something went wrong while saving. Please try again.",
-        "error"
-      );
-
-      completeButton.disabled = false;
-      completeButton.innerHTML = 'Complete setup <span>→</span>';
+        message.textContent = text;
+        message.className = "form-message " + type;
 
     }
 
-  });
+    // =========================================
+    // DISPLAY DOCUMENT
+    // =========================================
 
+    function displayFile(preview, fileName, fileUrl, fileKey) {
 
-  // -------------------------------------------------------
-  // 9. RESTORE PREVIOUSLY SAVED ANSWERS
-  // -------------------------------------------------------
+        preview.innerHTML = "";
 
-  try {
+        const name = document.createElement("span");
+        name.className = "file-name";
+        name.textContent = "✓ " + fileName;
 
-    const savedDetails = JSON.parse(
-      localStorage.getItem("sellerComplianceDetails")
-    );
+        if (fileUrl) {
 
-    if (savedDetails) {
+            const link = document.createElement("a");
+            link.href = fileUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = " View";
 
-      const gstRadio = document.querySelector(
-        `input[name="gstStatus"][value="${savedDetails.gstStatus}"]`
-      );
+            preview.appendChild(name);
+            preview.appendChild(link);
 
-      const fssaiRadio = document.querySelector(
-        `input[name="fssaiStatus"][value="${savedDetails.fssaiStatus}"]`
-      );
+        } else {
+            preview.appendChild(name);
+        }
 
-      if (gstRadio) gstRadio.checked = true;
-      if (fssaiRadio) fssaiRadio.checked = true;
+        const removeButton = document.createElement("button");
+
+        removeButton.type = "button";
+        removeButton.className = "remove-file";
+        removeButton.textContent = "Remove";
+
+        removeButton.addEventListener("click", () => {
+
+            selectedFiles[fileKey] = null;
+            removeExisting[fileKey] = true;
+
+            const input = document.getElementById(
+                fileKey === "gst" ? "gstDocument" : "fssaiDocument"
+            );
+
+            input.value = "";
+
+            preview.innerHTML = "";
+            preview.classList.remove("visible");
+
+        });
+
+        preview.appendChild(removeButton);
+        preview.classList.add("visible");
 
     }
 
-  } catch (error) {
+    // =========================================
+    // FILE UPLOAD HANDLING
+    // =========================================
 
-    console.error("Could not restore compliance details:", error);
+    function setupUpload(inputId, previewId, fileKey) {
 
-  }
+        const input = document.getElementById(inputId);
+        const preview = document.getElementById(previewId);
+
+        const uploadBox = document.querySelector(
+            `label[for="${inputId}"]`
+        );
+
+        function handleFile(file) {
+
+            if (!file) return;
+
+            if (!ALLOWED_TYPES.includes(file.type)) {
+
+                showMessage(
+                    "Please upload a PDF, JPG or PNG file.",
+                    "error"
+                );
+
+                input.value = "";
+                return;
+
+            }
+
+            if (file.size > MAX_FILE_SIZE) {
+
+                showMessage(
+                    "File size must not exceed 5 MB.",
+                    "error"
+                );
+
+                input.value = "";
+                return;
+
+            }
+
+            selectedFiles[fileKey] = file;
+            removeExisting[fileKey] = false;
+
+            displayFile(
+                preview,
+                file.name,
+                null,
+                fileKey
+            );
+
+            showMessage("", "");
+
+        }
+
+        input.addEventListener("change", () => {
+            handleFile(input.files[0]);
+        });
+
+        uploadBox.addEventListener("dragover", event => {
+
+            event.preventDefault();
+            uploadBox.classList.add("drag-over");
+
+        });
+
+        uploadBox.addEventListener("dragleave", () => {
+
+            uploadBox.classList.remove("drag-over");
+
+        });
+
+        uploadBox.addEventListener("drop", event => {
+
+            event.preventDefault();
+
+            uploadBox.classList.remove("drag-over");
+
+            handleFile(event.dataTransfer.files[0]);
+
+        });
+
+    }
+
+    setupUpload("gstDocument", "gstFilePreview", "gst");
+
+    setupUpload("fssaiDocument", "fssaiFilePreview", "fssai");
+
+    // =========================================
+    // VIEW GUIDES
+    // =========================================
+
+    const viewGuides = document.getElementById("viewGuides");
+
+    if (viewGuides) {
+
+        viewGuides.addEventListener("click", event => {
+
+            event.preventDefault();
+            window.location.href = "viewguide.html";
+
+        });
+
+    }
+
+    // =========================================
+    // LOAD SAVED COMPLIANCE INFORMATION
+    // =========================================
+
+    async function loadCompliance() {
+
+        try {
+
+            const response = await fetch(
+                "/store/seller/compliance/get/",
+                {
+                    method: "GET",
+                    credentials: "same-origin"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || "Could not load compliance information."
+                );
+            }
+
+            const profile = data.profile;
+
+            if (!profile) return;
+
+            const gstRadio = document.querySelector(
+                `input[name="gstStatus"][value="${profile.gst_status}"]`
+            );
+
+            const fssaiRadio = document.querySelector(
+                `input[name="fssaiStatus"][value="${profile.fssai_status}"]`
+            );
+
+            if (gstRadio) gstRadio.checked = true;
+            if (fssaiRadio) fssaiRadio.checked = true;
+
+            if (profile.gst_document) {
+
+                const fileName = profile.gst_document.split("/").pop();
+
+                displayFile(
+                    document.getElementById("gstFilePreview"),
+                    fileName,
+                    profile.gst_document,
+                    "gst"
+                );
+
+            }
+
+            if (profile.fssai_document) {
+
+                const fileName = profile.fssai_document.split("/").pop();
+
+                displayFile(
+                    document.getElementById("fssaiFilePreview"),
+                    fileName,
+                    profile.fssai_document,
+                    "fssai"
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error("Compliance loading error:", error);
+
+        }
+
+    }
+
+    loadCompliance();
+
+    // =========================================
+    // SAVE COMPLIANCE INFORMATION
+    // =========================================
+
+    form.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        const gstStatus = document.querySelector(
+            'input[name="gstStatus"]:checked'
+        );
+
+        const fssaiStatus = document.querySelector(
+            'input[name="fssaiStatus"]:checked'
+        );
+
+        if (!gstStatus || !fssaiStatus) {
+
+            showMessage(
+                "Please answer both compliance questions. Documents are optional.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        const formData = new FormData();
+
+        formData.append("gstStatus", gstStatus.value);
+        formData.append("fssaiStatus", fssaiStatus.value);
+
+        if (selectedFiles.gst) {
+            formData.append("gstDocument", selectedFiles.gst);
+        }
+
+        if (selectedFiles.fssai) {
+            formData.append("fssaiDocument", selectedFiles.fssai);
+        }
+
+        formData.append(
+            "removeGstDocument",
+            removeExisting.gst ? "true" : "false"
+        );
+
+        formData.append(
+            "removeFssaiDocument",
+            removeExisting.fssai ? "true" : "false"
+        );
+
+        completeButton.disabled = true;
+        completeButton.textContent = "Saving details...";
+
+        try {
+
+            const response = await fetch(
+                "/store/seller/compliance/save/",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "X-CSRFToken": getCookie("csrftoken")
+                    },
+
+                    body: formData,
+
+                    credentials: "same-origin"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+
+                throw new Error(
+                    data.message || "Unable to save compliance details."
+                );
+
+            }
+
+            showMessage(
+                "Compliance details saved successfully! Redirecting...",
+                "success"
+            );
+
+            completeButton.textContent = "Setup completed ✓";
+
+            setTimeout(() => {
+
+                window.location.href = "sellerdashboard.html";
+
+            }, 1500);
+
+        } catch (error) {
+
+            console.error("Compliance saving error:", error);
+
+            showMessage(error.message, "error");
+
+            completeButton.disabled = false;
+
+            completeButton.innerHTML =
+                'Complete setup <span>→</span>';
+
+        }
+
+    });
 
 });

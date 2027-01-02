@@ -1,359 +1,295 @@
 
-  // 5. CATEGORY-BASED DEMO PRODUCTS
+/* =====================================================
+   STARTUPSAKHI — SELLER DASHBOARD
+   Django Backend Connected
+===================================================== */
 
-  const imagePath = "../../assets/seller_dashboard/images/";
+document.addEventListener("DOMContentLoaded", function () {
 
-  const demoProducts = {
+    // =====================================
+    // ELEMENTS
+    // =====================================
 
-    "Pottery & Ceramics": [
-      {
-        name: "Traditional Terracotta Pot",
-        price: 850,
-        stock: 12,
-        image: "terracotta_heritage.jpeg"
-      },
-      {
-        name: "Hand-Painted Ceramic Tableware",
-        price: 1200,
-        stock: 8,
-        image: "ceramic_tableware.jpeg"
-      },
-      {
-        name: "Decorative Clay Planters",
-        price: 950,
-        stock: 10,
-        image: "decorative_planters.jpg"
-      }
-    ],
+    const productsGrid = document.getElementById("productsGrid");
 
-    "Handicrafts": [
-      {
-        name: "Bamboo Storage Baskets",
-        price: 650,
-        stock: 15,
-        image: "bamboo_baskets.jpg"
-      },
-      {
-        name: "Wooden Decorative Boxes",
-        price: 950,
-        stock: 7,
-        image: "wooden_boxes.jpg"
-      },
-      {
-        name: "Handcrafted Wooden Toys",
-        price: 750,
-        stock: 9,
-        image: "wooden_toys.jpg"
-      }
-    ],
+    const dashboardSellerName = document.getElementById("dashboardSellerName");
+    const dashboardProfileName = document.getElementById("dashboardProfileName");
+    const dashboardAvatar = document.getElementById("dashboardAvatar");
 
-    "Homemade Food": [
-      {
-        name: "Homemade Chocolate Box",
-        price: 450,
-        stock: 20,
-        image: "chocolates.jpeg"
-      },
-      {
-        name: "Freshly Baked Cookies",
-        price: 350,
-        stock: 15,
-        image: "cookies.jpeg"
-      },
-      {
-        name: "Traditional Homemade Pickles",
-        price: 250,
-        stock: 18,
-        image: "pickles.jpeg"
-      }
-    ],
+    const dashboardSales = document.getElementById("dashboardSales");
+    const dashboardOrders = document.getElementById("dashboardOrders");
+    const dashboardProducts = document.getElementById("dashboardProducts");
+    const dashboardPendingOrders = document.getElementById("dashboardPendingOrders");
 
-    "Jewellery & Accessories": [
-      {
-        name: "Handmade Jewellery Collection",
-        price: 450,
-        stock: 14,
-        image: null
-      },
-      {
-        name: "Traditional Handmade Accessories",
-        price: 750,
-        stock: 10,
-        image: null
-      },
-      {
-        name: "Designer Handmade Earrings",
-        price: 350,
-        stock: 20,
-        image: null
-      }
-    ],
-
-    "Textiles & Fashion": [
-      {
-        name: "Embroidered Stoles",
-        price: 950,
-        stock: 8,
-        image: "embroidered_stoles.jpeg"
-      },
-      {
-        name: "Handloom Textiles",
-        price: 1400,
-        stock: 6,
-        image: "handloomtexttiles.jpeg"
-      },
-      {
-        name: "Handmade Cushion Covers",
-        price: 650,
-        stock: 10,
-        image: "handmade_cushion_covers.jpg"
-      }
-    ],
-
-    "Home Decor": [
-      {
-        name: "Brass Metal Decor",
-        price: 850,
-        stock: 12,
-        image: "brass_metal_decor.jpeg"
-      },
-      {
-        name: "Scented Handmade Candles",
-        price: 550,
-        stock: 7,
-        image: "scented_candles.jpg"
-      },
-      {
-        name: "Hand-Painted Wall Pieces",
-        price: 650,
-        stock: 10,
-        image: "handpainted_wallpieces.jpeg"
-      }
-    ],
-
-    "Beauty & Skincare": [
-      {
-        name: "Handmade Herbal Soaps",
-        price: 180,
-        stock: 25,
-        image: "handmade_herbal_soaps.jpg"
-      },
-      {
-        name: "Organic Lip Balms",
-        price: 150,
-        stock: 20,
-        image: "organic_lipbalms.jpeg"
-      },
-      {
-        name: "Natural Oil & Scrub Collection",
-        price: 350,
-        stock: 12,
-        image: "natural_oil_scrubs.jpeg"
-      }
-    ],
-
-    "Art & Paintings": [
-      {
-        name: "Madhubani & Warli Artwork",
-        price: 1800,
-        stock: 5,
-        image: "madhubani_warli_folkarts.jpeg"
-      },
-      {
-        name: "Handmade Canvas Painting",
-        price: 2200,
-        stock: 4,
-        image: "canvaspaintings.jpeg"
-      },
-      {
-        name: "Handcrafted Resin Art",
-        price: 650,
-        stock: 12,
-        image: "resin_arts.jpeg"
-      }
-    ]
-
-  };
+    const salesTotal = document.getElementById("salesTotal");
+    const salesSubtitle = document.getElementById("salesSubtitle");
+    const currentDate = document.getElementById("currentDate");
 
 
- 
-  // 6. GENERATE PRODUCT CARDS
+    // =====================================
+    // DISPLAY CURRENT DATE
+    // =====================================
 
-  const productsGrid = document.getElementById("productsGrid");
+    if (currentDate) {
 
-  function displayProducts() {
+        currentDate.textContent = new Date().toLocaleDateString(
+            "en-IN",
+            {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+        );
 
-    if (!productsGrid) return;
-
-    const selectedCategory = localStorage.getItem("sellerCategory");
-    const selectedSpecialty = localStorage.getItem("sellerSpecialty");
-
-    productsGrid.innerHTML = "";
-
-    // Get products saved through Add Product / Edit Product
-    let savedProducts = [];
-
-    try {
-      savedProducts = JSON.parse(
-        localStorage.getItem("startupSakhiProducts")
-      ) || [];
-    } catch (error) {
-      savedProducts = [];
     }
 
-    // Show only published products belonging to seller's category
-    const publishedProducts = savedProducts.filter(product =>
-      product.status === "published" &&
-      product.category === selectedCategory
+
+    // =====================================
+    // LOAD SELLER BUSINESS PROFILE
+    // =====================================
+
+    async function loadSellerProfile() {
+
+        try {
+
+            const response = await fetch(
+                "/store/seller/business-profile/get/",
+                {
+                    method: "GET",
+                    credentials: "same-origin"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error("Unable to load seller profile");
+            }
+
+            const profile = data.profile;
+
+            if (!profile) return;
+
+            const sellerName = profile.seller_name || "Seller";
+            if (dashboardSellerName) {
+                dashboardSellerName.textContent = sellerName;
+            }
+
+            if (dashboardProfileName) {
+                dashboardProfileName.textContent = sellerName;
+            }
+
+            if (dashboardAvatar) {
+                dashboardAvatar.textContent = sellerName
+                    .trim()
+                    .charAt(0)
+                    .toUpperCase();
+            }
+
+        } catch (error) {
+
+            console.error("Seller Profile Error:", error);
+
+        }
+
+    }
+
+
+    // =====================================
+    // DISPLAY SELLER PRODUCTS
+    // =====================================
+
+    async function displayProducts() {
+
+        if (!productsGrid) return;
+
+        productsGrid.innerHTML = `
+            <p>Loading your products...</p>
+        `;
+
+        try {
+
+            const response = await fetch(
+                "/store/seller/products/get/",
+                {
+                    method: "GET",
+                    credentials: "same-origin"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || "Unable to fetch products"
+                );
+            }
+
+            const products = data.products || [];
+
+            // =====================================
+            // UPDATE ACTIVE PRODUCT COUNT
+            // =====================================
+
+            if (dashboardProducts) {
+
+                dashboardProducts.textContent =
+                    data.active_products ?? 0;
+
+            }
+
+            // =====================================
+            // NO PRODUCTS
+            // =====================================
+
+            if (products.length === 0) {
+
+                productsGrid.innerHTML = `
+                    <p>You haven't added any products yet.</p>
+                `;
+
+                return;
+            }
+
+            // =====================================
+            // DISPLAY PRODUCTS
+            // =====================================
+
+            productsGrid.innerHTML = products.map(product => {
+
+                const image = product.images && product.images.length > 0
+                    ? product.images[0]
+                    : "../../assets/seller_dashboard/images/no-image.png";
+
+                return `
+
+                    <div class="product-card">
+
+                        <div class="product-image-wrapper">
+
+                            <img
+                                src="${image}"
+                                alt="${product.name}"
+                                class="product-image"
+                                onerror="this.style.display='none'"
+                            >
+
+                        </div>
+
+                        <div class="product-details">
+
+                            <h3 class="product-name">
+                                ${product.name}
+                            </h3>
+
+                            <p class="product-price">
+                                ₹${product.selling_price}
+                            </p>
+
+                            <p class="product-stock">
+                                Stock: ${product.stock_quantity}
+                            </p>
+
+                            <p class="product-category">
+                                ${product.category}
+                            </p>
+
+                            <span class="product-status status-${product.status}">
+                                ${product.status}
+                            </span>
+
+                            <a
+                                href="edit_product.html?id=${product.id}"
+                                class="edit-product-btn"
+                            >
+                                Edit Product
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+        } catch (error) {
+
+            console.error(
+                "Seller Dashboard Product Error:",
+                error
+            );
+
+            productsGrid.innerHTML = `
+                <p>Unable to load products. Please try again.</p>
+            `;
+
+        }
+
+    }
+
+
+    // =====================================
+    // INITIAL DASHBOARD VALUES
+    // =====================================
+
+    if (dashboardSales) {
+        dashboardSales.textContent = "₹0";
+    }
+
+    if (dashboardOrders) {
+        dashboardOrders.textContent = "0";
+    }
+
+    if (dashboardPendingOrders) {
+        dashboardPendingOrders.textContent = "0";
+    }
+
+    if (salesTotal) {
+        salesTotal.textContent = "₹0";
+    }
+
+    if (salesSubtitle) {
+        salesSubtitle.textContent = "Sales data will appear here";
+    }
+
+
+    // =====================================
+    // LOAD DASHBOARD DATA
+    // =====================================
+
+    loadSellerProfile();
+
+    displayProducts();
+
+
+    // =====================================
+    // MY PRODUCTS SUBMENU TOGGLE
+    // =====================================
+
+    const productsMenuToggle = document.getElementById(
+        "productsMenuToggle"
     );
 
-    // Use seller products if available, otherwise show demo products
-    let productsToDisplay;
+    if (productsMenuToggle) {
 
-    if (publishedProducts.length > 0) {
+        productsMenuToggle.addEventListener("click", function () {
 
-      productsToDisplay = publishedProducts.map(product => ({
-        id: product.id,
-        name: product.productName,
-        price: Number(product.sellingPrice) || 0,
-        stock: Number(product.stockQuantity) || 0,
-        image: product.imageData?.[0]?.data || null,
-        isSellerProduct: true,
-        imageNames: product.imageNames || []
-      }));
+            const navGroup = this.closest(".nav-group");
 
-    } else {
+            if (navGroup) {
 
-      productsToDisplay = (demoProducts[selectedCategory] || []).map(product => ({
-        ...product,
-        isSellerProduct: false
-      }));
+                navGroup.classList.toggle("open");
+
+                this.setAttribute(
+                    "aria-expanded",
+                    navGroup.classList.contains("open")
+                );
+
+            }
+
+        });
 
     }
 
-    if (productsToDisplay.length === 0) {
-      productsGrid.innerHTML =
-        "<p>No products available for this category yet.</p>";
-      return;
-    }
-
-    productsToDisplay.forEach(product => {
-
-      const card = document.createElement("div");
-      card.className = "product-card";
-
-      // IMAGE CONTAINER
-      const imageContainer = document.createElement("div");
-      imageContainer.className = "product-placeholder";
-
-     if (product.image) {
-
-  const img = document.createElement("img");
-
-  img.src = product.isSellerProduct
-    ? product.image
-    : imagePath + product.image;
-
-  img.alt = product.name;
-
-  img.addEventListener("error", () => {
-    img.remove();
-    imageContainer.textContent = "Product photo unavailable";
-    imageContainer.style.display = "flex";
-    imageContainer.style.alignItems = "center";
-    imageContainer.style.justifyContent = "center";
-    imageContainer.style.fontSize = "12px";
-    imageContainer.style.color = "#907984";
-  });
-
-  imageContainer.appendChild(img);
-
-} else {
-
-  imageContainer.textContent = "Product photo";
-  imageContainer.style.display = "flex";
-  imageContainer.style.alignItems = "center";
-  imageContainer.style.justifyContent = "center";
-  imageContainer.style.color = "#907984";
-  imageContainer.style.fontSize = "12px";
-
-}
-      // PRODUCT INFORMATION
-      const info = document.createElement("div");
-      info.className = "product-info";
-
-      const name = document.createElement("h3");
-      name.textContent = product.name;
-
-      const price = document.createElement("p");
-      price.textContent =
-        "₹" + product.price.toLocaleString("en-IN");
-
-      const stock = document.createElement("span");
-
-      stock.textContent =
-        `In Stock · ${product.stock} pieces`;
-
-      info.appendChild(name);
-      info.appendChild(price);
-      info.appendChild(stock);
-
-      // EDIT BUTTON
-      const editButton = document.createElement("button");
-      editButton.className = "edit-product";
-
-      if (product.isSellerProduct) {
-
-        editButton.textContent = "Edit →";
-
-        editButton.addEventListener("click", () => {
-          window.location.href =
-            "edit_product.html?id=" +
-            encodeURIComponent(product.id);
-        });
-
-      } else {
-
-        editButton.textContent = "View Products →";
-
-        editButton.addEventListener("click", () => {
-          window.location.href = "my_products.html";
-        });
-
-      }
-
-      card.appendChild(imageContainer);
-      card.appendChild(info);
-      card.appendChild(editButton);
-
-      productsGrid.appendChild(card);
-
-    });
-
-    console.log("Dashboard category:", selectedCategory);
-    console.log("Dashboard specialty:", selectedSpecialty);
-    console.log("Published seller products:", publishedProducts);
-
-  }
-
-  displayProducts();
-
-
-  // =========================================
-// MY PRODUCTS SUBMENU
-// =========================================
-
-const productsMenuToggle = document.getElementById("productsMenuToggle");
-const productsNavGroup = productsMenuToggle?.closest(".nav-group");
-
-if (productsMenuToggle && productsNavGroup) {
-
-  productsMenuToggle.addEventListener("click", () => {
-
-    const isOpen = productsNavGroup.classList.toggle("open");
-
-    productsMenuToggle.setAttribute("aria-expanded", isOpen);
-
-  });
-
-}
+});

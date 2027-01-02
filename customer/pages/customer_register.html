@@ -28,9 +28,10 @@
   <header class="site-header">
     <div class="site-header-inner">
 
-      <a href="index.html" class="site-logo">
-        <img src="../../assets/customer_home/logo/arcticons_lotus.png"
+      <a href="/" class="site-logo">
+        <img src="../../assets/seller_landing/logo/arcticons_lotus.png"
              alt="StartupSakhi Logo">
+        <span>StartupSakhi</span>
       </a>
 
       <button class="site-menu-toggle" id="menuToggle"
@@ -39,24 +40,8 @@
       </button>
 
       <nav class="site-nav" id="siteNav">
-        <a href="index.html">Home</a>
-        <a href="categories.html">Categories</a>
-        <a href="wishlist.html">Wishlist</a>
-        <a href="my_orders.html">My Orders</a>
+        <a href="/">Back</a>
       </nav>
-
-      <div class="site-actions">
-        <a href="cart.html" class="cart-link" aria-label="Cart">
-          <i class="fas fa-shopping-bag"></i>
-          <span class="cart-count" id="cartCount">0</span>
-        </a>
-
-        <a href="login.html" class="user-link" aria-label="Account">
-          <i class="far fa-user"></i>
-        </a>
-
-        <a href="login.html" class="site-login-btn">Login</a>
-      </div>
 
     </div>
   </header>
@@ -70,8 +55,8 @@
       <h1>Create Your Account</h1>
 
       <p>
-        Join our community and discover beautiful creations
-        made by talented women entrepreneurs.
+        Join our community and discover opportunities
+        to shop, connect and grow with women entrepreneurs.
       </p>
     </div>
   </section>
@@ -89,11 +74,13 @@
 
         <h2>Join StartupSakhi</h2>
 
-        <p>Create your customer account to start shopping.</p>
+        <p>Create your account and become part of our community.</p>
       </div>
 
 
       <form id="registerForm">
+
+        {% csrf_token %}
 
         <div class="register-form-grid">
 
@@ -103,6 +90,7 @@
 
             <div class="input-wrapper">
               <i class="far fa-user"></i>
+
               <input
                 type="text"
                 id="fullName"
@@ -115,12 +103,37 @@
           </div>
 
 
+          <!-- ACCOUNT TYPE -->
+          <div class="form-group">
+            <label for="role">Account Type</label>
+
+            <div class="input-wrapper">
+              <i class="fas fa-user-tag"></i>
+
+              <select
+                id="role"
+                name="role"
+                required>
+
+                <option value="" disabled selected>
+                  Select your account type
+                </option>
+
+                <option value="customer">Customer</option>
+                <option value="seller">Seller</option>
+
+              </select>
+            </div>
+          </div>
+
+
           <!-- EMAIL -->
           <div class="form-group">
             <label for="email">Email Address</label>
 
             <div class="input-wrapper">
               <i class="far fa-envelope"></i>
+
               <input
                 type="email"
                 id="email"
@@ -138,6 +151,7 @@
 
             <div class="input-wrapper">
               <i class="fas fa-phone"></i>
+
               <input
                 type="tel"
                 id="phone"
@@ -167,10 +181,14 @@
                 required
                 autocomplete="new-password">
 
-              <button type="button" class="toggle-password"
-                      data-target="password"
-                      aria-label="Show password">
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="password"
+                aria-label="Show password">
+
                 <i class="far fa-eye"></i>
+
               </button>
             </div>
 
@@ -194,10 +212,14 @@
                 required
                 autocomplete="new-password">
 
-              <button type="button" class="toggle-password"
-                      data-target="confirmPassword"
-                      aria-label="Show password">
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="confirmPassword"
+                aria-label="Show password">
+
                 <i class="far fa-eye"></i>
+
               </button>
             </div>
           </div>
@@ -219,7 +241,8 @@
 
 
         <!-- MESSAGE -->
-        <p id="registerMessage" class="register-message"
+        <p id="registerMessage"
+           class="register-message"
            role="alert"></p>
 
 
@@ -242,12 +265,14 @@
         <span>OR</span>
       </div>
 
+
+      <!-- SELLER NOTE -->
       <div class="seller-note">
         <i class="fas fa-store"></i>
 
         <p>
-          Want to sell your products?
-          <span>Visit our separate Seller Registration process.</span>
+          Have a business to grow?
+          <span>Select Seller as your account type above.</span>
         </p>
       </div>
 
@@ -257,48 +282,61 @@
 
 
   <!-- FOOTER -->
-  <footer class="site-footer">
+  
+<!-- CUSTOMER FOOTER -->
+ <!--
+<footer class="site-footer">
     <div class="container">
 
-      <div class="footer-grid">
+        <div class="footer-grid">
 
-        <div class="footer-brand">
-          <h3>StartupSakhi</h3>
-          <p>
-            Supporting women entrepreneurs, one handmade
-            creation at a time.
-          </p>
+            
+            <div class="footer-brand">
+                <h2>StartupSakhi</h2>
+                <p>A little support for big dreams.</p>
+            </div>
+
+            
+            <div class="footer-col">
+                <h4>EXPLORE</h4>
+                <a href="index.html">Home</a>
+                <a href="categories.html">Shop Categories</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="my_orders.html">My Orders</a>
+            </div>
+
+            
+            <div class="footer-col">
+                <h4>ACCOUNT</h4>
+                <a href="login.html">Login</a>
+                <a href="register.html">Create Account</a>
+                <a href="cart.html">My Cart</a>
+            </div>
+
+            
+            <div class="footer-col">
+                <h4>CONNECT</h4>
+                <a href="#">Help Centre</a>
+                <a href="#">Contact Us</a>
+                <a href="mailto:hello@startupsakhi.com">
+                    hello@startupsakhi.com
+                </a>
+            </div>
+
         </div>
 
-        <div class="footer-col">
-          <h4>SHOP</h4>
-          <a href="categories.html">Categories</a>
-          <a href="wishlist.html">Wishlist</a>
-          <a href="my_orders.html">My Orders</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>ACCOUNT</h4>
-          <a href="login.html">Login</a>
-          <a href="customer_register.html">Create Account</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>SUPPORT</h4>
-          <a href="#">Help Centre</a>
-          <a href="#">Contact Us</a>
-        </div>
-
-      </div>
-
-      <p class="footer-note">
-        © 2026 StartupSakhi. All rights reserved.
-      </p>
+        
+        <p class="footer-note">
+            © 2026 StartupSakhi&nbsp;&nbsp;·&nbsp;&nbsp;
+            Made for small businesses with big dreams
+        </p>
 
     </div>
-  </footer>
+</footer>
+-->
 
 
+  <!-- JAVASCRIPT -->
   <script src="../../js/customer_common.js"></script>
   <script src="../../js/register.js"></script>
 

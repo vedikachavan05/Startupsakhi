@@ -1,401 +1,364 @@
 
 /* =========================================================
    StartupSakhi — Seller Account JavaScript
-   File: js/seller_account.js
-
-   Handles:
-   1. Password visibility toggle
-   2. Full name validation
-   3. Email validation
-   4. Indian phone number validation
-   5. Password validation
-   6. Confirm password validation
-   7. Terms and conditions validation
-   8. Saving account details
-   9. Moving to the Business Information page
-   ========================================================= */
+   Connected to Django Backend
+========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // -------------------------------------------------------
-  // 1. GET FORM ELEMENTS
-  // -------------------------------------------------------
+    const accountForm = document.getElementById("sellerAccountForm");
 
-  const accountForm = document.getElementById("sellerAccountForm");
+    if (!accountForm) return;
 
-  if (!accountForm) return;
+    const fullName = document.getElementById("fullName");
+    const email = document.getElementById("email");
+    const phone = document.getElementById("phone");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const terms = document.getElementById("terms");
 
-  const fullName = document.getElementById("fullName");
-  const email = document.getElementById("email");
-  const phone = document.getElementById("phone");
-  const password = document.getElementById("password");
-  const confirmPassword = document.getElementById("confirmPassword");
-  const terms = document.getElementById("terms");
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const phoneError = document.getElementById("phoneError");
+    const passwordError = document.getElementById("passwordError");
+    const confirmError = document.getElementById("confirmError");
+    const termsError = document.getElementById("termsError");
 
-  const nameError = document.getElementById("nameError");
-  const emailError = document.getElementById("emailError");
-  const phoneError = document.getElementById("phoneError");
-  const passwordError = document.getElementById("passwordError");
-  const confirmError = document.getElementById("confirmError");
-  const termsError = document.getElementById("termsError");
-
-  const formMessage = document.getElementById("formMessage");
+    const formMessage = document.getElementById("formMessage");
+    const submitButton = accountForm.querySelector('[type="submit"]');
 
 
-  // -------------------------------------------------------
-  // 2. SHOW / HIDE PASSWORD
-  // -------------------------------------------------------
+    // =====================================
+    // 1. PASSWORD VISIBILITY
+    // =====================================
 
-  const passwordButtons = document.querySelectorAll(".toggle-password");
+    document.querySelectorAll(".toggle-password").forEach(button => {
 
-  passwordButtons.forEach((button) => {
+        button.addEventListener("click", () => {
 
-    button.addEventListener("click", () => {
+            const targetInput = document.getElementById(button.dataset.target);
 
-      const targetId = button.dataset.target;
-      const targetInput = document.getElementById(targetId);
+            if (!targetInput) return;
 
-      if (!targetInput) return;
+            const show = targetInput.type === "password";
 
-      const isPassword = targetInput.type === "password";
+            targetInput.type = show ? "text" : "password";
+            button.textContent = show ? "◎" : "◉";
 
-      targetInput.type = isPassword ? "text" : "password";
+            button.setAttribute(
+                "aria-label",
+                show ? "Hide password" : "Show password"
+            );
 
-      button.textContent = isPassword ? "◎" : "◉";
-
-      button.setAttribute(
-        "aria-label",
-        isPassword ? "Hide password" : "Show password"
-      );
+        });
 
     });
 
-  });
 
+    // =====================================
+    // 2. ERROR HELPER
+    // =====================================
 
-  // -------------------------------------------------------
-  // 3. ERROR MESSAGE HELPER
-  // -------------------------------------------------------
+    function showError(input, errorElement, message) {
 
-  function showError(input, errorElement, message) {
-
-    errorElement.textContent = message;
-
-    input.classList.toggle("input-error", Boolean(message));
-
-  }
-
-
-  // -------------------------------------------------------
-  // 4. CLEAR ERROR MESSAGES
-  // -------------------------------------------------------
-
-  function clearErrors() {
-
-    showError(fullName, nameError, "");
-    showError(email, emailError, "");
-    showError(phone, phoneError, "");
-    showError(password, passwordError, "");
-    showError(confirmPassword, confirmError, "");
-
-    termsError.textContent = "";
-    formMessage.textContent = "";
-
-  }
-
-
-  // -------------------------------------------------------
-  // 5. VALIDATE FULL NAME
-  // -------------------------------------------------------
-
-  function validateName() {
-
-    const name = fullName.value.trim();
-
-    if (name === "") {
-      showError(fullName, nameError, "Please enter your full name.");
-      return false;
-    }
-
-    if (name.length < 2) {
-      showError(fullName, nameError, "Name must contain at least 2 characters.");
-      return false;
-    }
-
-    showError(fullName, nameError, "");
-    return true;
-
-  }
-
-
-  // -------------------------------------------------------
-  // 6. VALIDATE EMAIL
-  // -------------------------------------------------------
-
-  function validateEmail() {
-
-    const emailValue = email.value.trim();
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (emailValue === "") {
-      showError(email, emailError, "Please enter your email address.");
-      return false;
-    }
-
-    if (!emailPattern.test(emailValue)) {
-      showError(email, emailError, "Please enter a valid email address.");
-      return false;
-    }
-
-    showError(email, emailError, "");
-    return true;
-
-  }
-
-
-  // -------------------------------------------------------
-  // 7. VALIDATE INDIAN PHONE NUMBER
-  // -------------------------------------------------------
-
-  function validatePhone() {
-
-    const phoneValue = phone.value.replace(/\D/g, "");
-
-    phone.value = phoneValue;
-
-    const phonePattern = /^[6-9]\d{9}$/;
-
-    if (phoneValue === "") {
-      showError(phone, phoneError, "Please enter your phone number.");
-      return false;
-    }
-
-    if (!phonePattern.test(phoneValue)) {
-      showError(phone, phoneError, "Enter a valid 10-digit Indian mobile number.");
-      return false;
-    }
-
-    showError(phone, phoneError, "");
-    return true;
-
-  }
-
-
-  // -------------------------------------------------------
-  // 8. VALIDATE PASSWORD
-  // -------------------------------------------------------
-
-  function validatePassword() {
-
-    const passwordValue = password.value;
-
-    if (passwordValue === "") {
-      showError(password, passwordError, "Please create a password.");
-      return false;
-    }
-
-    if (passwordValue.length < 8) {
-      showError(password, passwordError, "Password must contain at least 8 characters.");
-      return false;
-    }
-
-    if (!/\d/.test(passwordValue)) {
-      showError(password, passwordError, "Password must contain at least one number.");
-      return false;
-    }
-
-    showError(password, passwordError, "");
-    return true;
-
-  }
-
-
-  // -------------------------------------------------------
-  // 9. VALIDATE CONFIRM PASSWORD
-  // -------------------------------------------------------
-
-  function validateConfirmPassword() {
-
-    const confirmValue = confirmPassword.value;
-
-    if (confirmValue === "") {
-      showError(confirmPassword, confirmError, "Please re-enter your password.");
-      return false;
-    }
-
-    if (confirmValue !== password.value) {
-      showError(confirmPassword, confirmError, "Passwords do not match.");
-      return false;
-    }
-
-    showError(confirmPassword, confirmError, "");
-    return true;
-
-  }
-
-
-  // -------------------------------------------------------
-  // 10. VALIDATE TERMS AND CONDITIONS
-  // -------------------------------------------------------
-
-  function validateTerms() {
-
-    if (!terms.checked) {
-      termsError.textContent = "Please accept the Terms and Conditions.";
-      return false;
-    }
-
-    termsError.textContent = "";
-    return true;
-
-  }
-
-
-  // -------------------------------------------------------
-  // 11. PHONE INPUT — ALLOW ONLY 10 DIGITS
-  // -------------------------------------------------------
-
-  phone.addEventListener("input", () => {
-
-    phone.value = phone.value.replace(/\D/g, "").slice(0, 10);
-
-    if (phone.value.length === 10) {
-      validatePhone();
-    } else {
-      showError(phone, phoneError, "");
-    }
-
-  });
-
-
-  // -------------------------------------------------------
-  // 12. LIVE PASSWORD MATCH CHECK
-  // -------------------------------------------------------
-
-  confirmPassword.addEventListener("input", () => {
-
-    if (confirmPassword.value !== "") {
-      validateConfirmPassword();
-    } else {
-      showError(confirmPassword, confirmError, "");
-    }
-
-  });
-
-
-  // -------------------------------------------------------
-  // 13. CLEAR FIELD ERRORS WHILE TYPING
-  // -------------------------------------------------------
-
-  fullName.addEventListener("input", () => {
-    if (fullName.value.trim() !== "") {
-      showError(fullName, nameError, "");
-    }
-  });
-
-  email.addEventListener("input", () => {
-    if (email.value.trim() !== "") {
-      showError(email, emailError, "");
-    }
-  });
-
-  password.addEventListener("input", () => {
-
-    if (password.value !== "") {
-      validatePassword();
-    }
-
-    if (confirmPassword.value !== "") {
-      validateConfirmPassword();
-    }
-
-  });
-
-
-  // -------------------------------------------------------
-  // 14. FORM SUBMISSION
-  // -------------------------------------------------------
-
-  accountForm.addEventListener("submit", (event) => {
-
-    event.preventDefault();
-
-    clearErrors();
-
-    // Validate every field
-    const isNameValid = validateName();
-    const isEmailValid = validateEmail();
-    const isPhoneValid = validatePhone();
-    const isPasswordValid = validatePassword();
-    const isConfirmValid = validateConfirmPassword();
-    const areTermsAccepted = validateTerms();
-
-    // Stop if any validation fails
-    if (
-      !isNameValid ||
-      !isEmailValid ||
-      !isPhoneValid ||
-      !isPasswordValid ||
-      !isConfirmValid ||
-      !areTermsAccepted
-    ) {
-
-      formMessage.textContent = "Please correct the highlighted fields.";
-      formMessage.classList.add("error-message");
-
-      return;
+        errorElement.textContent = message;
+        input.classList.toggle("input-error", Boolean(message));
 
     }
 
 
-    // -----------------------------------------------------
-    // 15. SAVE ACCOUNT DETAILS
-    // -----------------------------------------------------
+    function clearErrors() {
 
-    const accountDetails = {
+        showError(fullName, nameError, "");
+        showError(email, emailError, "");
+        showError(phone, phoneError, "");
+        showError(password, passwordError, "");
+        showError(confirmPassword, confirmError, "");
 
-      fullName: fullName.value.trim(),
-      email: email.value.trim(),
-      phone: phone.value.trim()
+        termsError.textContent = "";
+        formMessage.textContent = "";
 
-    };
-
-    try {
-
-      // Save non-sensitive account details only.
-      // Never store passwords in localStorage.
-
-      localStorage.setItem(
-        "sellerAccountDetails",
-        JSON.stringify(accountDetails)
-      );
-
-    } catch (error) {
-
-      formMessage.textContent = "Unable to save your details. Please try again.";
-      formMessage.classList.add("error-message");
-
-      return;
+        formMessage.classList.remove("error-message", "success-message");
 
     }
 
 
-    // -----------------------------------------------------
-    // 16. SUCCESS MESSAGE AND NEXT PAGE
-    // -----------------------------------------------------
+    // =====================================
+    // 3. VALIDATION
+    // =====================================
 
-    formMessage.textContent = "Account details saved successfully!";
-    formMessage.classList.remove("error-message");
-    formMessage.classList.add("success-message");
+    function validateName() {
 
-    // Move to Business Information page
-    setTimeout(() => {
+        const value = fullName.value.trim();
 
-      window.location.href = "business_info.html";
+        if (value.length < 2) {
+            showError(fullName, nameError, "Please enter your full name.");
+            return false;
+        }
 
-    }, 700);
+        showError(fullName, nameError, "");
+        return true;
 
-  });
+    }
+
+
+    function validateEmail() {
+
+        const value = email.value.trim();
+        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!pattern.test(value)) {
+            showError(email, emailError, "Please enter a valid email address.");
+            return false;
+        }
+
+        showError(email, emailError, "");
+        return true;
+
+    }
+
+
+    function validatePhone() {
+
+        const value = phone.value.replace(/\D/g, "");
+        phone.value = value;
+
+        if (!/^[6-9]\d{9}$/.test(value)) {
+            showError(phone, phoneError, "Enter a valid 10-digit Indian mobile number.");
+            return false;
+        }
+
+        showError(phone, phoneError, "");
+        return true;
+
+    }
+
+
+    function validatePassword() {
+
+        const value = password.value;
+
+        if (value.length < 8 || !/\d/.test(value)) {
+            showError(
+                password,
+                passwordError,
+                "Use at least 8 characters, including a number."
+            );
+            return false;
+        }
+
+        showError(password, passwordError, "");
+        return true;
+
+    }
+
+
+    function validateConfirmPassword() {
+
+        if (!confirmPassword.value || confirmPassword.value !== password.value) {
+
+            showError(
+                confirmPassword,
+                confirmError,
+                "Passwords do not match."
+            );
+
+            return false;
+
+        }
+
+        showError(confirmPassword, confirmError, "");
+        return true;
+
+    }
+
+
+    function validateTerms() {
+
+        if (!terms.checked) {
+            termsError.textContent = "Please accept the Terms and Conditions.";
+            return false;
+        }
+
+        termsError.textContent = "";
+        return true;
+
+    }
+
+
+    // =====================================
+    // 4. INPUT EVENTS
+    // =====================================
+
+    phone.addEventListener("input", () => {
+
+        phone.value = phone.value.replace(/\D/g, "").slice(0, 10);
+
+        if (phone.value.length === 10) {
+            validatePhone();
+        } else {
+            showError(phone, phoneError, "");
+        }
+
+    });
+
+
+    fullName.addEventListener("input", () => {
+        if (fullName.value.trim()) {
+            showError(fullName, nameError, "");
+        }
+    });
+
+
+    email.addEventListener("input", () => {
+        if (email.value.trim()) {
+            showError(email, emailError, "");
+        }
+    });
+
+
+    password.addEventListener("input", () => {
+
+        if (password.value) validatePassword();
+
+        if (confirmPassword.value) validateConfirmPassword();
+
+    });
+
+
+    confirmPassword.addEventListener("input", () => {
+
+        if (confirmPassword.value) {
+            validateConfirmPassword();
+        } else {
+            showError(confirmPassword, confirmError, "");
+        }
+
+    });
+
+
+    // =====================================
+    // 5. CSRF TOKEN
+    // =====================================
+
+    function getCSRFToken() {
+
+        const cookies = document.cookie.split(";");
+
+        for (let cookie of cookies) {
+
+            cookie = cookie.trim();
+
+            if (cookie.startsWith("csrftoken=")) {
+                return decodeURIComponent(cookie.substring("csrftoken=".length));
+            }
+
+        }
+
+        return null;
+
+    }
+
+
+    // =====================================
+    // 6. SUBMIT FORM TO DJANGO
+    // =====================================
+
+    accountForm.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        clearErrors();
+
+        const valid =
+            validateName() &&
+            validateEmail() &&
+            validatePhone() &&
+            validatePassword() &&
+            validateConfirmPassword() &&
+            validateTerms();
+
+        if (!valid) {
+
+            formMessage.textContent = "Please correct the highlighted fields.";
+            formMessage.classList.add("error-message");
+
+            return;
+
+        }
+
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Saving...";
+
+
+        try {
+
+            // Obtain CSRF cookie
+            await fetch("/store/seller/products/csrf/", {
+                method: "GET",
+                credentials: "same-origin"
+            });
+
+            const csrfToken = getCSRFToken();
+
+            if (!csrfToken) {
+                throw new Error("Security token unavailable. Please refresh the page.");
+            }
+
+
+            // Send public identity details to Django
+            const response = await fetch("/store/seller/profile/save/", {
+
+                method: "POST",
+
+                credentials: "same-origin",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": csrfToken
+                },
+
+                body: JSON.stringify({
+
+                    fullName: fullName.value.trim(),
+                    email: email.value.trim(),
+                    phone: phone.value.trim()
+
+                })
+
+            });
+
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Unable to save your profile.");
+            }
+
+
+            // Success
+            formMessage.textContent = "Your seller identity has been saved!";
+            formMessage.classList.add("success-message");
+
+            // Continue to business profile creation
+            setTimeout(() => {
+
+                window.location.href = "business_info.html";
+
+            }, 700);
+
+
+        } catch (error) {
+
+            formMessage.textContent = error.message || "Something went wrong. Please try again.";
+            formMessage.classList.add("error-message");
+
+            submitButton.disabled = false;
+            submitButton.innerHTML = 'Create Account <span>→</span>';
+
+        }
+
+    });
 
 });

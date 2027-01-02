@@ -1,6 +1,7 @@
 
 /* =====================================================
    STARTUPSAKHI — MANAGE PRODUCTS JS
+   DATABASE CONNECTED VERSION
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -24,6 +25,24 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    // Django API URLs
+    const PRODUCTS_API = "/store/admin/products/";
+
+    let products = [];
+
+    // =====================================
+    // CSRF TOKEN
+    // =====================================
+
+    function getCSRFToken() {
+
+        const cookie = document.cookie
+            .split("; ")
+            .find(row => row.startsWith("csrftoken="));
+
+        return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
+
+    }
 
     // =====================================
     // SAFE HTML
@@ -31,33 +50,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function escapeHTML(value) {
 
-        return String(value ?? "").replace(/[&<>"']/g, function (character) {
-
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-            }[character];
-
-        });
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
 
     }
-
-
-    // =====================================
-    // GET PRODUCT ROWS
-    // =====================================
-
-    function getProductRows() {
-
-        return Array.from(
-            productTableBody.querySelectorAll("tr[data-status]")
-        );
-
-    }
-
 
     // =====================================
     // UPDATE STATISTICS
@@ -65,55 +66,36 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function updateStatistics() {
 
-        const rows = getProductRows();
-
-        let pending = 0;
-        let approved = 0;
-        let rejected = 0;
-
-        rows.forEach(function (row) {
-
-            const status = row.dataset.status;
-
-            if (status === "pending") pending++;
-            else if (status === "approved") approved++;
-            else if (status === "rejected") rejected++;
-
-        });
-
         if (totalProducts) {
-            totalProducts.textContent = rows.length;
+            totalProducts.textContent = products.length;
         }
 
         if (pendingProducts) {
-            pendingProducts.textContent = pending;
+            pendingProducts.textContent =
+                products.filter(p => p.status === "pending").length;
         }
 
         if (approvedProducts) {
-            approvedProducts.textContent = approved;
+            approvedProducts.textContent =
+                products.filter(p => p.status === "approved").length;
         }
 
         if (rejectedProducts) {
-            rejectedProducts.textContent = rejected;
+            rejectedProducts.textContent =
+                products.filter(p => p.status === "rejected").length;
         }
 
     }
 
-
     // =====================================
-    // UPDATE ACTION BUTTONS
+    // UPDATE PRODUCT ACTIONS
     // =====================================
 
-    function updateProductActions(row) {
-
-        const status = row.dataset.status;
-        const actionsCell = row.querySelector(".product-actions");
-
-        if (!actionsCell) return;
+    function getProductActions(status) {
 
         if (status === "pending") {
 
-            actionsCell.innerHTML = `
+            return `
                 <button type="button"
                     class="product-action-btn accept-btn"
                     data-action="accept">
@@ -133,61 +115,167 @@ document.addEventListener("DOMContentLoaded", function () {
                 </button>
             `;
 
-        } else {
+        }
 
-            actionsCell.innerHTML = `
-                <button type="button"
-                    class="product-action-btn view-btn"
-                    data-action="view">
-                    View
-                </button>
+        return `
+            <button type="button"
+                class="product-action-btn view-btn"
+                data-action="view">
+                View
+            </button>
 
-                <button type="button"
-                    class="product-action-btn remove-btn"
-                    data-action="remove">
-                    Remove
-                </button>
+            <button type="button"
+                class="product-action-btn remove-btn"
+                data-action="remove">
+                Remove
+            </button>
+        `;
+
+    }
+
+    // =====================================
+    // RENDER PRODUCTS
+    // =====================================
+
+    function renderProducts() {
+
+        productTableBody.innerHTML = "";
+
+        if (products.length === 0) {
+
+            productTableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" style="text-align:center;padding:25px;">
+                        No products have been submitted yet.
+                    </td>
+                </tr>
+            `;
+
+            updateStatistics();
+
+            if (productEmptyMessage) {
+                productEmptyMessage.hidden = true;
+            }
+
+            return;
+        }
+
+        products.forEach(product => {
+
+            const row = document.createElement("tr");
+
+            row.dataset.id = product.id;
+            row.dataset.status = product.status;
+            row.dataset.name = product.name;
+            row.dataset.seller = product.seller;
+            row.dataset.category = product.category;
+            row.dataset.price = product.price;
+            row.dataset.stock = product.stock;
+            row.dataset.description = product.description;
+            row.dataset.date = product.date;
+
+            const statusClass = escapeHTML(product.status);
+            const statusLabel = statusClass.charAt(0).toUpperCase()
+                + statusClass.slice(1);
+
+            row.innerHTML = `
+
+                <td>
+                    <div class="product-name-cell">
+
+                        <div class="product-placeholder">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+
+                        <div>
+                            <strong>${escapeHTML(product.name)}</strong>
+                            <span>Product ID: SS-P${product.id}</span>
+                        </div>
+
+                    </div>
+                </td>
+
+                <td>${escapeHTML(product.seller)}</td>
+
+                <td>${escapeHTML(product.category)}</td>
+
+                <td>₹${escapeHTML(product.price)}</td>
+
+                <td>${escapeHTML(product.stock)}</td>
+
+                <td>
+                    <span class="product-status ${statusClass}">
+                        ${escapeHTML(statusLabel)}
+                    </span>
+                </td>
+
+                <td>
+                    <div class="product-actions">
+                        ${getProductActions(product.status)}
+                    </div>
+                </td>
+
+            `;
+
+            productTableBody.appendChild(row);
+
+        });
+
+        updateStatistics();
+        filterProducts();
+
+    }
+
+    // =====================================
+    // LOAD PRODUCTS FROM DATABASE
+    // =====================================
+
+    async function loadProducts() {
+
+        try {
+
+            productTableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" style="text-align:center;padding:25px;">
+                        Loading products...
+                    </td>
+                </tr>
+            `;
+
+            const response = await fetch(PRODUCTS_API, {
+                method: "GET",
+                credentials: "same-origin"
+            });
+
+            if (!response.ok) {
+                throw new Error("Unable to load products. Please check admin login.");
+            }
+
+            const data = await response.json();
+
+            if (!data.success) {
+                throw new Error(data.message || "Unable to load products.");
+            }
+
+            products = data.products;
+
+            renderProducts();
+
+        } catch (error) {
+
+            console.error("Product loading error:", error);
+
+            productTableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" style="text-align:center;padding:25px;">
+                        Unable to load products. Please log in as Admin and try again.
+                    </td>
+                </tr>
             `;
 
         }
 
     }
-
-
-    // =====================================
-    // UPDATE STATUS BADGE
-    // =====================================
-
-    function updateStatusBadge(row) {
-
-        const statusCell = row.querySelector(".product-status");
-
-        if (!statusCell) return;
-
-        const status = row.dataset.status;
-
-        statusCell.className = "product-status " + status;
-
-        statusCell.textContent =
-            status.charAt(0).toUpperCase() + status.slice(1);
-
-    }
-
-
-    // =====================================
-    // CLOSE PRODUCT DETAILS
-    // =====================================
-
-    function closeProductDetails() {
-
-        productTableBody
-            .querySelectorAll(".product-detail-row")
-            .forEach(function (row) {
-                row.remove();
-            });
-
-    }
-
 
     // =====================================
     // FILTER PRODUCTS
@@ -203,23 +291,21 @@ document.addEventListener("DOMContentLoaded", function () {
             ? productStatusFilter.value
             : "all";
 
-        const rows = getProductRows();
+        const rows = productTableBody.querySelectorAll("tr[data-status]");
 
         let visibleCount = 0;
 
-        rows.forEach(function (row) {
+        rows.forEach(row => {
 
-            const name = row.dataset.name || "";
-            const seller = row.dataset.seller || "";
-            const category = row.dataset.category || "";
-            const price = row.dataset.price || "";
-            const stock = row.dataset.stock || "";
+            const searchableText = [
+                row.dataset.name,
+                row.dataset.seller,
+                row.dataset.category,
+                row.dataset.price,
+                row.dataset.stock
+            ].join(" ").toLowerCase();
 
-            const searchableText =
-                `${name} ${seller} ${category} ${price} ${stock}`.toLowerCase();
-
-            const matchesSearch =
-                searchableText.includes(searchText);
+            const matchesSearch = searchableText.includes(searchText);
 
             const matchesStatus =
                 selectedStatus === "all" ||
@@ -231,16 +317,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const detailRow = row.nextElementSibling;
 
-            if (
-                detailRow &&
-                detailRow.classList.contains("product-detail-row")
-            ) {
+            if (detailRow &&
+                detailRow.classList.contains("product-detail-row")) {
                 detailRow.hidden = !shouldShow;
             }
 
-            if (shouldShow) {
-                visibleCount++;
-            }
+            if (shouldShow) visibleCount++;
 
         });
 
@@ -250,6 +332,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+    // =====================================
+    // CLOSE PRODUCT DETAILS
+    // =====================================
+
+    function closeProductDetails() {
+
+        productTableBody
+            .querySelectorAll(".product-detail-row")
+            .forEach(row => row.remove());
+
+    }
 
     // =====================================
     // VIEW PRODUCT DETAILS
@@ -259,10 +352,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const existingDetail = row.nextElementSibling;
 
-        if (
-            existingDetail &&
-            existingDetail.classList.contains("product-detail-row")
-        ) {
+        if (existingDetail &&
+            existingDetail.classList.contains("product-detail-row")) {
 
             existingDetail.remove();
             return;
@@ -271,14 +362,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         closeProductDetails();
 
-        const name = escapeHTML(row.dataset.name);
-        const seller = escapeHTML(row.dataset.seller);
-        const category = escapeHTML(row.dataset.category);
-        const price = escapeHTML(row.dataset.price);
-        const stock = escapeHTML(row.dataset.stock);
-        const description = escapeHTML(row.dataset.description);
-        const date = escapeHTML(row.dataset.date);
-        const status = escapeHTML(row.dataset.status);
+        const product = products.find(
+            p => String(p.id) === row.dataset.id
+        );
+
+        if (!product) return;
 
         const detailRow = document.createElement("tr");
 
@@ -296,42 +384,47 @@ document.addEventListener("DOMContentLoaded", function () {
 
                         <div class="product-detail-item">
                             <span>Product Name</span>
-                            <strong>${name}</strong>
+                            <strong>${escapeHTML(product.name)}</strong>
                         </div>
 
                         <div class="product-detail-item">
                             <span>Seller Name</span>
-                            <strong>${seller}</strong>
+                            <strong>${escapeHTML(product.seller)}</strong>
                         </div>
 
                         <div class="product-detail-item">
                             <span>Category</span>
-                            <strong>${category}</strong>
+                            <strong>${escapeHTML(product.category)}</strong>
+                        </div>
+
+                        <div class="product-detail-item">
+                            <span>Subcategory</span>
+                            <strong>${escapeHTML(product.subcategory)}</strong>
                         </div>
 
                         <div class="product-detail-item">
                             <span>Product Price</span>
-                            <strong>₹${price}</strong>
+                            <strong>₹${escapeHTML(product.price)}</strong>
                         </div>
 
                         <div class="product-detail-item">
                             <span>Available Stock</span>
-                            <strong>${stock} units</strong>
+                            <strong>${escapeHTML(product.stock)} units</strong>
                         </div>
 
                         <div class="product-detail-item">
                             <span>Submission Date</span>
-                            <strong>${date}</strong>
+                            <strong>${escapeHTML(product.date)}</strong>
                         </div>
 
                         <div class="product-detail-item">
                             <span>Current Status</span>
-                            <strong>${status}</strong>
+                            <strong>${escapeHTML(product.status)}</strong>
                         </div>
 
                         <div class="product-detail-item">
                             <span>Description</span>
-                            <strong>${description}</strong>
+                            <strong>${escapeHTML(product.description)}</strong>
                         </div>
 
                     </div>
@@ -346,97 +439,117 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
     // =====================================
-    // ACCEPT PRODUCT
+    // UPDATE PRODUCT STATUS IN DATABASE
     // =====================================
 
-    function acceptProduct(row) {
+    async function updateProductStatus(row, newStatus) {
 
+        const productId = row.dataset.id;
         const productName = row.dataset.name;
 
-        const confirmAction = confirm(
-            `Are you sure you want to approve "${productName}"?`
+        const confirmed = confirm(
+            `Are you sure you want to ${newStatus} "${productName}"?`
         );
 
-        if (!confirmAction) return;
+        if (!confirmed) return;
 
-        row.dataset.status = "approved";
+        try {
 
-        updateStatusBadge(row);
-        updateProductActions(row);
+            const response = await fetch(
+                `${PRODUCTS_API}${productId}/status/`,
+                {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": getCSRFToken()
+                    },
+                    body: JSON.stringify({
+                        status: newStatus
+                    })
+                }
+            );
 
-        closeProductDetails();
+            const data = await response.json();
 
-        updateStatistics();
-        filterProducts();
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Status update failed.");
+            }
 
-        alert("Product approved successfully!");
+            const product = products.find(
+                p => String(p.id) === String(productId)
+            );
 
-    }
+            if (product) {
+                product.status = newStatus;
+            }
 
+            closeProductDetails();
+            renderProducts();
 
-    // =====================================
-    // REJECT PRODUCT
-    // =====================================
+            alert(data.message);
 
-    function rejectProduct(row) {
+        } catch (error) {
 
-        const productName = row.dataset.name;
+            console.error("Status update error:", error);
+            alert(error.message);
 
-        const confirmAction = confirm(
-            `Are you sure you want to reject "${productName}"?`
-        );
-
-        if (!confirmAction) return;
-
-        row.dataset.status = "rejected";
-
-        updateStatusBadge(row);
-        updateProductActions(row);
-
-        closeProductDetails();
-
-        updateStatistics();
-        filterProducts();
-
-        alert("Product rejected successfully!");
-
-    }
-
-
-    // =====================================
-    // REMOVE PRODUCT
-    // =====================================
-
-    function removeProduct(row) {
-
-        const productName = row.dataset.name;
-
-        const confirmAction = confirm(
-            `Are you sure you want to remove "${productName}"?`
-        );
-
-        if (!confirmAction) return;
-
-        const detailRow = row.nextElementSibling;
-
-        if (
-            detailRow &&
-            detailRow.classList.contains("product-detail-row")
-        ) {
-            detailRow.remove();
         }
 
-        row.remove();
-
-        updateStatistics();
-        filterProducts();
-
-        alert("Product removed successfully!");
-
     }
 
+    // =====================================
+    // DELETE PRODUCT FROM DATABASE
+    // =====================================
+
+    async function removeProduct(row) {
+
+        const productId = row.dataset.id;
+        const productName = row.dataset.name;
+
+        const confirmed = confirm(
+            `Are you sure you want to remove "${productName}" permanently?`
+        );
+
+        if (!confirmed) return;
+
+        try {
+
+            const response = await fetch(
+                `${PRODUCTS_API}${productId}/delete/`,
+                {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "X-CSRFToken": getCSRFToken()
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Product removal failed.");
+            }
+
+            products = products.filter(
+                p => String(p.id) !== String(productId)
+            );
+
+            closeProductDetails();
+            renderProducts();
+
+            alert(data.message);
+
+        } catch (error) {
+
+            console.error("Product removal error:", error);
+            alert(error.message);
+
+        }
+
+    }
 
     // =====================================
     // BUTTON CLICK EVENTS
@@ -454,28 +567,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const action = button.dataset.action;
 
-        switch (action) {
+        if (action === "accept") {
+            updateProductStatus(row, "approved");
+        }
 
-            case "accept":
-                acceptProduct(row);
-                break;
+        else if (action === "reject") {
+            updateProductStatus(row, "rejected");
+        }
 
-            case "reject":
-                rejectProduct(row);
-                break;
+        else if (action === "view") {
+            showProductDetails(row);
+        }
 
-            case "view":
-                showProductDetails(row);
-                break;
-
-            case "remove":
-                removeProduct(row);
-                break;
-
+        else if (action === "remove") {
+            removeProduct(row);
         }
 
     });
-
 
     // =====================================
     // SEARCH EVENT
@@ -484,14 +592,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (productSearch) {
 
         productSearch.addEventListener("input", function () {
-
             closeProductDetails();
             filterProducts();
-
         });
 
     }
-
 
     // =====================================
     // FILTER EVENT
@@ -500,20 +605,16 @@ document.addEventListener("DOMContentLoaded", function () {
     if (productStatusFilter) {
 
         productStatusFilter.addEventListener("change", function () {
-
             closeProductDetails();
             filterProducts();
-
         });
 
     }
-
 
     // =====================================
     // INITIAL LOAD
     // =====================================
 
-    updateStatistics();
-    filterProducts();
+    loadProducts();
 
 });

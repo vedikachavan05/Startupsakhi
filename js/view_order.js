@@ -1,356 +1,344 @@
 
 /* =====================================================
-   STARTUPSAKHI — VIEW ORDER JAVASCRIPT
+   STARTUPSAKHI — VIEW ORDER
+   Django Backend Connected
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // 1. MOBILE SIDEBAR
-
-  const menuToggle = document.getElementById("menuToggle");
-  const sidebar = document.getElementById("dashboardSidebar");
-
-  if (menuToggle && sidebar) {
-    menuToggle.addEventListener("click", () => {
-      sidebar.classList.toggle("show");
-    });
-  }
-
-
-
-// 2. MY PRODUCTS SUBMENU
-
-const productsMenuToggle =
-  document.getElementById("productsMenuToggle");
-
-const productsSubmenu =
-  document.getElementById("productsSubmenu");
-
-if (productsMenuToggle && productsSubmenu) {
-  productsMenuToggle.addEventListener("click", () => {
-
-    const navGroup = productsMenuToggle.closest(".nav-group");
-
-    if (navGroup) {
-      navGroup.classList.toggle("open");
-
-      const expanded = navGroup.classList.contains("open");
-
-      productsMenuToggle.setAttribute(
-        "aria-expanded",
-        String(expanded)
-      );
-    }
-
-  });
-}
-
-
-  // 3. DEMO ORDERS
-
-  const storageKey = "startupSakhiOrders";
-
-  const demoOrders = [
-    {
-      orderId: "SS-1048",
-      customerName: "Meera Joshi",
-      productName: "Handwoven Tote Bag",
-      date: "2026-12-17",
-      amount: 1499,
-      status: "New",
-      email: "meera@example.com",
-      phone: "+91 98765 43210",
-      address: "Pune, Maharashtra, India",
-      category: "Bags & Accessories",
-      description: "Handcrafted tote bag made with traditional weaving techniques.",
-      quantity: 1,
-      productPrice: 1499,
-      delivery: 0,
-      discount: 0,
-      paymentMethod: "UPI",
-      paymentStatus: "Paid",
-      note: "Please pack carefully. This is a gift."
-    },
-    {
-      orderId: "SS-1047",
-      customerName: "Ritika Shah",
-      productName: "Macramé Plant Hanger",
-      date: "2026-12-16",
-      amount: 899,
-      status: "Accepted",
-      email: "ritika@example.com",
-      phone: "+91 98765 43211",
-      address: "Mumbai, Maharashtra, India",
-      category: "Home Decor",
-      description: "Handmade macramé plant hanger.",
-      quantity: 1,
-      productPrice: 899,
-      delivery: 0,
-      discount: 0,
-      paymentMethod: "UPI",
-      paymentStatus: "Paid",
-      note: "No special instructions."
-    },
-    {
-      orderId: "SS-1046",
-      customerName: "Ananya Rao",
-      productName: "Block Print Cushion Set",
-      date: "2026-12-15",
-      amount: 1850,
-      status: "Processing",
-      email: "ananya@example.com",
-      phone: "+91 98765 43212",
-      address: "Bengaluru, Karnataka, India",
-      category: "Textiles",
-      description: "Set of handcrafted block print cushion covers.",
-      quantity: 1,
-      productPrice: 1850,
-      delivery: 0,
-      discount: 0,
-      paymentMethod: "Card",
-      paymentStatus: "Paid",
-      note: "Please use minimal packaging."
-    },
-    {
-      orderId: "SS-1045",
-      customerName: "Naina Kapoor",
-      productName: "Indigo Table Runner",
-      date: "2026-12-14",
-      amount: 1200,
-      status: "Delivered",
-      email: "naina@example.com",
-      phone: "+91 98765 43213",
-      address: "Delhi, India",
-      category: "Textiles",
-      description: "Hand-dyed indigo table runner.",
-      quantity: 1,
-      productPrice: 1200,
-      delivery: 0,
-      discount: 0,
-      paymentMethod: "UPI",
-      paymentStatus: "Paid",
-      note: "Thank you!"
-    },
-    {
-      orderId: "SS-1044",
-      customerName: "Priya Desai",
-      productName: "Hand Painted Clay Vase",
-      date: "2026-12-13",
-      amount: 750,
-      status: "Cancelled",
-      email: "priya@example.com",
-      phone: "+91 98765 43214",
-      address: "Nashik, Maharashtra, India",
-      category: "Pottery & Ceramics",
-      description: "Decorative hand-painted clay vase.",
-      quantity: 1,
-      productPrice: 750,
-      delivery: 0,
-      discount: 0,
-      paymentMethod: "UPI",
-      paymentStatus: "Refunded",
-      note: "Order cancelled."
-    }
-  ];
-
-
-  let orders = [];
-
-  try {
-    orders = JSON.parse(localStorage.getItem(storageKey)) || [];
-  } catch (error) {
-    orders = [];
-  }
-
-  if (!Array.isArray(orders) || orders.length === 0) {
-    orders = demoOrders;
-    localStorage.setItem(storageKey, JSON.stringify(orders));
-  }
-
-
-  // 4. GET SELECTED ORDER ID
-
-  const params = new URLSearchParams(window.location.search);
-  const orderId = params.get("id");
-
-  const order = orders.find(item => item.orderId === orderId);
-
-  if (!order) {
-    alert("Order not found!");
-    window.location.href = "sellerorders.html";
-    return;
-  }
-
-
-  // 5. HELPER FUNCTIONS
-
-  const setText = (id, value) => {
-    const element = document.getElementById(id);
-
-    if (element) {
-      element.textContent = value ?? "";
-    }
-  };
-
-  const formatDate = (date) => {
-    if (!date) return "Date unavailable";
-
-    return new Date(date + "T00:00:00").toLocaleDateString(
-      "en-IN",
-      {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      }
-    );
-  };
-
-
-  // 6. DISPLAY ORDER DETAILS
-
-  function renderOrderDetails() {
-
-    setText("detailOrderId", "#" + order.orderId);
-    setText("detailOrderDate", formatDate(order.date));
-
-    setText("customerName", order.customerName);
-    setText("customerAvatar", order.customerName.charAt(0).toUpperCase());
-
-    setText("customerEmail", order.email);
-    setText("customerPhone", order.phone);
-    setText("customerAddress", order.address);
-
-    setText("productCategory", order.category);
-    setText("orderedProductName", order.productName);
-    setText("orderedProductDescription", order.description);
-
-    setText("productQuantity", order.quantity);
-    setText("productPrice", "₹" + order.productPrice);
-    setText(
-      "productTotal",
-      "₹" + (order.productPrice * order.quantity)
-    );
-
-    setText("paymentProductPrice", "₹" + order.productPrice);
-    setText("paymentQuantity", order.quantity);
-    setText("paymentDelivery", "₹" + order.delivery);
-    setText("paymentDiscount", "₹" + order.discount);
-    setText("paymentTotal", "₹" + order.amount);
-
-    setText("paymentMethod", order.paymentMethod);
-    setText("paymentStatus", order.paymentStatus);
-
-    setText("customerNote", order.note);
+    // ELEMENTS
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("dashboardSidebar");
+    const productsMenuToggle = document.getElementById("productsMenuToggle");
+    const productsSubmenu = document.getElementById("productsSubmenu");
 
     const statusSelect = document.getElementById("orderStatusSelect");
+    const updateStatusBtn = document.getElementById("updateStatusBtn");
+    const statusFeedback = document.getElementById("statusFeedback");
 
-    if (statusSelect) {
-      statusSelect.value = order.status;
+    // MOBILE SIDEBAR
+    if (menuToggle && sidebar) {
+        menuToggle.addEventListener("click", () => {
+            sidebar.classList.toggle("show");
+        });
     }
 
-    renderStatus();
-  }
+    // PRODUCTS SUBMENU
+    if (productsMenuToggle && productsSubmenu) {
+        productsMenuToggle.addEventListener("click", () => {
+            const navGroup = productsMenuToggle.closest(".nav-group");
 
+            if (!navGroup) return;
 
-  // 7. STATUS BADGE AND TIMELINE
+            navGroup.classList.toggle("open");
 
-  const statusSteps = [
-    "Accepted",
-    "Processing",
-    "Ready to Ship",
-    "Shipped",
-    "Delivered"
-  ];
-
-  function renderStatus() {
-
-    setText("currentOrderStatus", order.status);
-
-    const statusSelect = document.getElementById("orderStatusSelect");
-
-    if (statusSelect) {
-      statusSelect.value = order.status;
+            productsMenuToggle.setAttribute(
+                "aria-expanded",
+                String(navGroup.classList.contains("open"))
+            );
+        });
     }
 
-    const timeline = document.getElementById("orderTimeline");
+    // GET ORDER ITEM ID
+    const params = new URLSearchParams(window.location.search);
+    const itemId = params.get("id");
 
-    if (!timeline) return;
+    if (!itemId || !/^\d+$/.test(itemId)) {
+        showError("Invalid order ID.");
+        return;
+    }
 
-    const steps = timeline.querySelectorAll(".timeline-step");
+    let currentOrder = null;
 
-    const currentIndex = statusSteps.indexOf(order.status);
+    // HELPER FUNCTIONS
+    function setText(id, value) {
+        const element = document.getElementById(id);
 
-    steps.forEach((step, index) => {
+        if (element) {
+            element.textContent = value ?? "";
+        }
+    }
 
-      step.classList.remove("completed", "active", "cancelled");
+    function formatCurrency(value) {
+        return "₹" + Number(value || 0).toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
 
-      if (order.status === "Cancelled") {
-        if (index === 0) {
-          step.classList.add("completed");
+    function formatDate(date) {
+        if (!date) return "Date unavailable";
+
+        return new Date(date + "T00:00:00").toLocaleDateString(
+            "en-IN",
+            {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+        );
+    }
+
+    function showError(message) {
+        const content = document.querySelector(".view-order-content");
+
+        if (content) {
+            const error = document.createElement("p");
+            error.textContent = message;
+            error.style.padding = "20px";
+            error.style.textAlign = "center";
+            error.style.color = "#b42318";
+
+            content.prepend(error);
+        }
+    }
+
+    // LOAD ORDER DETAILS
+    async function loadOrderDetails() {
+        try {
+            const response = await fetch(
+                `/store/seller/orders/${itemId}/get/`,
+                {
+                    method: "GET",
+                    credentials: "same-origin"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Order could not be loaded.");
+            }
+
+            currentOrder = data.order;
+
+            renderOrderDetails();
+
+        } catch (error) {
+            console.error("Order loading error:", error);
+            showError(error.message || "Unable to load order details.");
+        }
+    }
+
+    // DISPLAY ORDER
+    function renderOrderDetails() {
+
+        const order = currentOrder;
+        const customer = order.customer;
+        const product = order.product;
+        const payment = order.payment;
+
+        setText("detailOrderId", "#" + order.order_number);
+        setText("detailOrderDate", formatDate(order.date));
+
+        setText("customerName", customer.name);
+        setText(
+            "customerAvatar",
+            customer.name ? customer.name.charAt(0).toUpperCase() : "C"
+        );
+
+        setText("customerEmail", customer.email || "Not available");
+        setText("customerPhone", customer.phone || "Not available");
+        setText("customerAddress", customer.address || "Not available");
+
+        setText("productCategory", product.category);
+        setText("orderedProductName", product.name);
+        setText("orderedProductDescription", product.description);
+
+        setText("productQuantity", product.quantity);
+        setText("productPrice", formatCurrency(product.price));
+        setText("productTotal", formatCurrency(product.subtotal));
+
+        setText("paymentProductPrice", formatCurrency(product.price));
+        setText("paymentQuantity", product.quantity);
+        setText("paymentDelivery", "Not available");
+        setText("paymentDiscount", "Not available");
+        setText("paymentTotal", formatCurrency(payment.total));
+
+        setText("paymentMethod", payment.method);
+        setText("paymentStatus", payment.status);
+
+        setText("customerNote", "No special instructions available.");
+
+        // PRODUCT IMAGE
+        const imageContainer = document.getElementById(
+            "productImagePlaceholder"
+        );
+
+        if (imageContainer) {
+            imageContainer.innerHTML = "";
+
+            if (product.image) {
+                const image = document.createElement("img");
+                image.src = product.image;
+                image.alt = product.name;
+                image.style.width = "100%";
+                image.style.height = "100%";
+                image.style.objectFit = "cover";
+
+                imageContainer.appendChild(image);
+            } else {
+                imageContainer.textContent = "♧";
+            }
         }
 
-        step.classList.add("cancelled");
-        return;
-      }
+        renderStatus();
+    }
 
-      if (index === 0) {
-        step.classList.add("completed");
-        return;
-      }
+    // STATUS TIMELINE
+    const statusSteps = [
+        "Accepted",
+        "Processing",
+        "Ready to Ship",
+        "Shipped",
+        "Delivered"
+    ];
 
-      const stepIndex = index - 1;
+    function renderStatus() {
 
-      if (stepIndex < currentIndex) {
-        step.classList.add("completed");
-      } else if (stepIndex === currentIndex) {
-        step.classList.add("active");
-      }
-    });
-  }
+        const status = currentOrder.status;
 
+        setText("currentOrderStatus", status);
 
-  // 8. UPDATE ORDER STATUS
+        if (statusSelect) {
+            statusSelect.value = status;
+        }
 
-  const updateStatusBtn =
-    document.getElementById("updateStatusBtn");
+        const timeline = document.getElementById("orderTimeline");
 
-  const statusSelect =
-    document.getElementById("orderStatusSelect");
+        if (!timeline) return;
 
-  const statusFeedback =
-    document.getElementById("statusFeedback");
+        const steps = timeline.querySelectorAll(".timeline-step");
 
-  if (updateStatusBtn && statusSelect) {
+        const currentIndex = statusSteps.indexOf(status);
 
-    updateStatusBtn.addEventListener("click", () => {
+        steps.forEach((step, index) => {
 
-      const newStatus = statusSelect.value;
+            step.classList.remove("completed", "active", "cancelled");
 
-      if (!newStatus) return;
+            if (status === "Cancelled") {
+                step.classList.add("cancelled");
+                return;
+            }
 
-      order.status = newStatus;
+            if (index === 0) {
+                step.classList.add("completed");
+                return;
+            }
 
-      localStorage.setItem(
-        storageKey,
-        JSON.stringify(orders)
-      );
+            const stepIndex = index - 1;
 
-      renderStatus();
+            if (stepIndex < currentIndex) {
+                step.classList.add("completed");
+            } else if (stepIndex === currentIndex) {
+                step.classList.add("active");
+            }
+        });
 
-      if (statusFeedback) {
-        statusFeedback.textContent =
-          "Order status updated successfully!";
+        if (status === "Delivered") {
+            steps.forEach(step => step.classList.add("completed"));
+        }
 
-        setTimeout(() => {
-          statusFeedback.textContent = "";
-        }, 3000);
-      }
-    });
-  }
+        if (statusSelect) {
+            statusSelect.disabled =
+                status === "Cancelled" || status === "Delivered";
+        }
 
+        if (updateStatusBtn) {
+            updateStatusBtn.disabled =
+                status === "Cancelled" || status === "Delivered";
+        }
+    }
 
-  // 9. INITIALIZE PAGE
+    // UPDATE STATUS IN DJANGO
+    if (updateStatusBtn && statusSelect) {
 
-  renderOrderDetails();
+        updateStatusBtn.addEventListener("click", async () => {
+
+            if (!currentOrder) return;
+
+            const newStatus = statusSelect.value;
+
+            if (newStatus === currentOrder.status) {
+                if (statusFeedback) {
+                    statusFeedback.textContent = "No status changes made.";
+                }
+                return;
+            }
+
+            updateStatusBtn.disabled = true;
+            updateStatusBtn.textContent = "Updating...";
+
+            try {
+                const response = await fetch(
+                    `/store/seller/orders/${itemId}/update/`,
+                    {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRFToken": getCookie("csrftoken")
+                        },
+                        body: JSON.stringify({
+                            status: newStatus
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Status update failed.");
+                }
+
+                currentOrder.status = newStatus;
+
+                renderStatus();
+
+                if (statusFeedback) {
+                    statusFeedback.textContent =
+                        "Order status updated successfully!";
+                }
+
+            } catch (error) {
+
+                console.error("Status update error:", error);
+
+                if (statusFeedback) {
+                    statusFeedback.textContent =
+                        error.message || "Unable to update order status.";
+                }
+
+                statusSelect.value = currentOrder.status;
+
+            } finally {
+                updateStatusBtn.textContent = "Update Status →";
+                updateStatusBtn.disabled =
+                    currentOrder.status === "Cancelled" ||
+                    currentOrder.status === "Delivered";
+            }
+        });
+    }
+
+    // CSRF COOKIE
+    function getCookie(name) {
+
+        const cookies = document.cookie ? document.cookie.split(";") : [];
+
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + "=")) {
+                return decodeURIComponent(
+                    cookie.substring(name.length + 1)
+                );
+            }
+        }
+
+        return "";
+    }
+
+    // INITIALIZE
+    loadOrderDetails();
 
 });

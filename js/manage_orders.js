@@ -1,6 +1,7 @@
 
 /* =====================================================
    STARTUPSAKHI — MANAGE ORDERS JS
+   Django Backend Connected
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -15,9 +16,20 @@ document.addEventListener("DOMContentLoaded", function () {
     const shippedOrders = document.getElementById("shippedOrders");
     const deliveredOrders = document.getElementById("deliveredOrders");
 
-    if (!orderTableBody) {
-        console.error("Order table not found!");
-        return;
+    if (!orderTableBody) return;
+
+    let orders = [];
+
+    /* ---------------------------------
+       CSRF TOKEN
+    --------------------------------- */
+
+    function getCSRFToken() {
+        const cookie = document.cookie
+            .split("; ")
+            .find(row => row.startsWith("csrftoken="));
+
+        return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
     }
 
     /* ---------------------------------
@@ -25,79 +37,96 @@ document.addEventListener("DOMContentLoaded", function () {
     --------------------------------- */
 
     function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, function (character) {
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-            }[character];
-        });
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
     }
 
+    /* ---------------------------------
+       STATUS HELPERS
+    --------------------------------- */
+
+    function statusClass(status) {
+        return String(status).toLowerCase().replace(/\s+/g, "-");
+    }
+
+    function statusLabel(status) {
+        return status === "New" ? "New" : status;
+    }
 
     /* ---------------------------------
-       UPDATE ORDER STATISTICS
+       LOAD ORDERS
+    --------------------------------- */
+
+    async function loadOrders() {
+
+        try {
+
+            const response = await fetch("/store/admin/orders/", {
+                credentials: "same-origin"
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to load orders.");
+            }
+
+            orders = data.orders || [];
+
+            renderOrders();
+            updateStatistics();
+
+        } catch (error) {
+
+            console.error("Order loading error:", error);
+
+            orderTableBody.innerHTML = `
+                <tr>
+                    <td colspan="8" style="text-align:center;padding:25px;">
+                        Unable to load orders. Please refresh the page.
+                    </td>
+                </tr>
+            `;
+
+        }
+    }
+
+    /* ---------------------------------
+       UPDATE STATISTICS
     --------------------------------- */
 
     function updateStatistics() {
 
-        const rows = Array.from(
-            orderTableBody.querySelectorAll("tr[data-status]")
-        );
+        if (totalOrders) {
+            totalOrders.textContent = orders.length;
+        }
 
-        let total = rows.length;
-        let pending = 0;
-        let shipped = 0;
-        let delivered = 0;
+        if (pendingOrders) {
+            pendingOrders.textContent =
+                orders.filter(order => order.status === "New").length;
+        }
 
-        rows.forEach(row => {
+        if (shippedOrders) {
+            shippedOrders.textContent =
+                orders.filter(order => order.status === "Shipped").length;
+        }
 
-            const status = row.dataset.status;
-
-            if (status === "pending") pending++;
-            if (status === "shipped") shipped++;
-            if (status === "delivered") delivered++;
-
-        });
-
-        totalOrders.textContent = total;
-        pendingOrders.textContent = pending;
-        shippedOrders.textContent = shipped;
-        deliveredOrders.textContent = delivered;
+        if (deliveredOrders) {
+            deliveredOrders.textContent =
+                orders.filter(order => order.status === "Delivered").length;
+        }
     }
 
-
     /* ---------------------------------
-       UPDATE ORDER STATUS BADGE
+       ORDER ACTION BUTTONS
     --------------------------------- */
 
-    function updateStatusBadge(row) {
-
-        const statusBadge = row.querySelector(".order-status");
-
-        if (!statusBadge) return;
-
-        const status = row.dataset.status;
-
-        statusBadge.className = "order-status " + status;
-
-        statusBadge.textContent =
-            status.charAt(0).toUpperCase() + status.slice(1);
-    }
-
-
-    /* ---------------------------------
-       UPDATE ORDER ACTION BUTTONS
-    --------------------------------- */
-
-    function updateOrderActions(row) {
-
-        const status = row.dataset.status;
-        const actionsCell = row.querySelector(".order-actions");
-
-        if (!actionsCell) return;
+    function getOrderActions(order) {
 
         let buttons = `
             <button class="order-action-btn view-btn" data-action="view">
@@ -105,200 +134,210 @@ document.addEventListener("DOMContentLoaded", function () {
             </button>
         `;
 
-        if (status === "pending") {
-
+        if (order.status === "New") {
             buttons += `
                 <button class="order-action-btn confirm-btn" data-action="confirm">
                     Confirm
                 </button>
             `;
-
         }
 
-        else if (status === "confirmed") {
-
+        else if (order.status === "Accepted") {
             buttons += `
                 <button class="order-action-btn ship-btn" data-action="ship">
                     Ship
                 </button>
             `;
-
         }
 
-        else if (status === "shipped") {
+        else if (
+            order.status === "Processing" ||
+            order.status === "Ready to Ship"
+        ) {
+            buttons += `
+                <button class="order-action-btn ship-btn" data-action="ship">
+                    Ship
+                </button>
+            `;
+        }
 
+        else if (order.status === "Shipped") {
             buttons += `
                 <button class="order-action-btn deliver-btn" data-action="deliver">
                     Deliver
                 </button>
             `;
-
         }
 
-        actionsCell.innerHTML = buttons;
+        return buttons;
     }
 
-
     /* ---------------------------------
-       FILTER ORDERS
+       RENDER ORDERS
     --------------------------------- */
 
-    function filterOrders() {
+    function renderOrders() {
 
         const searchText = orderSearch.value.toLowerCase().trim();
         const selectedStatus = orderStatusFilter.value;
 
-        const rows = Array.from(
-            orderTableBody.querySelectorAll("tr[data-status]")
-        );
+        const filteredOrders = orders.filter(order => {
 
-        let visibleCount = 0;
-
-        rows.forEach(row => {
-
-            const orderId = row.dataset.orderId || "";
-            const customer = row.dataset.customer || "";
-            const product = row.dataset.product || "";
-
-            const searchableText =
-                `${orderId} ${customer} ${product}`.toLowerCase();
+            const searchableText = [
+                order.order_number,
+                order.customer_name,
+                order.customer_email,
+                order.product_names
+            ].join(" ").toLowerCase();
 
             const matchesSearch = searchableText.includes(searchText);
 
             const matchesStatus =
                 selectedStatus === "all" ||
-                row.dataset.status === selectedStatus;
+                statusClass(order.status) === selectedStatus;
 
-            const shouldShow = matchesSearch && matchesStatus;
-
-            row.hidden = !shouldShow;
-
-            const detailRow = row.nextElementSibling;
-
-            if (
-                detailRow &&
-                detailRow.classList.contains("order-detail-row")
-            ) {
-                detailRow.hidden = !shouldShow;
-            }
-
-            if (shouldShow) visibleCount++;
-
+            return matchesSearch && matchesStatus;
         });
 
-        orderEmptyMessage.hidden = visibleCount !== 0;
+        orderTableBody.innerHTML = "";
+
+        if (filteredOrders.length === 0) {
+
+            orderEmptyMessage.hidden = false;
+            return;
+
+        }
+
+        orderEmptyMessage.hidden = true;
+
+        filteredOrders.forEach(order => {
+
+            const row = document.createElement("tr");
+
+            row.dataset.orderId = order.id;
+            row.dataset.status = statusClass(order.status);
+            row.dataset.customer = order.customer_name;
+            row.dataset.product = order.product_names;
+
+            row.innerHTML = `
+                <td>${escapeHTML(order.order_number)}</td>
+
+                <td>${escapeHTML(order.customer_name)}</td>
+
+                <td>${escapeHTML(order.product_names)}</td>
+
+                <td>${escapeHTML(order.quantity)}</td>
+
+                <td>₹${escapeHTML(order.amount)}</td>
+
+                <td>
+                    <span class="order-status ${escapeHTML(statusClass(order.status))}">
+                        ${escapeHTML(statusLabel(order.status))}
+                    </span>
+                </td>
+
+                <td>${escapeHTML(order.order_date)}</td>
+
+                <td class="order-actions">
+                    ${getOrderActions(order)}
+                </td>
+            `;
+
+            orderTableBody.appendChild(row);
+
+        });
     }
-
-
-    /* ---------------------------------
-       CLOSE ORDER DETAILS
-    --------------------------------- */
-
-    function closeOrderDetails() {
-
-        orderTableBody
-            .querySelectorAll(".order-detail-row")
-            .forEach(row => row.remove());
-
-    }
-
 
     /* ---------------------------------
        VIEW ORDER DETAILS
     --------------------------------- */
 
-    function showOrderDetails(row) {
+    function showOrderDetails(order) {
 
-        const existingDetail = row.nextElementSibling;
+        const existingDetail = orderTableBody.querySelector(
+            `.order-detail-row[data-detail-id="${order.id}"]`
+        );
 
-        if (
-            existingDetail &&
-            existingDetail.classList.contains("order-detail-row")
-        ) {
+        if (existingDetail) {
             existingDetail.remove();
             return;
         }
 
-        closeOrderDetails();
+        orderTableBody
+            .querySelectorAll(".order-detail-row")
+            .forEach(row => row.remove());
 
-        const orderId = escapeHTML(row.dataset.orderId);
-        const customer = escapeHTML(row.dataset.customer);
-        const email = escapeHTML(row.dataset.email);
-        const phone = escapeHTML(row.dataset.phone);
-        const product = escapeHTML(row.dataset.product);
-        const quantity = escapeHTML(row.dataset.quantity);
-        const amount = escapeHTML(row.dataset.amount);
-        const payment = escapeHTML(row.dataset.payment);
-        const address = escapeHTML(row.dataset.address);
-        const date = escapeHTML(row.dataset.date);
-        const status = escapeHTML(row.dataset.status);
+        const row = Array.from(orderTableBody.querySelectorAll("tr"))
+            .find(item => Number(item.dataset.orderId) === order.id);
+
+        if (!row) return;
 
         const detailRow = document.createElement("tr");
-
         detailRow.className = "order-detail-row";
+        detailRow.dataset.detailId = order.id;
 
         detailRow.innerHTML = `
             <td colspan="8">
 
                 <div class="order-detail-content">
 
-                    <h3>Order Details — ${orderId}</h3>
+                    <h3>Order Details — ${escapeHTML(order.order_number)}</h3>
 
                     <div class="order-detail-grid">
 
                         <div class="order-detail-item">
-                            <span>Order ID</span>
-                            <strong>${orderId}</strong>
-                        </div>
-
-                        <div class="order-detail-item">
                             <span>Customer Name</span>
-                            <strong>${customer}</strong>
+                            <strong>${escapeHTML(order.customer_name)}</strong>
                         </div>
 
                         <div class="order-detail-item">
                             <span>Email Address</span>
-                            <strong>${email}</strong>
+                            <strong>${escapeHTML(order.customer_email)}</strong>
                         </div>
 
                         <div class="order-detail-item">
                             <span>Phone Number</span>
-                            <strong>${phone}</strong>
+                            <strong>${escapeHTML(order.customer_phone || "Not provided")}</strong>
                         </div>
 
                         <div class="order-detail-item">
-                            <span>Product</span>
-                            <strong>${product}</strong>
+                            <span>Products</span>
+                            <strong>${escapeHTML(order.product_names)}</strong>
                         </div>
 
                         <div class="order-detail-item">
                             <span>Quantity</span>
-                            <strong>${quantity}</strong>
+                            <strong>${escapeHTML(order.quantity)}</strong>
                         </div>
 
                         <div class="order-detail-item">
                             <span>Total Amount</span>
-                            <strong>₹${amount}</strong>
+                            <strong>₹${escapeHTML(order.amount)}</strong>
                         </div>
 
                         <div class="order-detail-item">
                             <span>Payment Method</span>
-                            <strong>${payment}</strong>
+                            <strong>${escapeHTML(order.payment_method)}</strong>
+                        </div>
+
+                        <div class="order-detail-item">
+                            <span>Payment Status</span>
+                            <strong>${escapeHTML(order.payment_status)}</strong>
                         </div>
 
                         <div class="order-detail-item">
                             <span>Delivery Address</span>
-                            <strong>${address}</strong>
+                            <strong>${escapeHTML(order.shipping_address)}</strong>
                         </div>
 
                         <div class="order-detail-item">
                             <span>Order Date</span>
-                            <strong>${date}</strong>
+                            <strong>${escapeHTML(order.order_datetime)}</strong>
                         </div>
 
                         <div class="order-detail-item">
                             <span>Current Status</span>
-                            <strong>${status}</strong>
+                            <strong>${escapeHTML(order.status)}</strong>
                         </div>
 
                     </div>
@@ -311,78 +350,53 @@ document.addEventListener("DOMContentLoaded", function () {
         row.after(detailRow);
     }
 
-
     /* ---------------------------------
-       UPDATE ORDER STATUS
+       UPDATE ORDER STATUS IN DATABASE
     --------------------------------- */
 
-    function changeOrderStatus(row, newStatus, message) {
+    async function changeOrderStatus(order, newStatus) {
 
-        const orderId = row.dataset.orderId;
-
-        const confirmAction = confirm(
-            `Are you sure you want to update ${orderId} to ${newStatus}?`
+        const confirmed = confirm(
+            `Are you sure you want to update ${order.order_number} to ${newStatus}?`
         );
 
-        if (!confirmAction) return;
+        if (!confirmed) return;
 
-        row.dataset.status = newStatus;
+        try {
 
-        updateStatusBadge(row);
-        updateOrderActions(row);
+            const response = await fetch(
+                `/store/admin/orders/${order.id}/status/`,
+                {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": getCSRFToken()
+                    },
+                    body: JSON.stringify({
+                        status: newStatus
+                    })
+                }
+            );
 
-        closeOrderDetails();
-        updateStatistics();
-        filterOrders();
+            const data = await response.json();
 
-        alert(message);
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Status update failed.");
+            }
+
+            alert("Order status updated successfully!");
+
+            await loadOrders();
+
+        } catch (error) {
+
+            console.error("Order status update error:", error);
+
+            alert(error.message || "Unable to update order status.");
+
+        }
     }
-
-
-    /* ---------------------------------
-       CONFIRM ORDER
-    --------------------------------- */
-
-    function confirmOrder(row) {
-
-        changeOrderStatus(
-            row,
-            "confirmed",
-            "Order confirmed successfully!"
-        );
-
-    }
-
-
-    /* ---------------------------------
-       SHIP ORDER
-    --------------------------------- */
-
-    function shipOrder(row) {
-
-        changeOrderStatus(
-            row,
-            "shipped",
-            "Order marked as shipped successfully!"
-        );
-
-    }
-
-
-    /* ---------------------------------
-       MARK ORDER DELIVERED
-    --------------------------------- */
-
-    function deliverOrder(row) {
-
-        changeOrderStatus(
-            row,
-            "delivered",
-            "Order marked as delivered successfully!"
-        );
-
-    }
-
 
     /* ---------------------------------
        BUTTON CLICK EVENTS
@@ -394,56 +408,48 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!button) return;
 
-        const row = button.closest("tr[data-status]");
+        const row = button.closest("tr[data-order-id]");
 
         if (!row) return;
+
+        const order = orders.find(
+            item => item.id === Number(row.dataset.orderId)
+        );
+
+        if (!order) return;
 
         const action = button.dataset.action;
 
         if (action === "view") {
-            showOrderDetails(row);
+            showOrderDetails(order);
         }
 
         else if (action === "confirm") {
-            confirmOrder(row);
+            changeOrderStatus(order, "Accepted");
         }
 
         else if (action === "ship") {
-            shipOrder(row);
+            changeOrderStatus(order, "Shipped");
         }
 
         else if (action === "deliver") {
-            deliverOrder(row);
+            changeOrderStatus(order, "Delivered");
         }
 
     });
 
-
     /* ---------------------------------
-       SEARCH EVENT
+       SEARCH AND FILTER
     --------------------------------- */
 
-    orderSearch.addEventListener("input", function () {
-        closeOrderDetails();
-        filterOrders();
-    });
+    orderSearch.addEventListener("input", renderOrders);
 
-
-    /* ---------------------------------
-       FILTER EVENT
-    --------------------------------- */
-
-    orderStatusFilter.addEventListener("change", function () {
-        closeOrderDetails();
-        filterOrders();
-    });
-
+    orderStatusFilter.addEventListener("change", renderOrders);
 
     /* ---------------------------------
        INITIAL LOAD
     --------------------------------- */
 
-    updateStatistics();
-    filterOrders();
+    loadOrders();
 
 });

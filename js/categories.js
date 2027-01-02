@@ -1,295 +1,332 @@
 
-/* =========================================
-   STARTUPSAKHI - CATEGORIES JS
-========================================= */
+document.addEventListener("DOMContentLoaded", async function () {
 
-document.addEventListener("DOMContentLoaded", function () {
+    // ==========================================
+    // 1. API URLS
+    // ==========================================
 
-    /* =====================================
-       PRODUCT DATA
-    ===================================== */
+    const CATEGORY_API = "/store/customer/categories/";
+    const PRODUCT_API = "/store/customer/products/";
 
-    const imageFolder =
-        "../../assets/customer_home/images/startupsakhi_product_images/";
-
-    const products = [
-        {
-            id: 101,
-            name: "Pearl Necklace",
-            price: 799,
-            category: "Jewellery",
-            seller: "Sakhi Creations",
-            image: imageFolder + "pearl-necklace.jpg"
-        },
-        {
-            id: 102,
-            name: "Oxidised Earrings",
-            price: 499,
-            category: "Jewellery",
-            seller: "Artisan Jewels",
-            image: imageFolder + "oxidised-earrings.jpg"
-        },
-        {
-            id: 103,
-            name: "Cotton Kurti",
-            price: 999,
-            category: "Clothing",
-            seller: "Sakhi Fashion",
-            image: imageFolder + "cotton-kurti.jpg"
-        },
-        {
-            id: 104,
-            name: "Ceramic Vase",
-            price: 699,
-            category: "Home Decor",
-            seller: "Creative Hands",
-            image: imageFolder + "ceramic-vase.jpg"
-        },
-        {
-            id: 105,
-            name: "Wall Hanging",
-            price: 599,
-            category: "Home Decor",
-            seller: "Handmade Stories",
-            image: imageFolder + "wall-hanging.jpg"
-        },
-        {
-            id: 106,
-            name: "Handmade Soap Set",
-            price: 349,
-            category: "Beauty",
-            seller: "Natural Glow",
-            image: imageFolder + "handmade-soap-set.jpg"
-        },
-        {
-            id: 107,
-            name: "Handcrafted Bracelet",
-            price: 399,
-            category: "Jewellery",
-            seller: "Sakhi Creations",
-            image: imageFolder + "handcrafted-bracelet.jpg"
-        },
-        {
-            id: 108,
-            name: "Printed Cushion",
-            price: 549,
-            category: "Home Decor",
-            seller: "Creative Hands",
-            image: imageFolder + "printed-cushion.jpg"
-        },
-        {
-            id: 109,
-            name: "Handmade Tote Bag",
-            price: 449,
-            category: "Art & Crafts",
-            seller: "Sakhi Crafts",
-            image: imageFolder + "handmade-tote-bag.jpg"
-        },
-        {
-            id: 110,
-            name: "Homemade Chocolate Box",
-            price: 499,
-            category: "Food & Bakery",
-            seller: "Sweet Sakhi",
-            image: imageFolder + "homemade-chocolate-box.jpg"
-        },
-        {
-            id: 111,
-            name: "Homemade Cookies",
-            price: 299,
-            category: "Food & Bakery",
-            seller: "Bake With Love",
-            image: imageFolder + "homemade-cookies.jpg"
-        }
-    ];
-
-
-    /* =====================================
-       CATEGORY DATA
-    ===================================== */
-
-    const categories = [
-        {
-            name: "Jewellery",
-            description: "Beautiful handmade accessories.",
-            image: "../../assets/customer_home/images/jewellary.jpeg.jpeg"
-        },
-        {
-            name: "Clothing",
-            description: "Traditional and modern fashion.",
-            image: "../../assets/customer_home/images/textiles.jpeg.jpeg"
-        },
-        {
-            name: "Home Decor",
-            description: "Make your home feel special.",
-            image: "../../assets/customer_home/images/terracottaheritage.jpeg.jpeg"
-        },
-        {
-            name: "Art & Crafts",
-            description: "Unique creations made by hand.",
-            image: "../../assets/customer_home/images/paintings.jpeg.jpeg"
-        },
-        {
-            name: "Beauty",
-            description: "Natural and handmade beauty products.",
-            image: "../../assets/customer_home/images/beauty_products.jpeg.jpeg"
-        },
-        {
-            name: "Food & Bakery",
-            description: "Delicious homemade treats and baked goodies.",
-            image: "../../assets/customer_home/images/cakes.jpeg.jpeg"
-        }
-    ];
-
-
-    /* =====================================
-       ELEMENTS
-    ===================================== */
+    // ==========================================
+    // 2. HTML ELEMENTS
+    // ==========================================
 
     const categoryGrid = document.getElementById("categoryGrid");
-    const productsSection = document.getElementById("categoryProductsSection");
-    const productsGrid = document.getElementById("categoryProductsGrid");
-    const selectedTitle = document.getElementById("selectedCategoryTitle");
-    const selectedCount = document.getElementById("selectedCategoryCount");
-    const showAllButton = document.getElementById("showAllCategories");
 
+    const productsGrid = document.getElementById(
+        "categoryProductsGrid"
+    );
 
-    if (
-        !categoryGrid ||
-        !productsSection ||
-        !productsGrid ||
-        !selectedTitle ||
-        !selectedCount ||
-        !showAllButton
-    ) {
-        console.error("StartupSakhi: Required category HTML elements are missing.");
-        return;
+    const selectedCategoryTitle = document.getElementById(
+        "selectedCategoryTitle"
+    );
+
+    const selectedCategoryCount = document.getElementById(
+        "selectedCategoryCount"
+    );
+
+    const showAllButton = document.getElementById(
+        "showAllCategories"
+    );
+
+    if (!categoryGrid || !productsGrid) return;
+
+    let categories = [];
+    let products = [];
+
+    // ==========================================
+    // 3. CATEGORY IMAGE FALLBACKS
+    // ==========================================
+
+    const categoryImages = {
+        "Pottery & Ceramics":
+            "../../assets/category_selection_seller/images/category-pottery.jpeg",
+
+        "Handicrafts":
+            "../../assets/category_selection_seller/images/category-handicrafts.jpeg",
+
+        "Homemade Food":
+            "../../assets/category_selection_seller/images/category-food.jpeg",
+
+        "Jewellery & Accessories":
+            "../../assets/category_selection_seller/images/category-jewellery.jpeg",
+
+        "Textiles & Fashion":
+            "../../assets/category_selection_seller/images/category-textiles.jpeg",
+
+        "Home Decor":
+            "../../assets/category_selection_seller/images/category-home-decor.jpeg",
+
+        "Beauty & Skincare":
+            "../../assets/category_selection_seller/images/category-beauty.jpeg",
+
+        "Art & Paintings":
+            "../../assets/category_selection_seller/images/category-art.jpeg"
+    };
+
+    // ==========================================
+    // 4. SAFE HTML HELPER
+    // ==========================================
+
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            };
+
+            return entities[char];
+        });
     }
 
+    // ==========================================
+    // 5. FETCH CATEGORIES
+    // ==========================================
 
-    /* =====================================
-       RENDER CATEGORY CARDS
-    ===================================== */
+    async function fetchCategories() {
+
+        const response = await fetch(CATEGORY_API, {
+            method: "GET",
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to load categories.");
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error(data.message || "Category loading failed.");
+        }
+
+        categories = data.categories || [];
+    }
+
+    // ==========================================
+    // 6. FETCH PRODUCTS
+    // ==========================================
+
+    async function fetchProducts(categoryName = "") {
+
+        const url = new URL(PRODUCT_API, window.location.origin);
+
+        if (categoryName) {
+            url.searchParams.set("category", categoryName);
+        }
+
+        const response = await fetch(url, {
+            method: "GET",
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to load products.");
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error(data.message || "Product loading failed.");
+        }
+
+        return data.products || [];
+    }
+
+    // ==========================================
+    // 7. RENDER CATEGORIES
+    // ==========================================
 
     function renderCategories() {
 
-        categoryGrid.innerHTML = categories.map(category => {
+        categoryGrid.innerHTML = "";
 
-            const count = products.filter(product =>
-                product.category === category.name
-            ).length;
+        if (categories.length === 0) {
 
-            return `
-                <article class="category-card"
-                    data-category="${category.name}"
-                    tabindex="0"
-                    role="button"
-                    aria-label="Explore ${category.name}">
-
-                    <img
-                        src="${category.image}"
-                        alt="${category.name}"
-                        loading="lazy"
-                        onerror="this.onerror=null;this.src='../../assets/customer_home/logo/arcticons_lotus.png'"
-                    >
-
-                    <div class="category-card-content">
-
-                        <h3>${category.name}</h3>
-
-                        <p>${category.description}</p>
-
-                        <p>${count} Products</p>
-
-                        <button
-                            type="button"
-                            class="explore-category"
-                            data-category="${category.name}">
-                            Explore Category
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
-
-                    </div>
-
-                </article>
-            `;
-        }).join("");
-    }
-
-
-    /* =====================================
-       RENDER PRODUCTS
-    ===================================== */
-
-    function renderProducts(productList) {
-
-        if (productList.length === 0) {
-
-            productsGrid.innerHTML = `
-                <div class="category-empty">
-                    No products available here yet.
+            categoryGrid.innerHTML = `
+                <div class="empty-products">
+                    <h3>No categories available</h3>
+                    <p>Please check back soon.</p>
                 </div>
             `;
 
             return;
         }
 
-        productsGrid.innerHTML = productList.map(product => `
+        categories.forEach(category => {
 
-            <article class="category-product-card">
+            const count = products.filter(
+                product => product.category === category.name
+            ).length;
 
-                <img
-                    src="${product.image}"
-                    alt="${product.name}"
-                    loading="lazy"
-                    onerror="this.onerror=null;this.src='../../assets/customer_home/logo/arcticons_lotus.png'"
-                >
+            const categoryImage =
+                category.image || categoryImages[category.name] || "";
+
+            const card = document.createElement("div");
+
+            card.className = "category-card";
+
+            card.dataset.category = category.name;
+
+            card.setAttribute("role", "button");
+            card.setAttribute("tabindex", "0");
+
+            card.innerHTML = `
+                <div class="category-image-wrapper">
+
+                    ${
+                        categoryImage
+                            ? `
+                                <img
+                                    src="${escapeHTML(categoryImage)}"
+                                    alt="${escapeHTML(category.name)}"
+                                    loading="lazy"
+                                    onerror="this.style.display='none'"
+                                >
+                            `
+                            : ""
+                    }
+
+                </div>
+
+                <div class="category-card-content">
+
+                    <h3>${escapeHTML(category.name)}</h3>
+
+                    <p>${escapeHTML(category.description)}</p>
+
+                    <span class="category-product-count">
+                        ${count} Products
+                    </span>
+
+                    <span class="explore-category">
+                        Explore Category
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+
+                </div>
+            `;
+
+            categoryGrid.appendChild(card);
+        });
+    }
+
+    // ==========================================
+    // 8. RENDER PRODUCTS
+    // ==========================================
+
+    function renderProducts(productList) {
+
+        productsGrid.innerHTML = "";
+
+        if (productList.length === 0) {
+
+            productsGrid.innerHTML = `
+                <div class="empty-products">
+
+                    <i class="fas fa-box-open"></i>
+
+                    <h3>No products available yet</h3>
+
+                    <p>
+                        We are adding more handmade creations soon.
+                    </p>
+
+                </div>
+            `;
+
+            return;
+        }
+
+        productList.forEach(product => {
+
+            const card = document.createElement("div");
+
+            card.className = "category-product-card";
+
+            const image = product.images && product.images.length
+                ? product.images[0]
+                : "";
+
+            card.innerHTML = `
+
+                <div class="category-product-image">
+
+                    ${
+                        image
+                            ? `
+                                <img
+                                    src="${escapeHTML(image)}"
+                                    alt="${escapeHTML(product.name)}"
+                                    loading="lazy"
+                                    onerror="this.style.display='none'"
+                                >
+                            `
+                            : `
+                                <div class="product-placeholder">
+                                    <i class="fas fa-image"></i>
+                                </div>
+                            `
+                    }
+
+                </div>
 
                 <div class="category-product-info">
 
-                    <h3>${product.name}</h3>
+                    <h3>${escapeHTML(product.name)}</h3>
 
-                    <p>By ${product.seller}</p>
+                    <p class="product-seller">
+                        By ${escapeHTML(
+                            product.store_name ||
+                            product.seller_name ||
+                            "StartupSakhi Seller"
+                        )}
+                    </p>
 
                     <div class="category-product-bottom">
 
-                        <strong>₹${product.price}</strong>
+                        <strong class="price">
+                            ₹${escapeHTML(product.selling_price)}
+                        </strong>
 
                         <a
-                            href="product_details.html?id=${product.id}"
-                            class="view-product-btn">
+                            href="product_details.html?id=${encodeURIComponent(product.id)}"
+                            class="view-product-btn"
+                        >
                             View Product
                         </a>
 
                     </div>
 
                 </div>
+            `;
 
-            </article>
-
-        `).join("");
+            productsGrid.appendChild(card);
+        });
     }
 
+    // ==========================================
+    // 9. SELECT CATEGORY
+    // ==========================================
 
-    /* =====================================
-       RENDER SELECTED CATEGORY PRODUCTS
-    ===================================== */
+    async function renderCategoryProducts(
+        categoryName,
+        shouldScroll = true
+    ) {
 
-    function renderCategoryProducts(categoryName, shouldScroll = true) {
+        selectedCategoryTitle.textContent = categoryName;
 
-        const filteredProducts = products.filter(product =>
-            product.category === categoryName
-        );
+        selectedCategoryCount.textContent =
+            "Loading products...";
 
-        selectedTitle.textContent = categoryName;
+        showAllButton.style.display = "inline-flex";
 
-        selectedCount.textContent =
-            `${filteredProducts.length} products available`;
-
-        // Show View All Products button again
-        showAllButton.style.display = "block";
-
-        // Update selected category styling
         document.querySelectorAll(".category-card").forEach(card => {
 
             card.classList.toggle(
@@ -297,88 +334,99 @@ document.addEventListener("DOMContentLoaded", function () {
                 card.dataset.category === categoryName
             );
 
-            card.classList.remove("active");
-
         });
 
-        // Update URL
-        window.history.replaceState(
-            {},
-            "",
-            `categories.html?category=${encodeURIComponent(categoryName)}`
-        );
+        try {
 
-        // Display selected category products
-        renderProducts(filteredProducts);
+            const filteredProducts = await fetchProducts(categoryName);
+
+            selectedCategoryCount.textContent =
+                `${filteredProducts.length} handmade products available in this category.`;
+
+            renderProducts(filteredProducts);
+
+            const url = new URL(window.location.href);
+
+            url.searchParams.set("category", categoryName);
+
+            window.history.replaceState({}, "", url);
+
+        } catch (error) {
+
+            console.error("Category products error:", error);
+
+            selectedCategoryCount.textContent =
+                "Unable to load products. Please try again.";
+
+        }
 
         if (shouldScroll) {
 
-            productsSection.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
+            document.getElementById("categoryProductsSection")
+                .scrollIntoView({ behavior: "smooth" });
 
         }
     }
 
+    // ==========================================
+    // 10. SHOW ALL PRODUCTS
+    // ==========================================
 
-    /* =====================================
-       SHOW ALL PRODUCTS
-    ===================================== */
+    async function showAllCategories(shouldScroll = true) {
 
-    function showAllCategories() {
+        selectedCategoryTitle.textContent = "All Products";
 
-        selectedTitle.textContent = "All Products";
+        selectedCategoryCount.textContent = "Loading products...";
 
-        selectedCount.textContent =
-            `${products.length} products available`;
-
-        // Remove selected category styling
-        document.querySelectorAll(".category-card").forEach(card => {
-
-            card.classList.remove("selected-category");
-            card.classList.remove("active");
-
-        });
-
-        // Display all products
-        renderProducts(products);
-
-        // Hide View All Products button
         showAllButton.style.display = "none";
 
-        // Remove category filter from URL
-        window.history.replaceState(
-            {},
-            "",
-            window.location.pathname
-        );
-
-        // Scroll to products
-        productsSection.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
+        document.querySelectorAll(".category-card").forEach(card => {
+            card.classList.remove("selected-category");
         });
 
+        try {
+
+            products = await fetchProducts();
+
+            selectedCategoryCount.textContent =
+                `Explore all ${products.length} handmade products from our entrepreneurs.`;
+
+            renderCategories();
+
+            renderProducts(products);
+
+            const url = new URL(window.location.href);
+
+            url.searchParams.delete("category");
+
+            window.history.replaceState({}, "", url);
+
+        } catch (error) {
+
+            console.error("All products error:", error);
+
+            selectedCategoryCount.textContent =
+                "Unable to load products. Please try again.";
+
+        }
+
+        if (shouldScroll) {
+
+            document.getElementById("categoryProductsSection")
+                .scrollIntoView({ behavior: "smooth" });
+
+        }
     }
 
-
-    /* =====================================
-       CATEGORY CLICK EVENTS
-    ===================================== */
+    // ==========================================
+    // 11. CATEGORY CLICK
+    // ==========================================
 
     categoryGrid.addEventListener("click", function (event) {
 
-        const button = event.target.closest(".explore-category");
         const card = event.target.closest(".category-card");
 
-        if (button) {
-
-            event.stopPropagation();
-
-            renderCategoryProducts(button.dataset.category);
-
-        } else if (card) {
+        if (card) {
 
             renderCategoryProducts(card.dataset.category);
 
@@ -386,83 +434,106 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-
-    /* =====================================
-       CATEGORY KEYBOARD ACCESSIBILITY
-    ===================================== */
+    // ==========================================
+    // 12. KEYBOARD ACCESSIBILITY
+    // ==========================================
 
     categoryGrid.addEventListener("keydown", function (event) {
 
-        if (
-            event.target.classList.contains("category-card") &&
-            (event.key === "Enter" || event.key === " ")
-        ) {
+        const card = event.target.closest(".category-card");
+
+        if (card && (event.key === "Enter" || event.key === " ")) {
 
             event.preventDefault();
 
-            renderCategoryProducts(
-                event.target.dataset.category
-            );
+            renderCategoryProducts(card.dataset.category);
 
         }
 
     });
 
+    // ==========================================
+    // 13. VIEW ALL BUTTON
+    // ==========================================
 
-    /* =====================================
-       VIEW ALL PRODUCTS BUTTON
-    ===================================== */
+    showAllButton.addEventListener("click", function () {
 
-    showAllButton.addEventListener("click", showAllCategories);
+        showAllCategories();
 
+    });
 
-    /* =====================================
-       INITIAL PAGE DISPLAY
-    ===================================== */
+    // ==========================================
+    // 14. INITIAL PAGE LOAD
+    // ==========================================
 
-    renderCategories();
+    try {
 
-    selectedTitle.textContent = "Explore Products";
+        await Promise.all([
+            fetchCategories(),
+            fetchProducts()
+        ]);
 
-    selectedCount.textContent =
-        "Choose a category to explore products.";
+        renderCategories();
 
-    // Initially hide products
-    productsGrid.innerHTML = `
-        <div class="category-empty">
-            Select any category above or click View All Products
-            to discover our collection.
-        </div>
-    `;
+        const urlParams = new URLSearchParams(
+            window.location.search
+        );
 
-    // Show View All Products button initially
-    showAllButton.style.display = "block";
+        const selectedCategory = urlParams.get("category");
 
+        if (
+            selectedCategory &&
+            categories.some(
+                category => category.name === selectedCategory
+            )
+        ) {
 
-    /* =====================================
-       URL CATEGORY SELECTION
-    ===================================== */
+            await renderCategoryProducts(
+                selectedCategory,
+                false
+            );
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const selectedCategory = urlParams.get("category");
+        } else {
 
-    const validCategory = categories.find(category =>
-        category.name === selectedCategory
-    );
+            selectedCategoryTitle.textContent = "All Products";
 
-    if (validCategory) {
+            selectedCategoryCount.textContent =
+                `Explore all ${products.length} handmade products from our entrepreneurs.`;
 
-        renderCategoryProducts(validCategory.name, false);
+            renderProducts(products);
+
+            showAllButton.style.display = "none";
+
+        }
+
+    } catch (error) {
+
+        console.error("Customer categories loading error:", error);
+
+        categoryGrid.innerHTML = `
+            <div class="empty-products">
+                <h3>Unable to load categories</h3>
+                <p>Please refresh the page and try again.</p>
+            </div>
+        `;
+
+        productsGrid.innerHTML = `
+            <div class="empty-products">
+                <h3>Unable to load products</h3>
+                <p>Please try again later.</p>
+            </div>
+        `;
 
     }
 
-
-    /* =====================================
-       CART COUNT
-    ===================================== */
+    // ==========================================
+    // 15. UPDATE CART COUNT
+    // ==========================================
 
     if (typeof window.updateCartCount === "function") {
+
         window.updateCartCount();
+
     }
 
 });

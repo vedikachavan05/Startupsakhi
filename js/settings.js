@@ -1,56 +1,83 @@
 
 /* =========================================================
-   STARTUPSAKHI — SELLER SETTINGS JAVASCRIPT
+   STARTUPSAKHI — SELLER SETTINGS
+   Django Backend Connected
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    const API_URL = "/store/seller/settings/";
+
     /* =========================================
-       1. STORAGE HELPERS
+       1. HELPERS
     ========================================= */
 
-    const SETTINGS_KEY = "startupsakhi_seller_settings";
-    const THEME_KEY = "startupsakhi_seller_theme";
+    function getCSRFToken() {
+        const cookie = document.cookie
+            .split("; ")
+            .find(row => row.startsWith("csrftoken="));
 
-    function getSettings() {
-        try {
-            return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
-        } catch (error) {
-            console.error("Unable to read settings:", error);
-            return {};
-        }
-    }
-
-    function saveSettings(settings) {
-        try {
-            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-            return true;
-        } catch (error) {
-            console.error("Unable to save settings:", error);
-            alert("Unable to save your settings in this browser.");
-            return false;
-        }
-    }
-
-    function updateSettings(section, values) {
-        const settings = getSettings();
-
-        settings[section] = {
-            ...(settings[section] || {}),
-            ...values
-        };
-
-        return saveSettings(settings);
+        return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
     }
 
     function showMessage(message) {
         alert(message);
     }
 
+    async function apiRequest(url, method = "GET", data = null) {
+
+        const options = {
+            method: method,
+            credentials: "same-origin",
+            headers: {
+                "X-CSRFToken": getCSRFToken()
+            }
+        };
+
+        if (data !== null) {
+            options.headers["Content-Type"] = "application/json";
+            options.body = JSON.stringify(data);
+        }
+
+        try {
+            const response = await fetch(url, options);
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Something went wrong.");
+            }
+
+            return result;
+
+        } catch (error) {
+            console.error("Settings API error:", error);
+            showMessage(error.message || "Unable to connect to server.");
+            return null;
+        }
+    }
+
+    async function saveSection(section, values) {
+
+        const result = await apiRequest(
+            API_URL + "save/",
+            "POST",
+            {
+                section: section,
+                ...values
+            }
+        );
+
+        if (result) {
+            showMessage(result.message || "Settings saved successfully!");
+        }
+
+        return result;
+    }
+
 
     /* =========================================
        2. THEME MANAGEMENT
-       Light / Dark / System
     ========================================= */
 
     const themeRadios = document.querySelectorAll(
@@ -65,11 +92,11 @@ document.addEventListener("DOMContentLoaded", function () {
         "(prefers-color-scheme: dark)"
     );
 
-    function getSavedTheme() {
-        return localStorage.getItem(THEME_KEY) || "light";
-    }
+    let currentTheme = "light";
 
     function applyTheme(theme) {
+
+        currentTheme = theme;
 
         let activeTheme = theme;
 
@@ -86,67 +113,44 @@ document.addEventListener("DOMContentLoaded", function () {
             "data-theme-preference",
             theme
         );
-    }
 
-    function updateThemeSelection(theme) {
-
-        themeRadios.forEach(function (radio) {
+        themeRadios.forEach(radio => {
             radio.checked = radio.value === theme;
         });
 
-        themeOptions.forEach(function (option) {
-            const isActive =
-                option.dataset.themeOption === theme;
-
-            option.classList.toggle("active", isActive);
+        themeOptions.forEach(option => {
+            option.classList.toggle(
+                "active",
+                option.dataset.themeOption === theme
+            );
         });
     }
 
-    function setTheme(theme) {
+    themeRadios.forEach(radio => {
 
-        if (!["light", "dark", "system"].includes(theme)) {
-            theme = "light";
-        }
+        radio.addEventListener("change", async function () {
 
-        try {
-            localStorage.setItem(THEME_KEY, theme);
-        } catch (error) {
-            console.error("Unable to save theme preference:", error);
-        }
+            if (!this.checked) return;
 
-        applyTheme(theme);
-        updateThemeSelection(theme);
-    }
+            const previousTheme = currentTheme;
+            applyTheme(this.value);
 
-    // Apply saved theme immediately after page loads.
+            const result = await saveSection("theme", {
+                theme: this.value
+            });
 
-    const savedTheme = getSavedTheme();
-
-    applyTheme(savedTheme);
-    updateThemeSelection(savedTheme);
-
-    // Change theme when a radio option is selected.
-
-    themeRadios.forEach(function (radio) {
-
-        radio.addEventListener("change", function () {
-
-            if (this.checked) {
-                setTheme(this.value);
+            if (!result) {
+                applyTheme(previousTheme);
             }
 
         });
 
     });
 
-    // System Default follows changes to device appearance.
-
     function handleSystemThemeChange() {
-
-        if (getSavedTheme() === "system") {
+        if (currentTheme === "system") {
             applyTheme("system");
         }
-
     }
 
     if (systemPreference.addEventListener) {
@@ -155,7 +159,6 @@ document.addEventListener("DOMContentLoaded", function () {
             handleSystemThemeChange
         );
     } else {
-        // Compatibility with older browsers.
         systemPreference.addListener(handleSystemThemeChange);
     }
 
@@ -168,57 +171,29 @@ document.addEventListener("DOMContentLoaded", function () {
         "accountSettingsForm"
     );
 
-    const accountFields = [
-        "sellerFirstName",
-        "sellerLastName",
-        "sellerEmail",
-        "sellerPhone"
-    ];
-
-    function loadAccountSettings() {
-
-        const settings = getSettings();
-        const account = settings.account || {};
-
-        accountFields.forEach(function (id) {
-
-            const field = document.getElementById(id);
-
-            if (field && account[id] !== undefined) {
-                field.value = account[id];
-            }
-
-        });
-
-    }
-
     if (accountForm) {
 
-        accountForm.addEventListener("submit", function (event) {
+        accountForm.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
-            const accountData = {};
+            const data = {
+                first_name: document.getElementById("sellerFirstName").value.trim(),
+                last_name: document.getElementById("sellerLastName").value.trim(),
+                email: document.getElementById("sellerEmail").value.trim(),
+                phone: document.getElementById("sellerPhone").value.trim()
+            };
 
-            accountFields.forEach(function (id) {
-
-                const field = document.getElementById(id);
-
-                if (field) {
-                    accountData[id] = field.value.trim();
-                }
-
-            });
-
-            if (updateSettings("account", accountData)) {
-                showMessage("Account preferences saved successfully!");
+            if (!data.first_name || !data.email || !data.phone) {
+                showMessage("Please fill in all required account fields.");
+                return;
             }
+
+            await saveSection("account", data);
 
         });
 
     }
-
-    loadAccountSettings();
 
 
     /* =========================================
@@ -235,42 +210,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             event.preventDefault();
 
-            const currentPassword = document.getElementById(
-                "currentPassword"
-            ).value;
-
-            const newPassword = document.getElementById(
-                "newPassword"
-            ).value;
-
-            const confirmPassword = document.getElementById(
-                "confirmPassword"
-            ).value;
-
-            if (!currentPassword || !newPassword || !confirmPassword) {
-                showMessage("Please fill in all password fields.");
-                return;
-            }
-
-            if (newPassword.length < 8) {
-                showMessage(
-                    "Your new password must contain at least 8 characters."
-                );
-                return;
-            }
-
-            if (newPassword !== confirmPassword) {
-                showMessage("New password and confirmation do not match.");
-                return;
-            }
-
             showMessage(
-                "Password change requires secure backend authentication. " +
-                "This will be connected when we integrate Django."
+                "Password changes will be connected separately using Django authentication."
             );
-
-            // Never save passwords in localStorage.
-            passwordForm.reset();
 
         });
 
@@ -285,60 +227,24 @@ document.addEventListener("DOMContentLoaded", function () {
         "notificationSettingsForm"
     );
 
-    const notificationFields = [
-        "newOrderNotification",
-        "paymentNotification",
-        "productNotification",
-        "promotionNotification"
-    ];
-
-    function loadNotificationSettings() {
-
-        const settings = getSettings();
-        const notifications = settings.notifications || {};
-
-        notificationFields.forEach(function (id) {
-
-            const field = document.getElementById(id);
-
-            if (
-                field &&
-                typeof notifications[id] === "boolean"
-            ) {
-                field.checked = notifications[id];
-            }
-
-        });
-
-    }
-
     if (notificationForm) {
 
-        notificationForm.addEventListener("submit", function (event) {
+        notificationForm.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
-            const notificationData = {};
+            const data = {
+                newOrderNotification: document.getElementById("newOrderNotification").checked,
+                paymentNotification: document.getElementById("paymentNotification").checked,
+                productNotification: document.getElementById("productNotification").checked,
+                promotionNotification: document.getElementById("promotionNotification").checked
+            };
 
-            notificationFields.forEach(function (id) {
-
-                const field = document.getElementById(id);
-
-                if (field) {
-                    notificationData[id] = field.checked;
-                }
-
-            });
-
-            if (updateSettings("notifications", notificationData)) {
-                showMessage("Notification preferences saved!");
-            }
+            await saveSection("notifications", data);
 
         });
 
     }
-
-    loadNotificationSettings();
 
 
     /* =========================================
@@ -349,58 +255,22 @@ document.addEventListener("DOMContentLoaded", function () {
         "privacySettingsForm"
     );
 
-    const privacyFields = [
-        "publicStoreVisibility",
-        "showContactInformation"
-    ];
-
-    function loadPrivacySettings() {
-
-        const settings = getSettings();
-        const privacy = settings.privacy || {};
-
-        privacyFields.forEach(function (id) {
-
-            const field = document.getElementById(id);
-
-            if (
-                field &&
-                typeof privacy[id] === "boolean"
-            ) {
-                field.checked = privacy[id];
-            }
-
-        });
-
-    }
-
     if (privacyForm) {
 
-        privacyForm.addEventListener("submit", function (event) {
+        privacyForm.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
-            const privacyData = {};
+            const data = {
+                publicStoreVisibility: document.getElementById("publicStoreVisibility").checked,
+                showContactInformation: document.getElementById("showContactInformation").checked
+            };
 
-            privacyFields.forEach(function (id) {
-
-                const field = document.getElementById(id);
-
-                if (field) {
-                    privacyData[id] = field.checked;
-                }
-
-            });
-
-            if (updateSettings("privacy", privacyData)) {
-                showMessage("Privacy preferences saved!");
-            }
+            await saveSection("privacy", data);
 
         });
 
     }
-
-    loadPrivacySettings();
 
 
     /* =========================================
@@ -411,75 +281,102 @@ document.addEventListener("DOMContentLoaded", function () {
         "storePreferencesForm"
     );
 
-    function loadStorePreferences() {
-
-        const settings = getSettings();
-        const store = settings.store || {};
-
-        const availability = document.getElementById(
-            "storeAvailability"
-        );
-
-        const notice = document.getElementById(
-            "storeNotice"
-        );
-
-        if (
-            availability &&
-            typeof store.storeAvailability === "boolean"
-        ) {
-            availability.checked = store.storeAvailability;
-        }
-
-        if (notice && store.storeNotice !== undefined) {
-            notice.value = store.storeNotice;
-        }
-
-    }
-
     if (storeForm) {
 
-        storeForm.addEventListener("submit", function (event) {
+        storeForm.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
-            const availability = document.getElementById(
-                "storeAvailability"
-            );
-
-            const notice = document.getElementById(
-                "storeNotice"
-            );
-
-            const storeData = {
-                storeAvailability: availability.checked,
-                storeNotice: notice.value.trim()
+            const data = {
+                storeAvailability: document.getElementById("storeAvailability").checked,
+                storeNotice: document.getElementById("storeNotice").value.trim()
             };
 
-            if (updateSettings("store", storeData)) {
-                showMessage("Store preferences saved!");
-            }
+            await saveSection("store", data);
 
         });
 
     }
 
-    loadStorePreferences();
+
+    /* =========================================
+       8. LOAD ALL SETTINGS FROM DATABASE
+    ========================================= */
+
+    async function loadSettings() {
+
+        const result = await apiRequest(
+            API_URL + "get/",
+            "GET"
+        );
+
+        if (!result) return;
+
+        // Public seller information
+        const account = result.account || {};
+
+        document.getElementById("sellerFirstName").value =
+            account.first_name || "";
+
+        document.getElementById("sellerLastName").value =
+            account.last_name || "";
+
+        document.getElementById("sellerEmail").value =
+            account.email || "";
+
+        document.getElementById("sellerPhone").value =
+            account.phone || "";
+
+        // Appearance
+        applyTheme(result.theme || "light");
+
+        // Notifications
+        const notifications = result.notifications || {};
+
+        Object.keys(notifications).forEach(id => {
+            const field = document.getElementById(id);
+
+            if (field) {
+                field.checked = notifications[id];
+            }
+        });
+
+        // Privacy
+        const privacy = result.privacy || {};
+
+        Object.keys(privacy).forEach(id => {
+            const field = document.getElementById(id);
+
+            if (field) {
+                field.checked = privacy[id];
+            }
+        });
+
+        // Store preferences
+        const store = result.store || {};
+
+        document.getElementById("storeAvailability").checked =
+            store.storeAvailability !== false;
+
+        document.getElementById("storeNotice").value =
+            store.storeNotice || "";
+
+    }
 
 
     /* =========================================
-       8. SETTINGS MENU ACTIVE STATE
+       9. SETTINGS MENU ACTIVE STATE
     ========================================= */
 
     const settingsMenuLinks = document.querySelectorAll(
         ".settings-menu-item"
     );
 
-    settingsMenuLinks.forEach(function (link) {
+    settingsMenuLinks.forEach(link => {
 
         link.addEventListener("click", function () {
 
-            settingsMenuLinks.forEach(function (item) {
+            settingsMenuLinks.forEach(item => {
                 item.classList.remove("active");
             });
 
@@ -491,9 +388,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =========================================
-       9. INITIAL PAGE MESSAGE
+       10. INITIALISE
     ========================================= */
 
-    console.log("StartupSakhi Seller Settings loaded successfully.");
+    loadSettings();
+
+    console.log(
+        "StartupSakhi Seller Settings — Django Connected"
+    );
 
 });
